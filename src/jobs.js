@@ -46,6 +46,7 @@ function importQuotes(arr) {
     if (r.breakdown && r.breakdown.length) job.scope.desc = 'Задаргаа (Excel):\n' + r.breakdown.map(b => `• ${b.d} — ${b.q} ${b.u} × ${money(b.p)}`).join('\n');
     if (job.customer) { const o = orgLearn({ org: job.customer, ...q.qf }, true); if (o) job.customer = o.name; }
     if (isNew) { jobLog(`Үнийн санал импортолсон (${r.src || 'Excel'})`, job); n++; } else u++;
+    try { jx(job); if (stagesBlank(job.scope)) scopeFromQuote(job); } catch (e) { }
   });
   S.jobs.sort((a, b) => String((b.quote && b.quote.date) || b.created || '').localeCompare(String((a.quote && a.quote.date) || a.created || '')));
   save(); return { n, u, skip };
@@ -94,7 +95,8 @@ function quoteToJob(job) {
   const { no, short } = nextJobNo(); const y = new Date().getFullYear();
   if (!job.quote.no) job.quote.no = job.no;
   delete job.kind; job.qst = 'won'; job.no = no; job.short = short; job.status = 'new';
-  jobLog(`Үнийн санал ${job.quote.no} батлагдаж ажил болсон`, job); J.sub = 'main'; save();
+  jobLog(`Үнийн санал ${job.quote.no} батлагдаж ажил болсон`, job);
+  try { jx(job); if (stagesBlank(job.scope)) scopeFromQuote(job); } catch (e) { } J.sub = 'main'; save();
 }
 /* duplicate a quote or job: same content, new number, fresh status; history, files, invoices, docket and records are not copied */
 function dupJob(src) {

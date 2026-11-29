@@ -8850,6 +8850,7 @@ function importQuotes(arr) {
     if (r.breakdown && r.breakdown.length) job.scope.desc = 'Задаргаа (Excel):\n' + r.breakdown.map(b => `• ${b.d} — ${b.q} ${b.u} × ${money(b.p)}`).join('\n');
     if (job.customer) { const o = orgLearn({ org: job.customer, ...q.qf }, true); if (o) job.customer = o.name; }
     if (isNew) { jobLog(`Үнийн санал импортолсон (${r.src || 'Excel'})`, job); n++; } else u++;
+    try { jx(job); if (stagesBlank(job.scope)) scopeFromQuote(job); } catch (e) { }
   });
   S.jobs.sort((a, b) => String((b.quote && b.quote.date) || b.created || '').localeCompare(String((a.quote && a.quote.date) || a.created || '')));
   save(); return { n, u, skip };
@@ -8898,7 +8899,8 @@ function quoteToJob(job) {
   const { no, short } = nextJobNo(); const y = new Date().getFullYear();
   if (!job.quote.no) job.quote.no = job.no;
   delete job.kind; job.qst = 'won'; job.no = no; job.short = short; job.status = 'new';
-  jobLog(`Үнийн санал ${job.quote.no} батлагдаж ажил болсон`, job); J.sub = 'main'; save();
+  jobLog(`Үнийн санал ${job.quote.no} батлагдаж ажил болсон`, job);
+  try { jx(job); if (stagesBlank(job.scope)) scopeFromQuote(job); } catch (e) { } J.sub = 'main'; save();
 }
 /* duplicate a quote or job: same content, new number, fresh status; history, files, invoices, docket and records are not copied */
 function dupJob(src) {
@@ -14721,6 +14723,31 @@ function stagesAuto(job) {
   if (!job.scope.start) job.scope.start = today();
   jobLog(`Үе шат автоматаар: ${job.scope.stages.map(s => s.name).join(', ')}`, job); save(); return job.scope.stages.length;
 }
+/* ---------- scope from a quotation (own or imported from another company's Excel/PDF): work types are read from the line texts ---------- */
+const OP_KEYS = [['laser', /лазер|laser|плазм|plasma|зүсэлт|зүсэх|cnc ?cut|cutting|profile cut/i], ['bend', /нугал|bend|гулзай|press ?brake|folding|вальц|rolling/i],
+  ['weld', /гагнуур|гагнах|weld|угсралт|угсрах|хийцлэл|fabricat|assembl|сварк/i], ['mach', /токар|фрез|machin|lathe|turning|milling|боловсруул|drill|өрөм|thread|резьб/i],
+  ['bore', /line ?bor|уйтл|расточ|\bboring\b/i], ['repair', /засвар|repair|наплавк|hard ?fac|build.?up|сэргээ|refurb|rebuild|overhaul/i],
+  ['blast', /будаг|будах|paint|coat|элс|blast|grit|цайр|galvan|primer|грунт/i], ['ndt', /\bNDT\b|\bUT\b|\bMT\b|\bMPI\b|\bPT\b|ultrason|magnetic part|dye pen|үл эвдэх|дефектоск/i],
+  ['site', /газар дээр|on.?site|суурилуул|\binstall|монтаж|site work|field work/i], ['buy', /материал|material|supply|нийлүүл|хавтан|\bplate\b|Q2\d\dB?|Q3\d\dB?|Hardox|S355|S235|steel|\bган\b|труба|pipe|\bbeam\b|профиль|channel|angle/i]];
+const TPL_KEYS = [['bucket', /шанага|bucket|ковш/i], ['linebore', /line ?bor|уйтл|boom pin bore|pin bore/i], ['fence', /хашаа|\bfence|огражд/i]];
+function quoteText(job) { const q = job.quote || {}; return [job.title, q.note, ...(q.lines || []).map(l => l.d), ...(q.items || []).map(i => i.name || i.d || ''), ...(job.items || []).map(i => i.name || '')].filter(Boolean).join('\n'); }
+function scopeFromQuote(job, quiet) {
+  jx(job); const txt = quoteText(job); if (!txt.trim()) return 0; const sc = job.scope;
+  const ops = OP_KEYS.filter(([, re]) => re.test(txt)).map(([k]) => k), tk = TPL_KEYS.find(([, re]) => re.test(job.title || '') || re.test(txt)), T = tk && jtemplates().find(t => t.id === tk[0]);
+  if (!ops.length && !T) return 0;
+  job.ops = [...new Set([...(job.ops || []), ...ops, ...((T && T.ops) || [])])];
+  if (T && T.stages && T.stages.length) { sc.stages = T.stages.map(([name, start, dur, people, hours, mach]) => { const w = workFind(name); return Object.assign({ name, start, dur, people, hours, pct: 0, mach: mach || '' }, w ? { en: w[1], rt: w[2], sep: BD_SEP.includes(w[2]) } : {}); }); if (!sc.start) sc.start = today(); }
+  else { const _l = jobLog; jobLog = () => { }; try { stagesAuto(job); } finally { jobLog = _l; } }
+  /* a line priced in hours («Welding 40 hr», «Гагнуур 24 цаг») sets that stage's hours */
+  (job.quote.lines || []).filter(l => /^(h|hr|hrs|hour|hours|цаг|ц|ч|час|man.?hours?|mh)\.?$/i.test(String(l.u || '').trim()) && +l.q > 0).forEach(l => {
+    const k = OP_KEYS.find(([, re]) => re.test(l.d || '')); if (!k) return; const ws = (OP_WORK.find(x => x[0] === k[0]) || [0, []])[1];
+    const st = sc.stages.find(s => ws.includes(s.name)) || sc.stages.find(s => k[1].test(s.name)); if (st) { st.hours = +l.q; st.dur = Math.max(1, Math.ceil(st.hours / 8 / Math.max(1, +st.people || 1))); } });
+  stagesSequence(sc); sc._auto = sc.stages.map(s => s.name).join('|'); sc._fromQuote = 1;
+  if (!String(sc.desc || '').trim() && (job.quote.lines || []).length) sc.desc = `Хамрах ажил (үнийн санал ${job.quote.no || job.no}):\n` + job.quote.lines.map(l => `• ${l.d}${+l.q ? ` — ${nf(+l.q, 2)} ${l.u || ''}` : ''}`).join('\n');
+  if (!job.due && sc.stages.length) { const end = Math.max(1, ...sc.stages.map(s => (+s.start || 1) + (+s.dur || 1) - 1)); job.due = addDays(sc.start || today(), end + 2); }
+  if (!quiet) jobLog(`Scope үнийн саналаас автоматаар${T ? ` («${T.name}» загвар)` : ''}: ${sc.stages.map(s => s.name).join(', ')}`, job);
+  save(); return sc.stages.length;
+}
 const stagesBlank = sc => (sc._auto && sc._auto === sc.stages.map(s => s.name).join('|') && sc.stages.every(s => !+s.pct)) || !sc.stages.length || sc.stages.every(s => !String(s.name || '').trim()) || (sc.stages.length === DEF_STAGES.length && sc.stages.every((s, i) => s.name === DEF_STAGES[i][0] && !+s.pct && +s.people === DEF_STAGES[i][3] && +s.hours === DEF_STAGES[i][4]));   // empty, or the untouched default list
 /* a typed / picked stage name from the library fills its English name, labour type, hours, days and machine */
 function stageNameHook(r) { const w = workFind(r.name); if (!w) return; r.name = w[0]; r.en = w[1]; r.rt = w[2]; r.sep = BD_SEP.includes(w[2]); if (!+r.hours || +r.hours === 8) r.hours = w[3]; r.dur = Math.max(+r.dur || 1, Math.ceil((+r.hours || 8) / 8)); if (!r.mach) r.mach = machFor(w[2], w[0]); }
@@ -14729,6 +14756,7 @@ function stagePickHTML(job) {
   return `<div class="addrow" style="margin:0 0 8px;flex-wrap:wrap;gap:6px">
     <select id="stWork" class="inp" style="width:auto;max-width:340px"><option value="">+ Ажил сонгож нэмэх…</option>${WORK_LIB.map(([g, a]) => `<optgroup label="${esc(g)}">${a.map(w => `<option value="${esc(w[0])}">${esc(w[0])} — ${esc(w[1])}</option>`).join('')}</optgroup>`).join('')}<optgroup label="Бусад"><option value="Материал худалдан авах">Материал худалдан авах</option><option value="Хүлээн авах, үзлэг (VIR)">Хүлээн авах, үзлэг (VIR)</option></optgroup></select>
     <button class="btn sm" id="stAuto" type="button" title="«Ажлын төрөл» (Лазер, Гагнуур, NDT…)-өөс үе шатуудыг дарааллаар нь бөглөнө">⚡ Ажлын төрлөөс бөглөх${(job.ops || []).length ? ` (${job.ops.length})` : ''}</button>
+    <button class="btn sm" id="stQuote" type="button" title="Үнийн саналын мөрүүдээс (Laser cutting, Welding 40 hr, Painting…) ажлын төрөл, үе шат, цагийг уншиж бөглөнө">⚡ Үнийн саналаас</button>
     <select id="stTpl" class="inp" style="width:auto"><option value="">Загвараас…</option>${T.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>
     <button class="btn sm ghost" id="stSeq" type="button" title="Үе шат бүр өмнөхөө дуусахад эхэлнэ">⇅ Хуваарийг дараалуулах</button>
     <datalist id="dl-work">${workAll().map(w => `<option value="${esc(w[0])}">${esc(w[1])}</option>`).join('')}</datalist></div>
@@ -14738,6 +14766,7 @@ function bindStagePick(el, job, re) {
   const sc = job.scope;
   const w = el.querySelector('#stWork'); if (w) w.addEventListener('change', () => { const x = workFind(w.value); if (!x) return; const last = sc.stages.filter(s => String(s.name || '').trim()); sc.stages = last; const st = last.length ? Math.max(...last.map(s => (+s.start || 1) + (+s.dur || 1))) : 1; sc.stages.push(stageFromWork(x, st)); save(); re(); });
   const a = el.querySelector('#stAuto'); if (a) a.addEventListener('click', () => { if (!(job.ops || []).length) { toast('Эхлээд «Мэдээлэл» хуудсанд ажлын төрлөө (Лазер, Гагнуур, NDT…) сонгоно уу', 5000); return; } if (!stagesBlank(sc) && !confirm('Одоогийн үе шатуудыг ажлын төрлөөс шинээр бөглөх үү?')) return; const n = stagesAuto(job); re(); toast(`⚡ ${n} үе шат бөглөгдлөө — хүн, цагаа шалгана уу`); });
+  const sq = el.querySelector('#stQuote'); if (sq) sq.addEventListener('click', () => { if (!stagesBlank(sc) && !confirm('Одоогийн үе шатуудыг үнийн саналаас дахин бөглөх үү?')) return; const n = scopeFromQuote(job); toast(n ? `${n} үе шат үнийн саналаас бөглөгдлөө` : 'Үнийн саналын мөрөөс ажлын төрөл таньсангүй'); re(); });
   const t = el.querySelector('#stTpl'); if (t) t.addEventListener('change', () => { const x = jtemplates().find(y => y.id === t.value); if (!x) return; if (!stagesBlank(sc) && !confirm(`«${x.name}» загвараар үе шатыг солих уу?`)) { t.value = ''; return; } applyTemplate(job, x); sc.stages.forEach(s => stageNameHook(s)); re(); toast('Загвар: ' + x.name); });
   const q = el.querySelector('#stSeq'); if (q) q.addEventListener('click', () => { stagesSequence(sc); save(); re(); });
 }
