@@ -30,7 +30,8 @@ function eqInfoBody(m) {
   const svc = m.svc.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   return `<div class="eq-grid">
   <div class="jcard"><div class="bcard-h">Үндсэн мэдээлэл</div><div class="jbody"><div class="jgrid">
-    ${[['serial', 'Серийн №'], ['maker', 'Үйлдвэрлэгч / улс'], ['year', 'Үйлдвэрлэсэн он'], ['sup', 'Нийлүүлэгч'], ['comm', 'Ашиглалтад орсон огноо', 'date'], ['loc', 'Байршил (оффис / үйлдвэр)'], ['power', 'Чадал / даац']].map(([k, l, t]) => `<label class="fld">${l}<input data-eqi="${k}" ${t ? `type="${t}"` : ''} value="${esc(f[k] || '')}"></label>`).join('')}
+    ${[['serial', 'Серийн №'], ['maker', 'Үйлдвэрлэгч / улс'], ['year', 'Үйлдвэрлэсэн он'], ['sup', 'Нийлүүлэгч'], ['comm', 'Ашиглалтад орсон огноо', 'date'], ['power', 'Чадал / даац']].map(([k, l, t]) => `<label class="fld">${l}<input data-eqi="${k}" ${t ? `type="${t}"` : ''} value="${esc(f[k] || '')}"></label>`).join('')}
+    <label class="fld">Байршил<select data-eqi="site">${(typeof SITES === 'function' ? SITES() : ['Үйлдвэр', 'Оффис']).map(x => `<option${x === (f.site || (typeof SITES === 'function' ? SITES()[0] : '')) ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
     <label class="fld">Тоолуур<select data-eqi="unit">${['мото цаг', 'км', 'цикл'].map(u => `<option${u === unit ? ' selected' : ''}>${u}</option>`).join('')}</select></label><label class="fld">Одоогийн заалт<input data-eqi="meter" type="number" step="any" class="mono" value="${esc(f.meter || '')}"></label></div>
     <label class="check"><input type="checkbox" data-eqi="noAsk"${f.noAsk ? ' checked' : ''}><span>Өглөөний 09:00 асуулгад оруулахгүй</span></label></div></div>
   <div class="jcard eq-ovh ${o ? 'o-' + o.st : ''}"><div class="bcard-h">🛠 Их засвар ${o ? `<span class="pill ${EQ_ST[o.st][0]}">${EQ_ST[o.st][1]}</span>` : ''}</div><div class="jbody"><div class="jgrid">
@@ -124,7 +125,7 @@ function eqBindReport(el, m) {
   el.querySelectorAll('[data-eqre]').forEach(b => b.addEventListener('click', () => { const x = eqArch().find(z => z.id === b.dataset.eqre); if (x) eqReport('pdf', x, false); }));
 }
 /* ---------- report PDF ---------- */
-const eqLoad = u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; });
+const eqLoad = async u => { if (typeof attData === 'function') u = await attData(u); return new Promise(r => { if (!u) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = u; }); };
 async function eqPhotoGrid(D, urls, cap) {
   if (!urls.length) return; const per = 4, gw = (D.W - 3 * 3) / per, gh = gw * 0.75;
   for (let i = 0; i < urls.length; i += per) { D.need(gh + 6); const y = D.y; for (let j = 0; j < per && i + j < urls.length; j++) { const im = await eqLoad(urls[i + j]); if (!im) continue; const x = D.M + j * (gw + 3), k = Math.min(gw / im.width, gh / im.height), w = im.width * k, h = im.height * k; D.x.fillStyle = '#f1f5f9'; D.x.fillRect(x, y, gw, gh); D.x.drawImage(im, x + (gw - w) / 2, y + (gh - h) / 2, w, h); D.x.strokeStyle = '#cbd5e1'; D.x.lineWidth = 0.2; D.x.strokeRect(x, y, gw, gh); } D.y += gh + 3; }
@@ -189,7 +190,7 @@ if (typeof tbAlerts === 'function') { const _ta = tbAlerts; tbAlerts = function 
 function eqOpen(id, tab) { IN2.sel = id; IN2.tab = tab || 'today'; IN2.recId = null; if (typeof erpOn === 'function' && erpOn()) erpGo('insp'); else setModule('insp'); renderInsp(); }
 
 /* ---------- 09:00 daily inspection prompt ---------- */
-const eqMissing = () => { const t = today(); return IS().machines.filter(m => !eqI(m).info.noAsk && !IS().recs.some(r => r.mid === m.id && r.date === t)); };
+const eqMissing = () => { const t = today(), my = localStorage.getItem('kh-site') || ''; return IS().machines.filter(m => !eqI(m).info.noAsk && (!my || !m.info.site || m.info.site === my) && !IS().recs.some(r => r.mid === m.id && r.date === t)); };
 function eqOkRec(m, by) { const I = IS(); I.recs.push({ id: uid(), mid: m.id, date: today(), shift: 'am', res: m.items.map(() => 'ok'), notes: m.items.map(() => ''), concl: 'ok', by: by || S.me || '', chk: '', note: 'Өглөөний асуулгаар — бүгд хэвийн', auto: 1, photos: [] }); }
 function eqAsk(force) {
   if ($('#eqAsk')) return; const miss = eqMissing(); if (!miss.length) { if (force) toast('Өнөөдрийн үзлэг бүгд бөглөгдсөн ✓'); return; }

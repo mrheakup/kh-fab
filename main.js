@@ -1,5 +1,7 @@
 // KH Fab — Electron main process
-const { app, BrowserWindow, ipcMain, dialog, Menu, shell, nativeImage } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, Menu, shell, nativeImage, protocol, net } = require('electron');
+const { pathToFileURL } = require('url');
+protocol.registerSchemesAsPrivileged([{ scheme: 'khatt', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
 const path = require('path');
 const fs = require('fs');
 const { autoUpdater } = require('electron-updater');
@@ -92,6 +94,18 @@ ipcMain.handle('net-json', async (e, url) => {
 });
 ipcMain.handle('show-in-folder', (e, p) => shell.showItemInFolder(p));
 /* data store: userData/kh-data.json (+ daily backups, 60 kept) */
+
+/* ---------- attachments (photos) kept as files, not inside the data file: shared folder if set, else this PC ---------- */
+const attDirs = () => { const c = readCfg(), L = []; if (c.syncDir) L.push(path.join(c.syncDir, 'KhFab-files')); L.push(path.join(app.getPath('userData'), 'kh-files')); return L; };
+const attName = n => String(n || '').replace(/[^a-zA-Z0-9._-]/g, '');
+async function attFind(n) { n = attName(n); for (const d of attDirs()) { const f = path.join(d, n); try { await fs.promises.access(f); return f; } catch (e) { } } return ''; }
+ipcMain.handle('att-put', async (e, name, dataUrl) => {
+  const n = attName(name); const m = /^data:([^;]+);base64,(.*)$/.exec(String(dataUrl || '')); if (!n || !m) throw new Error('bad attachment');
+  const d = attDirs()[0]; await fs.promises.mkdir(d, { recursive: true }); await fs.promises.writeFile(path.join(d, n), Buffer.from(m[2], 'base64')); return 'khatt://f/' + n;
+});
+ipcMain.handle('att-get', async (e, name) => { const f = await attFind(name); if (!f) return ''; const b = await fs.promises.readFile(f); const ext = path.extname(f).toLowerCase(); return `data:${ext === '.png' ? 'image/png' : 'image/jpeg'};base64,` + b.toString('base64'); });
+ipcMain.handle('att-dir', () => attDirs()[0]);
+app.whenReady().then(() => protocol.handle('khatt', async req => { const n = new URL(req.url).pathname.split('/').pop(); const f = await attFind(n); if (!f) return new Response('not found', { status: 404 }); return net.fetch(pathToFileURL(f).toString()); }));
 const dataFile = () => path.join(app.getPath('userData'), 'kh-data.json');
 const LINK = require('./link.js')({ getWin: () => win, readCfg, writeCfg, dataFile });
 const bakDir = () => path.join(app.getPath('userData'), 'backups');

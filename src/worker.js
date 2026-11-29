@@ -277,9 +277,9 @@ function runNest(order, strat, stock, opt) {
       if (!s) { unplaced[t.id] = (unplaced[t.id] || 0) + rem; rem = 0; break; }
       const snap = new Map(s.ptr); let c = 0;
       while (rem - c > 0 && tryPlace(s, vars, strat.mode, t.id)) c++;
-      if (opt.keep && s.kind === 'rem' && c < rem) { for (let k = 0; k < c; k++) unplaceLast(s); s.ptr = snap; continue; }
+      if (opt.keep && s.kind === 'rem' && !String(s.remId).startsWith('STK:') && c < rem) { for (let k = 0; k < c; k++) unplaceLast(s); s.ptr = snap; continue; }
       rem -= c;
-      if (c === 0 && s.kind === 'std') { unplaced[t.id] = (unplaced[t.id] || 0) + rem; rem = 0; break; }
+      if (c === 0 && (s.kind === 'std' || String(s.remId).startsWith('STK:'))) { unplaced[t.id] = (unplaced[t.id] || 0) + rem; rem = 0; break; }
     }
   }
   return { sheets, unplaced };
@@ -293,7 +293,7 @@ function scoreRun(run, opt) {
     let L = s.Lmm;
     const last = i === used.length - 1;
     if (opt.trim && s.kind === 'std' && (opt.trimAll || last)) L = Math.min(L, s.right * RES + opt.margin);
-    area += L * s.Wmm * (s.kind === 'rem' ? 0.6 : 1);
+    area += L * s.Wmm * (s.kind === 'rem' && !String(s.remId).startsWith('STK:') ? 0.6 : 1);
   });
   return un * 1e13 + used.length * 1e3 + area;
 }
@@ -304,7 +304,7 @@ function scoreExtract(ex, opt) {
   ex.sheets.forEach((s, i) => {
     let L = s.L;
     if (opt.trim && s.kind === 'std' && (opt.trimAll || i === ex.sheets.length - 1)) L = Math.min(L, s.rightMM + opt.margin);
-    area += L * s.W * (s.kind === 'rem' ? 0.6 : 1);
+    area += L * s.W * (s.kind === 'rem' && !String(s.remId).startsWith('STK:') ? 0.6 : 1);
   });
   return un * 1e13 + ex.sheets.length * 1e3 + area;
 }
