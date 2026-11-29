@@ -95,13 +95,15 @@ function i18nButtons() {
 }
 (() => {
   try { const t = localStorage.getItem(THEME_KEY); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) { }
-  { /* one look: Odoo 18-style ERP shell; themes change colours (incl. the navbar) and density */
-    const V = ['kh', 'odoo', 'steel', 'graphite', 'green'], h = document.documentElement;
-    const apply = (k, d) => { h.setAttribute('data-skin', 'modern'); h.setAttribute('data-var', 'erp'); h.setAttribute('data-erpt', k); h.toggleAttribute('data-navdark', k !== 'kh'); h.toggleAttribute('data-dens', d === 'c'); if (h.dataset.forcedDark) { h.setAttribute('data-theme', 'light'); h.dataset.forcedDark = ''; } if (typeof i18nButtons === 'function') i18nButtons(); };
-    let k = 'kh', d = ''; try { k = localStorage.getItem('kh-erpt') || 'kh'; d = localStorage.getItem('kh-dens') || ''; localStorage.removeItem('kh-skin2'); } catch (e) { }
-    if (k.endsWith('-c')) { d = 'c'; k = k.slice(0, -2); } if (!V.includes(k)) k = 'kh'; apply(k, d);
-    const sel = document.getElementById('skinSel'), ds = document.getElementById('densSel'), ch = () => { k = sel.value; d = ds ? ds.value : ''; try { localStorage.setItem('kh-erpt', k); localStorage.setItem('kh-dens', d); } catch (e) { } apply(k, d); if (typeof toast === 'function') toast('Загвар солигдлоо'); };
-    if (sel) { sel.value = k; sel.addEventListener('change', ch); } if (ds) { ds.value = d; ds.addEventListener('change', ch); } }
+  { /* four looks (lavender, navy sidebar, glass, dark neon) on one ERP shell with a left sidebar; density separate */
+    const V = ['lav', 'navy', 'glass', 'neon'], OLD = { kh: 'lav', odoo: 'lav', steel: 'navy', graphite: 'neon', green: 'glass' }, h = document.documentElement;
+    const apply = (k, d) => { h.setAttribute('data-skin', 'modern'); h.setAttribute('data-var', 'erp'); h.setAttribute('data-erpt', k); h.removeAttribute('data-navdark'); h.toggleAttribute('data-dens', d === 'c'); h.setAttribute('data-theme', k === 'neon' ? 'dark' : 'light'); try { localStorage.setItem(THEME_KEY, k === 'neon' ? 'dark' : 'light'); } catch (e) { } if (typeof i18nButtons === 'function') i18nButtons(); };
+    let k = '', d = ''; try { k = localStorage.getItem('kh-erpt') || ''; d = localStorage.getItem('kh-dens') || ''; localStorage.removeItem('kh-skin2'); } catch (e) { }
+    if (k.endsWith('-c')) { d = 'c'; k = k.slice(0, -2); } k = OLD[k] || k; if (!V.includes(k)) k = themeIsDark() ? 'neon' : 'lav'; apply(k, d);
+    const sel = document.getElementById('skinSel'), ds = document.getElementById('densSel');
+    window.erpTheme = (nk, nd) => { if (nk && V.includes(nk)) { if (nk !== 'neon') try { localStorage.setItem('kh-erpt-light', nk); } catch (e) { } k = nk; } if (nd != null) d = nd; try { localStorage.setItem('kh-erpt', k); localStorage.setItem('kh-dens', d); } catch (e) { } apply(k, d); if (sel) sel.value = k; if (ds) ds.value = d; if (typeof i18nRerender === 'function') try { i18nRerender(); } catch (e) { } if (typeof sbSync === 'function') sbSync(); };
+    window.erpThemeNow = () => k;
+    if (sel) { sel.value = k; sel.addEventListener('change', () => erpTheme(sel.value)); } if (ds) { ds.value = d; ds.addEventListener('change', () => erpTheme(null, ds.value)); } }
   document.documentElement.lang = LANG === 'en' ? 'en' : 'mn';
   trObs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TR_ATTRS });
   if (LANG === 'en') trWalk(document.body);

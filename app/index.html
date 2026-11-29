@@ -731,38 +731,6 @@ html[data-var="erp"] .erp-list thead th{font-weight:700;color:var(--ink)}
 html[data-var="erp"] .erp-list tbody tr.rec:hover td{background:var(--accent-soft)}
 html[data-var="erp"] .erp-b{border-radius:999px}
 html[data-var="erp"] .erp-cp{box-shadow:0 1px 0 var(--line)}
-/* colour themes — palette + navbar */
-html[data-var="erp"][data-erpt="odoo"]:not([data-theme="dark"]){--accent:#714b67;--accent-soft:#f3ecf1;--acc:#714b67;--link:#017e84;--bg:#f9fafb;--nav-bg:#714b67}
-html[data-var="erp"][data-erpt="steel"]:not([data-theme="dark"]){--accent:#1d5fa8;--accent-soft:#e8f0fa;--acc:#1d5fa8;--link:#1d5fa8;--bg:#f2f5f9;--nav-bg:#18324f}
-html[data-var="erp"][data-erpt="graphite"]:not([data-theme="dark"]){--accent:#e0650f;--accent-soft:#fdf0e6;--acc:#e0650f;--link:#c2560b;--bg:#f4f4f5;--nav-bg:#1f2328}
-html[data-var="erp"][data-erpt="green"]:not([data-theme="dark"]){--accent:#0f7a5c;--accent-soft:#e6f4ef;--acc:#0f7a5c;--link:#0f7a5c;--bg:#f3f7f5;--nav-bg:#0f3d31}
-html[data-var="erp"][data-erpt="odoo"][data-theme="dark"]{--accent:#b07aa3;--accent-soft:#3a2735;--acc:#b07aa3;--link:#35c5cb;--nav-bg:#3b2635}
-html[data-var="erp"][data-erpt="steel"][data-theme="dark"]{--accent:#5b9be6;--accent-soft:#1d2c3f;--acc:#5b9be6;--link:#5b9be6;--nav-bg:#13263b}
-html[data-var="erp"][data-erpt="graphite"][data-theme="dark"]{--nav-bg:#111315}
-html[data-var="erp"][data-erpt="green"][data-theme="dark"]{--accent:#3bbf92;--accent-soft:#16322a;--acc:#3bbf92;--link:#3bbf92;--nav-bg:#0d2a22}
-html[data-var="erp"][data-erpt]:not([data-erpt="kh"]) .erp-crumbs a{color:var(--link)}
-html[data-var="erp"][data-erpt="odoo"] .erp-chip.on{background:#e6f2f3;border-color:var(--link);color:var(--link)}
-html[data-var="erp"][data-erpt="odoo"] .erp-stages button.on{background:#e6f2f3;color:var(--link);box-shadow:inset 0 -2px 0 var(--link)}
-/* dark navbar (all themes except KH white) */
-html[data-var="erp"][data-navdark] .top{background:var(--nav-bg)!important;border-bottom-color:transparent!important;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-html[data-var="erp"][data-navdark] .erp-apps,html[data-var="erp"][data-navdark] .erp-appname{color:#fff}
-html[data-var="erp"][data-navdark] .erp-apps:hover{background:rgba(255,255,255,.12);color:#fff}
-html[data-var="erp"][data-navdark] .erp-logo{background:#fff;border-radius:5px;padding:2px 6px;height:26px;box-sizing:border-box}
-html[data-var="erp"][data-navdark] .erp-menu button{color:rgba(255,255,255,.78)}
-html[data-var="erp"][data-navdark] .erp-menu button:hover{color:#fff;background:rgba(255,255,255,.1)}
-html[data-var="erp"][data-navdark] .erp-menu button.on{color:#fff;background:rgba(255,255,255,.14);border-bottom-color:#fff}
-html[data-var="erp"][data-navdark] .top-actions .btn,html[data-var="erp"][data-navdark] .top-actions .btn:not(.primary):not(.ghost){background:rgba(255,255,255,.12)!important;border-color:transparent!important;color:#fff!important}
-html[data-var="erp"][data-navdark] .top-actions .btn:hover{background:rgba(255,255,255,.22)!important}
-html[data-var="erp"][data-navdark] .top-actions .seg{background:rgba(255,255,255,.12)!important;border-color:transparent!important}
-html[data-var="erp"][data-navdark] .top-actions .seg button{color:rgba(255,255,255,.8)!important;background:transparent!important}
-html[data-var="erp"][data-navdark] .top-actions .seg button.on{background:#fff!important;color:var(--nav-bg)!important}
-html[data-var="erp"][data-navdark] .erp-user{background:#fff;color:var(--nav-bg)}
-html[data-var="erp"][data-navdark] .erp-dd .btn{color:var(--ink)!important;background:#e7e9ed!important}
-html[data-var="erp"][data-navdark] .erp-dd .btn.ghost{background:transparent!important}
-html[data-var="erp"][data-navdark] #btnMine .cnt{background:#fff;color:var(--nav-bg)}html[data-var="erp"][data-navdark] #btnMine .cnt.bad{background:#f04438;color:#fff}
-/* the accent shows on page elements too */
-html[data-var="erp"] .erp-kpi:hover{border-color:var(--accent)}
-html[data-var="erp"] .td-prog i{background:var(--accent)}
 /* Compact density: more rows on one screen */
 html[data-var="erp"][data-dens]{--nav-h:40px}
 html[data-var="erp"][data-dens] body{font-size:12.5px}
@@ -838,6 +806,166 @@ html[data-theme="dark"] .nt-card textarea{color:#1f2328}
 .rp-filt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rp-filt select,.rp-filt input{border:1px solid var(--line);border-radius:5px;padding:5px 8px;font:inherit;font-size:13px;background:var(--surface);color:var(--ink)}
 .rp-pos{color:var(--ok)}.rp-neg{color:var(--bad)}
 .mf-util th.fut,.mf-util td.fut{color:var(--ink-3);background-color:var(--surface-2)}
+/* =====================================================================================================
+   4 LOOKS (look.js): 1 lav — Лаванда · 2 navy — хар хөх цэс + өнгөт картууд · 3 glass — шилэн · 4 neon — харанхуй неон
+   Frame: left sidebar | topbar (search · tabs · bell) | side list | main
+   ===================================================================================================== */
+html[data-var="erp"]{--sb-w:250px;--nav-h:60px;--rc:14px;--sh:0 4px 18px rgba(30,32,80,.06);--cb:var(--line);--sb-bg:var(--surface);--sb-ink:var(--ink-2);--sb-hover:var(--surface-2);--sb-on-bg:var(--accent-soft);--sb-on-ink:var(--accent);--sb-sub-on:var(--accent);--sb-line:var(--line);--sb-card:var(--accent-soft);--tb-bg:var(--surface)}
+html[data-var="erp"][data-sbmin]{--sb-w:74px}
+html[data-var="erp"] .app{grid-template-columns:var(--sb-w) 320px minmax(0,1fr)!important;grid-template-rows:var(--nav-h) minmax(0,1fr)!important;transition:grid-template-columns .25s ease}
+html[data-var="erp"] .top{grid-column:2/-1!important;background:var(--tb-bg)!important;padding:0 18px!important;gap:10px!important}
+html[data-var="erp"] .side{grid-column:2!important}
+html[data-var="erp"] .main{grid-column:3!important}
+html[data-var="erp"][data-erpfull] .main{grid-column:2/-1!important}
+html[data-var="erp"] .erp-apps,html[data-var="erp"] .erp-logo,html[data-var="erp"] .erp-appname,html[data-var="erp"] #btnMine{display:none!important}
+html[data-var="erp"] .erp-menu button{border-radius:8px 8px 0 0}
+/* ---- sidebar ---- */
+.erp-sb{grid-column:1;grid-row:1/-1;display:flex;flex-direction:column;gap:12px;background:var(--sb-bg);color:var(--sb-ink);border-right:1px solid var(--sb-line);padding:16px 12px 14px;overflow:hidden;z-index:30;min-width:0}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:2px 4px 10px;min-height:44px}
+.sb-brand img{height:30px;max-width:150px;object-fit:contain;flex:none;border-radius:6px}
+.sb-mark{width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 14px var(--f-ui);font-style:normal;flex:none}
+.sb-bt{display:none}
+.sb-min{margin-left:auto;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--sb-ink);display:grid;place-items:center;cursor:pointer;flex:none}.sb-min:hover{background:var(--sb-hover)}.sb-min svg{width:18px;height:18px}
+.sb-nav{flex:1;overflow-y:auto;overflow-x:hidden;display:grid;gap:3px;align-content:start;scrollbar-width:thin;margin:0 -4px;padding:0 4px}
+.sb-i{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:inherit;padding:10px 12px;border-radius:10px;font:500 14px var(--f-ui);cursor:pointer;text-align:left;position:relative;transition:background .18s,color .18s,box-shadow .18s}
+.sb-i i{width:20px;height:20px;display:grid;place-items:center;flex:none}.sb-i i svg{width:20px;height:20px}
+.sb-i span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-i em{font-style:normal;background:#f04438;color:#fff;border-radius:999px;font-size:10.5px;line-height:16px;padding:0 6px;font-weight:700}
+.sb-i .chev{transition:transform .22s;opacity:.55;flex:none}.sb-g.open .chev{transform:rotate(180deg)}
+.sb-i:hover{background:var(--sb-hover)}
+.sb-g.on>.sb-i{background:var(--sb-on-bg);color:var(--sb-on-ink);font-weight:600;box-shadow:var(--sb-on-sh,none)}
+.sb-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}.sb-g.open .sb-sub{grid-template-rows:1fr}
+.sb-sub>div{overflow:hidden;display:grid;gap:1px;padding:2px 0 4px 30px}
+.sb-sub button{border:0;background:transparent;color:var(--sb-ink);text-align:left;padding:7px 10px 7px 16px;border-radius:8px;font:13px var(--f-ui);cursor:pointer;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-sub button::before{content:'';position:absolute;left:3px;top:50%;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3;transform:translateY(-50%)}
+.sb-sub button:hover{background:var(--sb-hover)}.sb-sub button.on{color:var(--sb-sub-on);font-weight:600}.sb-sub button.on::before{opacity:1}
+.sb-card{background:var(--sb-card);border-radius:14px;padding:14px;display:grid;gap:6px;color:var(--sb-card-ink,var(--ink))}
+.sb-card .sbc-ic{font-size:22px}.sb-card b{font-size:14px}.sb-card p{margin:0;font-size:12.5px;opacity:.8}.sb-card p .bad{color:#f04438}
+.sbc-b{border:0;border-radius:10px;padding:8px 10px;background:var(--accent);color:#fff;font:600 12.5px var(--f-ui);cursor:pointer;margin-top:4px;transition:transform .15s,box-shadow .15s}.sbc-b:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 35%,transparent)}
+.sb-foot{display:flex;align-items:center;gap:8px;padding:4px 8px;font-size:15px}.sb-foot small{font-size:12px;margin-left:4px;opacity:.75}
+.sb-tg{width:42px;height:24px;border-radius:999px;border:0;background:var(--line);position:relative;cursor:pointer;padding:0;transition:background .2s}.sb-tg i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.3,.7,.3,1.3)}.sb-tg.on{background:var(--accent)}.sb-tg.on i{transform:translateX(18px)}
+html[data-sbmin] .sb-i span,html[data-sbmin] .sb-i .chev,html[data-sbmin] .sb-sub,html[data-sbmin] .sb-card,html[data-sbmin] .sb-foot span,html[data-sbmin] .sb-foot small,html[data-sbmin] .sb-brand img{display:none}
+html[data-sbmin] .sb-i{justify-content:center;padding:11px 0}html[data-sbmin] .sb-i em{position:absolute;top:3px;right:5px;padding:0 4px;font-size:9.5px}html[data-sbmin] .sb-brand{justify-content:center}html[data-sbmin] .sb-min{margin:0}html[data-sbmin] .sb-foot{justify-content:center}
+/* ---- topbar: search + bell ---- */
+.tb-search{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:40px;width:min(400px,28vw);flex:none;position:relative;color:var(--ink-3);transition:border-color .15s,box-shadow .15s}
+.tb-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tb-search input{border:0;background:transparent;outline:0;flex:1;min-width:0;font:13.5px var(--f-ui);color:var(--ink)}
+.tb-search kbd{font:600 10.5px var(--f-ui);color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--surface)}
+.tb-res{position:absolute;left:0;top:46px;width:min(520px,80vw);max-height:62vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(16,24,60,.18);padding:6px;z-index:95;animation:dsPop .16s ease-out}
+.tr-g{font:700 10.5px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:10px 10px 4px}
+.tr-i{display:grid;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:9px;cursor:pointer;color:var(--ink)}.tr-i span{font-size:12px;color:var(--ink-3)}.tr-i.on,.tr-i:hover{background:var(--accent-soft)}
+.tr-none{padding:14px;color:var(--ink-3);font-size:13px}
+.tb-bell{position:relative}.tb-bb{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;position:relative}.tb-bb svg{width:19px;height:19px}.tb-bb:hover{color:var(--ink)}
+.tb-bb em{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:999px;background:#f04438;color:#fff;font:700 10px/18px var(--f-ui);font-style:normal;padding:0 4px;box-shadow:0 0 0 2px var(--tb-bg);animation:dsPulse 2.4s ease-in-out infinite}
+.tb-bp{position:absolute;right:0;top:48px;width:390px;max-height:70vh;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(16,24,60,.2);z-index:95;overflow:hidden;animation:dsPop .16s ease-out}
+.bp-h{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line-2)}.bp-h span{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 8px;font-weight:700;font-size:12px}
+.bp-l{overflow:auto;padding:6px}.bp-i{display:flex;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:9px 8px;border-radius:10px;cursor:pointer;color:var(--ink);align-items:flex-start}.bp-i:hover{background:var(--surface-2)}
+.bp-i i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;flex:none;background:var(--surface-2)}.bp-i.bad i{background:#fee4e2}.bp-i.warn i{background:#fef0c7}
+.bp-i span{display:grid;min-width:0}.bp-i b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bp-i small{color:var(--ink-3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bp-none{padding:22px;text-align:center;color:var(--ink-3)}
+/* ---- surfaces: cards everywhere follow the look ---- */
+html[data-var="erp"] .ds-card,html[data-var="erp"] .ds-kpi,html[data-var="erp"] .erp-panel,html[data-var="erp"] .jcard,html[data-var="erp"] .erp-list,html[data-var="erp"] .erp-kpi,html[data-var="erp"] .mine-todo,html[data-var="erp"] .mine-notes,html[data-var="erp"] .erp-col{border-radius:var(--rc)!important;border-color:var(--cb)!important;box-shadow:var(--sh)}
+html[data-var="erp"] .erp-list{overflow:hidden}
+/* ---- dashboard ---- */
+.ds-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@media (max-width:1100px){.ds-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ds-kpi{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic ic" "t t" "v v" "s s" "sp sp";gap:4px;text-align:left;background:var(--surface);border:1px solid var(--cb);padding:18px 18px 12px;cursor:pointer;color:var(--ink);overflow:hidden;font-family:var(--f-ui);transition:transform .2s ease,box-shadow .2s ease}
+.ds-kpi:hover,.ds-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px color-mix(in srgb,var(--c,var(--accent)) 28%,transparent)}
+.ds-ic{grid-area:ic;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);margin-bottom:8px}.ds-ic svg{width:21px;height:21px}
+.ds-kpi .t{grid-area:t;font-size:13px;font-weight:600;color:var(--c)}
+.ds-kpi .v{grid-area:v;display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0}.ds-kpi .v b{font-size:clamp(20px,1.9vw,28px);font-weight:700;letter-spacing:-.02em;color:var(--ink)}.ds-kpi .v small{font-size:13px;color:var(--ink-3)}
+.ds-kpi .s{grid-area:s;font-size:12.5px;color:var(--ink-3)}.ds-d{font-weight:700;margin-right:3px}.ds-d.up{color:#12b76a}.ds-d.dn{color:#f04438}
+.ds-spark{grid-area:sp;width:100%;height:36px;margin-top:6px;overflow:visible}
+.ds-bar{grid-area:sp;height:8px;border-radius:999px;background:var(--line-2);margin:16px 0 10px;overflow:hidden}.ds-bar i{display:block;height:100%;border-radius:999px;background:var(--c)}
+.ds-row2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}.ds-row2.r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media (max-width:1100px){.ds-row2,.ds-row2.r3{grid-template-columns:1fr}}
+.ds-card{background:var(--surface);border:1px solid var(--cb);padding:16px 18px;transition:transform .2s ease,box-shadow .2s ease;min-width:0}
+.ds-ch{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.ds-ch h3{margin:0!important;font:700 15px var(--f-ui)!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:0!important}.ds-ch .sp{flex:1}.ds-ch small{font-size:12px}
+.ds-sel{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:9px;padding:5px 10px;font:500 12px var(--f-ui);cursor:pointer}.ds-sel:hover{color:var(--accent);border-color:var(--accent)}
+.ds-big{display:flex;align-items:baseline;gap:8px;margin-top:2px}.ds-big b{font-size:26px;letter-spacing:-.02em}.ds-big small{color:var(--ink-3);font-size:12.5px}
+.ds-cw{position:relative}.ds-chart{width:100%;height:auto;display:block;overflow:visible}.ds-chart text{font:11px var(--f-ui);fill:var(--ink-3)}.ds-chart .gl{stroke:var(--line-2)}.ds-chart .hv{stroke:var(--ink-3);stroke-dasharray:3 3;transition:opacity .15s}
+.ds-tip{position:absolute;top:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px rgba(16,24,60,.16);padding:8px 10px;display:grid;gap:3px;font-size:12px;min-width:160px;pointer-events:none;z-index:3}.ds-tip span{display:flex;align-items:center;gap:6px}.ds-tip em{margin-left:auto;font-style:normal;font-weight:700;font-family:var(--f-mono,monospace)}.ds-tip i{width:8px;height:8px;border-radius:50%}
+.ds-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:4px}.ds-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.ds-dw{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center}.ds-donut{width:150px;height:150px;flex:none}.ds-donut .dv{font:700 26px var(--f-ui);fill:var(--ink)}.ds-donut .dl{font:12px var(--f-ui);fill:var(--ink-3)}
+.ds-dl{display:grid;gap:2px;flex:1 1 190px;min-width:0}.ds-dl button{display:grid;grid-template-columns:10px minmax(0,1fr) auto 38px;white-space:nowrap;gap:8px;align-items:center;border:0;background:transparent;padding:6px 6px;border-radius:8px;cursor:pointer;color:var(--ink);text-align:left;font-size:13px}.ds-dl button:hover{background:var(--surface-2)}.ds-dl i{width:10px;height:10px;border-radius:50%}.ds-dl small{color:var(--ink-3);text-align:right}
+.ds-flow{container-type:inline-size}.ds-fl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}@container (max-width:980px){.ds-fl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ds-st{position:relative;border:0;background:color-mix(in srgb,var(--c) 11%,var(--surface));color:var(--ink);padding:12px 12px 12px 18px;cursor:pointer;text-align:left;display:grid;gap:2px;font-family:var(--f-ui);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,10px 50%);transition:transform .18s,background .18s}
+.ds-st:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:10px 0 0 10px}
+.ds-st:hover{background:color-mix(in srgb,var(--c) 22%,var(--surface));transform:translateY(-2px)}
+.ds-st .n{font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-st b{font-size:22px;color:var(--c)}.ds-st small{font-size:11px;color:var(--ink-3);white-space:nowrap}
+.ds-bars{display:grid;gap:12px;padding:4px 0}.ds-br{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:13px}.ds-br>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.ds-br .b{height:9px;border-radius:999px;background:var(--line-2);overflow:hidden}.ds-br .b i{display:block;height:100%;border-radius:999px}.ds-br b{text-align:right;font-family:var(--f-mono,monospace);font-size:12.5px}
+.ds-al{display:grid}.ds-al button{display:flex;gap:10px;align-items:flex-start;border:0;background:transparent;text-align:left;padding:8px 4px;border-bottom:1px solid var(--line-2);color:var(--ink);cursor:pointer}.ds-al button:last-child{border-bottom:0}.ds-al i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--accent-soft);color:var(--accent);flex:none;font-weight:700}.ds-al i.in{background:#d1fadf;color:#067647}
+.ds-al span{display:grid;min-width:0}.ds-al b{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-al small{color:var(--ink-3);font-size:11.5px}
+.ds-inv{padding:16px 0 6px}.ds-inv .ds-ch{padding:0 18px}.ds-t{width:100%;border-collapse:collapse;font-size:13px}.ds-t th{font-size:11.5px;color:var(--ink-3);font-weight:600;text-align:left;padding:8px 18px;border-bottom:1px solid var(--line-2)}.ds-t td{padding:10px 18px;border-bottom:1px solid var(--line-2)}.ds-t tr:last-child td{border-bottom:0}.ds-t .r{text-align:right}.ds-t tbody tr{cursor:pointer;transition:background .15s}.ds-t tbody tr:hover td{background:var(--surface-2)}
+.ds-pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600}.ds-pill.ok{background:#dcfae6;color:#067647}.ds-pill.bad{background:#fee4e2;color:#b42318}.ds-pill.warn{background:#fef0c7;color:#b54708}.ds-pill.info{background:#e0eaff;color:#3538cd}
+.ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{display:flex;align-items:baseline;gap:6px;border:1px solid var(--cb);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font:12.5px var(--f-ui);color:var(--ink-2);box-shadow:var(--sh);transition:transform .15s}.ds-chip:hover{transform:translateY(-1px)}.ds-chip b{color:var(--ink);font-size:14px}.ds-chip small{color:var(--ink-3)}.ds-chip.bad b{color:#f04438}
+html[data-var="erp"] .erp-hi h1{font-size:28px;font-weight:800;letter-spacing:-.02em}html[data-var="erp"] .erp-hi{display:grid;gap:2px}
+/* ---- animation ---- */
+@keyframes dsUp{from{opacity:0;transform:translateY(12px)}}
+@keyframes dsDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dsFade{from{opacity:0}}
+@keyframes dsGrow{from{width:0}}
+@keyframes dsDon{from{stroke-dasharray:0 400}}
+@keyframes dsPop{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes dsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.pg-in .eh-main>*,.pg-in .eh-side>*,.pg-in .mf-body>*,.pg-in .ds-kpis>*,.pg-in .erp-view,.pg-in .erp-cp,.pg-in .erp-form,.pg-in>.jcard,.pg-in .eng-main>*,.pg-in .ds-fl>*{animation:dsUp .5s cubic-bezier(.2,.7,.2,1) both}
+.pg-in .ds-kpis>:nth-child(2),.pg-in .eh-main>:nth-child(2),.pg-in .mf-body>:nth-child(2){animation-delay:.06s}.pg-in .ds-kpis>:nth-child(3),.pg-in .eh-main>:nth-child(3),.pg-in .mf-body>:nth-child(3){animation-delay:.12s}.pg-in .ds-kpis>:nth-child(4),.pg-in .eh-main>:nth-child(4),.pg-in .mf-body>:nth-child(4){animation-delay:.18s}.pg-in .eh-main>:nth-child(5),.pg-in .mf-body>:nth-child(5){animation-delay:.24s}.pg-in .eh-main>:nth-child(n+6),.pg-in .mf-body>:nth-child(n+6){animation-delay:.3s}.pg-in .eh-side>*{animation-delay:.15s}
+.pg-in .ln{stroke-dasharray:1;animation:dsDraw 1.2s cubic-bezier(.4,.2,.2,1) .15s both}.pg-in .ar{animation:dsFade .9s ease .35s both}
+.pg-in .dn{animation:dsDon .9s cubic-bezier(.4,.2,.2,1) both}
+.pg-in .ds-br .b i,.pg-in .ds-bar i,.pg-in .rp-bar .b i,.pg-in .erp-prog b,.pg-in .td-prog i{animation:dsGrow .9s cubic-bezier(.2,.7,.2,1) .2s both}
+.pg-in .erp-list tbody tr{animation:dsFade .4s ease both}
+.erp-dd,.mine-drawer,.po-dlgb{animation:dsPop .18s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ========== LOOK 1 · lav — Лаванда (цагаан цэс, зөөлөн нил хөх) ========== */
+html[data-var="erp"][data-erpt="lav"]:not([data-theme="dark"]){--bg:#f4f5fb;--surface:#fff;--surface-2:#f7f8fd;--line:#e9eaf4;--line-2:#f0f1f8;--ink:#1e1f3b;--ink-2:#5d6081;--ink-3:#9ea1bd;--accent:#7176f2;--accent-soft:#eef0ff;--acc:#7176f2;--ok:#12b76a;--bad:#f04438;--cb:transparent;--sh:0 6px 24px rgba(113,118,242,.08);--rc:14px;--sb-bg:#fff;--sb-ink:#6b6e8f;--sb-hover:#f5f6ff;--sb-on-bg:#eef0ff;--sb-on-ink:#4f55e6;--sb-sub-on:#4f55e6;--sb-card:linear-gradient(135deg,#eef0ff,#f7eefe);--tb-bg:#f4f5fb}
+html[data-var="erp"][data-erpt="lav"] .erp-sb{border-right:0;box-shadow:4px 0 24px rgba(113,118,242,.06)}
+html[data-var="erp"][data-erpt="lav"] .sb-g.on>.sb-i::before{content:'';position:absolute;left:-12px;top:6px;bottom:6px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+html[data-var="erp"][data-erpt="lav"] .top{border-bottom-color:transparent!important}
+html[data-var="erp"][data-erpt="lav"] .tb-search,html[data-var="erp"][data-erpt="lav"] .tb-bb{background:#e9ebf7;border-color:transparent}
+html[data-var="erp"][data-erpt="lav"] .ds-ic{border-radius:12px;background:var(--c);color:#fff}
+
+/* ========== LOOK 2 · navy — хар хөх цэс, өнгөт KPI картууд ========== */
+html[data-var="erp"][data-erpt="navy"]:not([data-theme="dark"]){--bg:#f5f6fb;--surface:#fff;--surface-2:#f6f7fc;--line:#eceef5;--line-2:#f1f2f8;--ink:#12142b;--ink-2:#55597a;--ink-3:#9a9eb8;--accent:#6d4cf6;--accent-soft:#f0ebff;--acc:#6d4cf6;--ok:#12b76a;--bad:#f04438;--cb:#eceef5;--sh:0 2px 10px rgba(18,20,43,.04);--rc:16px;--sb-bg:linear-gradient(180deg,#141631 0%,#1b1e45 100%);--sb-ink:#b9bcdc;--sb-hover:rgba(255,255,255,.06);--sb-on-bg:linear-gradient(90deg,#6d4cf6,#8f6bff);--sb-on-ink:#fff;--sb-on-sh:0 8px 20px rgba(109,76,246,.4);--sb-sub-on:#fff;--sb-line:transparent;--sb-card:rgba(255,255,255,.06);--sb-card-ink:#fff;--tb-bg:#fff}
+html[data-var="erp"][data-erpt="navy"] .sb-brand img{background:#fff;padding:3px 7px;height:32px}
+html[data-var="erp"][data-erpt="navy"] .sb-card{border:1px solid rgba(255,255,255,.08)}
+html[data-var="erp"][data-erpt="navy"] .sb-tg{background:rgba(255,255,255,.15)}
+html[data-var="erp"][data-erpt="navy"] .ds-kpi{background:color-mix(in srgb,var(--c) 6%,#fff);border-color:color-mix(in srgb,var(--c) 22%,#fff)!important}
+html[data-var="erp"][data-erpt="navy"] .ds-ic{background:var(--c);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+html[data-var="erp"][data-erpt="navy"] .btn.primary{background:linear-gradient(90deg,#6d4cf6,#8f6bff)!important;border-color:transparent!important}
+
+/* ========== LOOK 3 · glass — шилэн, цайвар градиент ========== */
+html[data-var="erp"][data-erpt="glass"]:not([data-theme="dark"]){--bg:#eef2fb;--surface:rgba(255,255,255,.66);--surface-2:rgba(255,255,255,.5);--line:rgba(120,140,210,.2);--line-2:rgba(120,140,210,.12);--ink:#18214d;--ink-2:#4b557e;--ink-3:#8790b5;--accent:#4f6df5;--accent-soft:rgba(79,109,245,.12);--acc:#4f6df5;--ok:#12b76a;--bad:#f04438;--cb:rgba(255,255,255,.85);--sh:0 8px 32px rgba(70,90,180,.10),inset 0 1px 0 rgba(255,255,255,.8);--rc:18px;--sb-bg:rgba(255,255,255,.5);--sb-ink:#4b557e;--sb-hover:rgba(255,255,255,.6);--sb-on-bg:rgba(79,109,245,.14);--sb-on-ink:#3550e0;--sb-sub-on:#3550e0;--sb-line:rgba(255,255,255,.8);--sb-card:linear-gradient(135deg,rgba(79,109,245,.85),rgba(139,92,246,.85));--sb-card-ink:#fff;--tb-bg:transparent}
+html[data-var="erp"][data-erpt="glass"] body{background:radial-gradient(1100px 700px at 8% -5%,#d9e3ff 0%,transparent 60%),radial-gradient(900px 650px at 100% 25%,#ecdfff 0%,transparent 60%),radial-gradient(900px 600px at 40% 105%,#d8f0ff 0%,transparent 60%),#eef2fb fixed}
+html[data-var="erp"][data-erpt="glass"] .main,html[data-var="erp"][data-erpt="glass"] .side{background:transparent!important}
+html[data-var="erp"][data-erpt="glass"] .erp-sb{margin:12px 0 12px 12px;border-radius:22px;border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(70,90,180,.12)}
+html[data-var="erp"][data-erpt="glass"] .top{border-bottom:0!important;backdrop-filter:blur(12px)}
+html[data-var="erp"][data-erpt="glass"] .sb-card .sbc-b{background:#fff;color:#3550e0}
+html[data-var="erp"][data-erpt="glass"] .ds-card,html[data-var="erp"][data-erpt="glass"] .ds-kpi,html[data-var="erp"][data-erpt="glass"] .erp-panel,html[data-var="erp"][data-erpt="glass"] .jcard,html[data-var="erp"][data-erpt="glass"] .erp-list,html[data-var="erp"][data-erpt="glass"] .mine-todo,html[data-var="erp"][data-erpt="glass"] .mine-notes,html[data-var="erp"][data-erpt="glass"] .erp-cp{backdrop-filter:blur(14px)}
+html[data-var="erp"][data-erpt="glass"] .erp-cp{background:rgba(255,255,255,.45)!important}
+html[data-var="erp"][data-erpt="glass"] .erp-dd,html[data-var="erp"][data-erpt="glass"] .tb-res,html[data-var="erp"][data-erpt="glass"] .tb-bp,html[data-var="erp"][data-erpt="glass"] .po-dlgb,html[data-var="erp"][data-erpt="glass"] .mine-drawer,html[data-var="erp"][data-erpt="glass"] .ds-tip{background:rgba(255,255,255,.9);backdrop-filter:blur(20px)}
+html[data-var="erp"][data-erpt="glass"] input,html[data-var="erp"][data-erpt="glass"] select,html[data-var="erp"][data-erpt="glass"] textarea{background-color:rgba(255,255,255,.75)}
+html[data-var="erp"][data-erpt="glass"] .ds-ic{border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 20%,#fff),color-mix(in srgb,var(--c) 8%,#fff));box-shadow:inset 0 1px 0 #fff}
+
+/* ========== LOOK 4 · neon — харанхуй неон ========== */
+html[data-var="erp"][data-erpt="neon"][data-theme]{--bg:#070c22;--surface:#0c1431;--surface-2:#111b3c;--line:rgba(96,140,255,.18);--line-2:rgba(96,140,255,.10);--ink:#e9efff;--ink-2:#a7b2d8;--ink-3:#6c79a5;--accent:#3b82f6;--accent-soft:rgba(59,130,246,.16);--acc:#3b82f6;--ok:#2dd4bf;--bad:#fb7185;--warn:#fbbf24;--cb:rgba(80,130,255,.24);--sh:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(140,180,255,.06);--rc:16px;--sb-bg:rgba(9,15,38,.92);--sb-ink:#97a3cc;--sb-hover:rgba(80,130,255,.08);--sb-on-bg:linear-gradient(90deg,rgba(59,130,246,.28),rgba(59,130,246,.08));--sb-on-ink:#fff;--sb-on-sh:inset 0 0 0 1px rgba(59,130,246,.55),0 0 18px -4px rgba(59,130,246,.6);--sb-sub-on:#7cc4ff;--sb-line:rgba(80,130,255,.16);--sb-card:linear-gradient(160deg,rgba(59,130,246,.16),rgba(139,92,246,.12));--sb-card-ink:#e9efff;--tb-bg:transparent}
+html[data-var="erp"][data-erpt="neon"] body{background:radial-gradient(900px 520px at 85% -10%,rgba(56,189,248,.14),transparent 60%),radial-gradient(900px 640px at -5% 105%,rgba(139,92,246,.14),transparent 60%),#060a1d fixed}
+html[data-var="erp"][data-erpt="neon"] .main,html[data-var="erp"][data-erpt="neon"] .side{background:transparent!important}
+html[data-var="erp"][data-erpt="neon"] .erp-sb{margin:12px 0 12px 12px;border-radius:18px;border:1px solid var(--sb-line)}
+html[data-var="erp"][data-erpt="neon"] .sb-brand img{background:#fff;padding:3px 7px;height:32px}
+html[data-var="erp"][data-erpt="neon"] .top{border-bottom:1px solid var(--line-2)!important}
+html[data-var="erp"][data-erpt="neon"] .ds-card,html[data-var="erp"][data-erpt="neon"] .ds-kpi,html[data-var="erp"][data-erpt="neon"] .erp-panel,html[data-var="erp"][data-erpt="neon"] .jcard,html[data-var="erp"][data-erpt="neon"] .erp-list,html[data-var="erp"][data-erpt="neon"] .mine-todo,html[data-var="erp"][data-erpt="neon"] .mine-notes{background:linear-gradient(180deg,rgba(17,29,66,.92),rgba(10,17,42,.92))!important}
+html[data-var="erp"][data-erpt="neon"] .ds-kpi{box-shadow:var(--sh),0 0 30px -12px var(--c)}
+html[data-var="erp"][data-erpt="neon"] .ds-kpi:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 0 36px -8px var(--c)}
+html[data-var="erp"][data-erpt="neon"] .ds-ic{border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),0 0 16px -4px var(--c)}
+html[data-var="erp"][data-erpt="neon"] .ds-chart .ln{filter:drop-shadow(0 0 5px currentColor)}
+html[data-var="erp"][data-erpt="neon"] .ds-st{background:color-mix(in srgb,var(--c) 16%,#0c1431)}
+html[data-var="erp"][data-erpt="neon"] .nt-card textarea{color:#1f2328}
+html[data-var="erp"][data-erpt="neon"] .ds-pill.ok{background:rgba(45,212,191,.15);color:#5eead4}html[data-var="erp"][data-erpt="neon"] .ds-pill.bad{background:rgba(251,113,133,.15);color:#fda4af}html[data-var="erp"][data-erpt="neon"] .ds-pill.warn{background:rgba(251,191,36,.15);color:#fcd34d}html[data-var="erp"][data-erpt="neon"] .ds-pill.info{background:rgba(99,102,241,.2);color:#a5b4fc}
+html[data-var="erp"][data-erpt="neon"] .btn.primary{background:linear-gradient(90deg,#2563eb,#3b82f6)!important;border-color:transparent!important;box-shadow:0 0 18px -6px #3b82f6!important}
+html[data-var="erp"][data-erpt="neon"] .bp-i.bad i{background:rgba(251,113,133,.15)}html[data-var="erp"][data-erpt="neon"] .bp-i.warn i{background:rgba(251,191,36,.15)}
+html[data-var="erp"][data-erpt="neon"] .ds-al i.in{background:rgba(45,212,191,.15);color:#5eead4}
+
+html[data-var="erp"] #btnTheme{display:none!important}
+.ds-dl span{overflow:hidden;text-overflow:ellipsis}
 
 </style>
 
@@ -870,7 +998,7 @@ html[data-theme="dark"] .nt-card textarea{color:#1f2328}
     <div class="top-actions">
       <div class="mco"><b>Kh International</b><small>ISO 9001 · Know us, know the quality</small></div>
       <div class="seg notr" id="langSeg" role="group" aria-label="Language"><button data-lang="mn" title="Монгол">МН</button><button data-lang="en" title="English">EN</button></div>
-      <select id="skinSel" class="inp sm" aria-label="Өнгө" title="Өнгөний загвар" style="width:auto;padding:5px 8px"><option value="kh">Өнгө: KH улбар шар (цагаан навбар)</option><option value="odoo">Өнгө: Odoo нил ягаан</option><option value="steel">Өнгө: Ган цэнхэр</option><option value="graphite">Өнгө: Графит + улбар шар</option><option value="green">Өнгө: Ногоон</option></select><select id="densSel" class="inp sm" aria-label="Нягтрал" title="Мөр, товчны хэмжээ" style="width:auto;padding:5px 8px"><option value="">Хэмжээ: Энгийн</option><option value="c">Хэмжээ: Нягт (их мэдээлэл)</option></select>
+      <select id="skinSel" class="inp sm" aria-label="Загвар" title="Програмын загвар" style="width:auto;padding:5px 8px"><option value="lav">Загвар 1: Лаванда (цайвар, хөнгөн)</option><option value="navy">Загвар 2: Хар хөх цэс + өнгөт картууд</option><option value="glass">Загвар 3: Шилэн (glass)</option><option value="neon">Загвар 4: Харанхуй неон</option></select><select id="densSel" class="inp sm" aria-label="Нягтрал" title="Мөр, товчны хэмжээ" style="width:auto;padding:5px 8px"><option value="">Хэмжээ: Энгийн</option><option value="c">Хэмжээ: Нягт (их мэдээлэл)</option></select>
       <button class="btn sm ghost" id="btnChat" type="button" title="Оффис, үйлдвэрийн дотоод чат — ерөнхий суваг, ажил бүрийн чат">💬 Чат</button>
       <button class="btn sm ghost" id="btnLink" type="button" title="Нөөц (OneDrive), оффис ↔ үйлдвэр синк, утаснаас бүртгэх">🔗 Холболт</button>
       <button class="btn sm savebtn" type="button" title="Бүх өгөгдлийг одоо хадгалах (Ctrl+S). Програм өөрөө ч автоматаар хадгалдаг.">💾 Хадгалах</button>
@@ -5458,13 +5586,15 @@ function i18nButtons() {
 }
 (() => {
   try { const t = localStorage.getItem(THEME_KEY); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) { }
-  { /* one look: Odoo 18-style ERP shell; themes change colours (incl. the navbar) and density */
-    const V = ['kh', 'odoo', 'steel', 'graphite', 'green'], h = document.documentElement;
-    const apply = (k, d) => { h.setAttribute('data-skin', 'modern'); h.setAttribute('data-var', 'erp'); h.setAttribute('data-erpt', k); h.toggleAttribute('data-navdark', k !== 'kh'); h.toggleAttribute('data-dens', d === 'c'); if (h.dataset.forcedDark) { h.setAttribute('data-theme', 'light'); h.dataset.forcedDark = ''; } if (typeof i18nButtons === 'function') i18nButtons(); };
-    let k = 'kh', d = ''; try { k = localStorage.getItem('kh-erpt') || 'kh'; d = localStorage.getItem('kh-dens') || ''; localStorage.removeItem('kh-skin2'); } catch (e) { }
-    if (k.endsWith('-c')) { d = 'c'; k = k.slice(0, -2); } if (!V.includes(k)) k = 'kh'; apply(k, d);
-    const sel = document.getElementById('skinSel'), ds = document.getElementById('densSel'), ch = () => { k = sel.value; d = ds ? ds.value : ''; try { localStorage.setItem('kh-erpt', k); localStorage.setItem('kh-dens', d); } catch (e) { } apply(k, d); if (typeof toast === 'function') toast('Загвар солигдлоо'); };
-    if (sel) { sel.value = k; sel.addEventListener('change', ch); } if (ds) { ds.value = d; ds.addEventListener('change', ch); } }
+  { /* four looks (lavender, navy sidebar, glass, dark neon) on one ERP shell with a left sidebar; density separate */
+    const V = ['lav', 'navy', 'glass', 'neon'], OLD = { kh: 'lav', odoo: 'lav', steel: 'navy', graphite: 'neon', green: 'glass' }, h = document.documentElement;
+    const apply = (k, d) => { h.setAttribute('data-skin', 'modern'); h.setAttribute('data-var', 'erp'); h.setAttribute('data-erpt', k); h.removeAttribute('data-navdark'); h.toggleAttribute('data-dens', d === 'c'); h.setAttribute('data-theme', k === 'neon' ? 'dark' : 'light'); try { localStorage.setItem(THEME_KEY, k === 'neon' ? 'dark' : 'light'); } catch (e) { } if (typeof i18nButtons === 'function') i18nButtons(); };
+    let k = '', d = ''; try { k = localStorage.getItem('kh-erpt') || ''; d = localStorage.getItem('kh-dens') || ''; localStorage.removeItem('kh-skin2'); } catch (e) { }
+    if (k.endsWith('-c')) { d = 'c'; k = k.slice(0, -2); } k = OLD[k] || k; if (!V.includes(k)) k = themeIsDark() ? 'neon' : 'lav'; apply(k, d);
+    const sel = document.getElementById('skinSel'), ds = document.getElementById('densSel');
+    window.erpTheme = (nk, nd) => { if (nk && V.includes(nk)) { if (nk !== 'neon') try { localStorage.setItem('kh-erpt-light', nk); } catch (e) { } k = nk; } if (nd != null) d = nd; try { localStorage.setItem('kh-erpt', k); localStorage.setItem('kh-dens', d); } catch (e) { } apply(k, d); if (sel) sel.value = k; if (ds) ds.value = d; if (typeof i18nRerender === 'function') try { i18nRerender(); } catch (e) { } if (typeof sbSync === 'function') sbSync(); };
+    window.erpThemeNow = () => k;
+    if (sel) { sel.value = k; sel.addEventListener('change', () => erpTheme(sel.value)); } if (ds) { ds.value = d; ds.addEventListener('change', () => erpTheme(null, ds.value)); } }
   document.documentElement.lang = LANG === 'en' ? 'en' : 'mn';
   trObs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TR_ATTRS });
   if (LANG === 'en') trWalk(document.body);
@@ -16569,7 +16699,7 @@ function rpChart(rows, keys) {
   const nice = (() => { const e = Math.pow(10, Math.floor(Math.log10(mx))), f = mx / e; return (f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; })(), y = v => H - P.b - v / nice * (H - P.t - P.b);
   let g = ''; for (let i = 0; i <= 4; i++) { const v = nice * i / 4; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v / 1e6, v / 1e6 < 10 ? 1 : 0)}</text>`; }
   rows.forEach((r, i) => { const x0 = P.l + i * gw + (gw - bw * keys.length) / 2; keys.forEach(([k, , c], j) => { const v = r[k]; if (v > 0) g += `<rect x="${x0 + j * bw}" y="${y(v)}" width="${bw - 2}" height="${H - P.b - y(v)}" rx="2" fill="${c}"><title>${r.m} · ${money(v)} ₮</title></rect>`; }); g += `<text x="${P.l + i * gw + gw / 2}" y="${H - 8}" text-anchor="middle">${r.m.slice(2).replace('-', '.')}</text>`; });
-  return `<svg class="rp-chart" viewBox="0 0 ${W} ${H}" style="color:var(--ink-3)">${g}<text x="6" y="12">сая ₮</text></svg><div class="rp-leg">${keys.map(([, n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div>`;
+  return `<svg class="rp-chart" viewBox="0 0 ${W} ${H}" style="color:var(--ink-3)">${g}<text x="${P.l + 4}" y="9">сая ₮</text></svg><div class="rp-leg">${keys.map(([, n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div>`;
 }
 function rpSalesPage(el) {
   const R = rpMonths(), S1 = k => R.reduce((a, r) => a + r[k], 0), dec = R.reduce((a, r) => a + r.nW + r.lost, 0), wr = dec ? R.reduce((a, r) => a + r.nW, 0) / Math.max(1, R.reduce((a, r) => a + r.nQ, 0)) * 100 : null;
@@ -16696,6 +16826,192 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#mineDr
 /* startup reminder — once a day */
 setTimeout(() => { try { const k = 'kh-mine-rem'; if (localStorage.getItem(k) === today()) return; const l = MINE.todos.filter(t => !t.done && t.due && t.due < today()).length, d = MINE.todos.filter(t => !t.done && t.due === today()).length; if (l || d) { toast(`📝 Өнөөдөр ${d} TODO${l ? `, ${l} хугацаа хэтэрсэн` : ''} — Ctrl+Shift+T`, 7000); localStorage.setItem(k, today()); } } catch (e) { } }, 4000);
 
+/* ================= Kh International — 4 загвар: зүүн талын цэс (sidebar), дээд мөрөнд хайлт · мэдэгдэл, хуудас солигдох хөдөлгөөн =================
+   Загвар 1 «Лаванда», 2 «Хар хөх цэс», 3 «Шилэн», 4 «Харанхуй неон» — өнгө, сүүдэр, булангийн радиусыг erp.css-ийн [data-erpt] өөрчилнө. */
+const SB = { min: false, open: {} };
+try { const o = JSON.parse(localStorage.getItem('kh-sb') || '{}'); SB.min = !!o.min; SB.open = o.open || {}; } catch (e) { }
+const sbSave = () => { try { localStorage.setItem('kh-sb', JSON.stringify({ min: SB.min, open: SB.open })); } catch (e) { } };
+const sbChev = '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function sbBuild() {
+  if (!erpOn() || $('#erpSb')) return;
+  const logo = ($('.top .brand-logo') || {}).src || '', sb = document.createElement('aside'); sb.id = 'erpSb'; sb.className = 'erp-sb';
+  sb.innerHTML = `<div class="sb-brand">${logo ? `<img src="${logo}" alt="">` : '<i class="sb-mark">KH</i>'}<div class="sb-bt"><b>Kh International</b><small>Fabrication ERP · ISO 9001</small></div><button class="sb-min" title="Цэсийг жижигрүүлэх / томруулах">${erpIcon('menu')}</button></div>
+    <nav class="sb-nav" id="sbNav"></nav>
+    <div class="sb-card" id="sbCard"></div>
+    <div class="sb-foot"><span title="Цайвар">☀</span><button class="sb-tg" id="sbTg" role="switch" title="Цайвар / харанхуй"><i></i></button><span title="Харанхуй">☾</span><small id="sbTgL"></small></div>`;
+  const app = $('#app'); app.insertBefore(sb, app.firstChild);
+  sb.querySelector('.sb-min').addEventListener('click', () => { SB.min = !SB.min; sbSave(); sbSync(); });
+  sb.querySelector('#sbTg').addEventListener('click', () => { const dark = erpThemeNow() === 'neon'; let l = 'lav'; try { l = localStorage.getItem('kh-erpt-light') || 'lav'; } catch (e) { } erpTheme(dark ? l : 'neon'); });
+  sb.querySelector('#sbNav').addEventListener('click', e => {
+    const s = e.target.closest('[data-erp]'); if (s) { erpGo(s.dataset.erp); return; }
+    const a = e.target.closest('[data-sbapp]'); if (!a) return; const A = ERP_APPS.find(x => x.k === a.dataset.sbapp); if (!A) return;
+    const cur = erpAppOf(ERP.route); if (A.items.length === 1 || SB.min) { erpGo(A.items[0][0]); return; }
+    if (cur.k === A.k) { SB.open[A.k] = !(SB.open[A.k] ?? true); sbSave(); sbSync(); } else { SB.open[A.k] = true; sbSave(); erpGo(A.items[0][0]); }
+  });
+  /* topbar: global search + notifications */
+  const top = $('.top'), acts = top.querySelector('.top-actions'), nav = $('#erpNav');
+  const srch = document.createElement('div'); srch.className = 'tb-search'; srch.innerHTML = `${erpIcon('search').replace('<svg', '<svg width="16" height="16"')}<input id="tbQ" placeholder="Хайх: ажил, үнийн санал, захиалагч, MO, PO, нэхэмжлэх…" autocomplete="off"><kbd>Ctrl K</kbd><div class="tb-res" id="tbRes" hidden></div>`;
+  top.insertBefore(srch, nav);
+  const bell = document.createElement('div'); bell.className = 'tb-bell'; bell.innerHTML = `<button class="tb-bb" id="tbBell" title="Мэдэгдэл">${erpIcon('bell')}<em hidden></em></button><div class="tb-bp" id="tbBp" hidden></div>`;
+  acts.insertBefore(bell, acts.querySelector('.erp-more'));
+  tbBindSearch(); bell.querySelector('#tbBell').addEventListener('click', e => { e.stopPropagation(); const p = $('#tbBp'); p.hidden = !p.hidden; if (!p.hidden) tbBellDraw(); });
+  document.addEventListener('click', e => { if (!bell.contains(e.target)) $('#tbBp').hidden = true; if (!srch.contains(e.target)) $('#tbRes').hidden = true; });
+  sbSync(); setTimeout(tbBellCount, 1500); setInterval(tbBellCount, 60000);
+}
+function sbSync() {
+  const sb = $('#erpSb'); if (!sb) return; document.documentElement.toggleAttribute('data-sbmin', SB.min);
+  const r = ERP.route || 'dash', cur = erpAppOf(r), cnt = {};
+  const badge = { qual: typeof ncrs === 'function' ? ncrs().filter(n => n.st !== 'closed').length : 0, buy: typeof pos === 'function' ? pos().filter(poLate).length : 0, team: typeof tasks === 'function' ? tasks().filter(t => t.status !== 'done' && t.assignee === S.me).length : 0, mfg: topJobs().filter(j => !isQ(j) && !['done', 'given'].includes(j.status) && j.due && j.due < today()).length };
+  sb.querySelector('#sbNav').innerHTML = ERP_APPS.map(a => { const on = a.k === cur.k, open = on && !SB.min && a.items.length > 1 && (SB.open[a.k] ?? true);
+    return `<div class="sb-g${on ? ' on' : ''}${open ? ' open' : ''}"><button class="sb-i" data-sbapp="${a.k}" title="${esc(a.n)}${cnt[a.k] ? ' — ' + esc(cnt[a.k]) : ''}" style="--ac:${a.c}"><i>${erpIcon(a.ic)}</i><span>${esc(a.n)}</span>${badge[a.k] ? `<em>${badge[a.k]}</em>` : ''}${a.items.length > 1 ? sbChev : ''}</button>
+      ${a.items.length > 1 ? `<div class="sb-sub"><div>${a.items.map(([k, n]) => `<button data-erp="${k}" class="${k === r ? 'on' : ''}">${esc(n)}</button>`).join('')}</div></div>` : ''}</div>`; }).join('');
+  const td = typeof mineTodos === 'function' ? mineTodos('today').length : 0, late = typeof MINE !== 'undefined' ? MINE.todos.filter(t => !t.done && t.due && t.due < today()).length : 0;
+  sb.querySelector('#sbCard').innerHTML = `<div class="sbc-ic">📝</div><b>Миний жагсаалт</b><p>${td ? `Өнөөдөр <b>${td}</b> зүйл${late ? `, <b class="bad">${late}</b> хэтэрсэн` : ''}` : 'Өнөөдрийн жагсаалт хоосон 🎉'}</p><button class="sbc-b">+ TODO / тэмдэглэл</button>`;
+  sb.querySelector('.sbc-b').onclick = () => mineDrawer(true);
+  const dark = typeof erpThemeNow === 'function' && erpThemeNow() === 'neon'; sb.querySelector('#sbTg').classList.toggle('on', dark); sb.querySelector('#sbTgL').textContent = dark ? 'Харанхуй' : 'Цайвар';
+}
+/* ---------- global search (Ctrl+K) ---------- */
+function tbFind(q) {
+  q = lc(q.trim()); if (q.length < 2) return []; const R = [], has = (...a) => a.some(v => lc(v || '').includes(q));
+  topJobs().forEach(j => { if (has(j.no, j.customer, j.title, j.po, j.quote && j.quote.no)) R.push({ g: isQ(j) ? 'Үнийн санал' : 'Ажил', t: `${j.no} · ${j.title || ''}`, s: j.customer || '', go: () => { erpGo(isQ(j) ? 'quotes' : 'jobs'); J.sel = j.id; J.sub = isQ(j) ? 'quote' : 'main'; renderJobs(); erpNav(); } }); });
+  (typeof mos === 'function' ? mos() : []).forEach(m => { if (has(m.no, m.item)) R.push({ g: 'Үйлдвэрлэлийн захиалга', t: `${m.no} · ${m.item || ''}`, s: mfJobTxt(m.job), go: () => mfGo('mo', m.id) }); });
+  (typeof pos === 'function' ? pos() : []).forEach(p => { if (has(p.no, p.sup)) R.push({ g: 'Худалдан авалт', t: `${p.no} · ${p.sup || ''}`, s: money(poSum(p)) + ' ₮', go: () => poGo('po', p.id) }); });
+  (typeof allInvoices === 'function' ? allInvoices() : []).forEach(({ i, job }) => { if (has(i.no, i.bill && i.bill.company, job && job.customer)) R.push({ g: 'Нэхэмжлэх', t: `${i.no || ''} · ${money(+i.amount || 0)} ₮`, s: (job && job.customer) || (i.bill && i.bill.company) || '', go: () => { if (typeof openInvoice === 'function') { openInvoice(i.id); erpNav(); } } }); });
+  (typeof ncrs === 'function' ? ncrs() : []).forEach(n => { if (has(n.no, n.desc, n.heat)) R.push({ g: 'NCR', t: `${n.no} · ${String(n.desc || '').slice(0, 50)}`, s: n.heat || '', go: () => mfGo('ncr', n.id) }); });
+  (S.certs || []).forEach(c => { if (has(c.heat, c.cert)) R.push({ g: 'Мөшгөлт', t: `Хайлалт ${c.heat}`, s: `${c.mat} ${c.thk}мм · ${c.sup || ''}`, go: () => { mfGo('trace'); MF.tq = c.heat; renderMfg(); } }); });
+  stk().forEach(it => { if (has(it.name, it.code, it.mat)) R.push({ g: 'Агуулах', t: stkName(it), s: `үлд. ${nf(+it.qty || 0, 2)} ${it.unit}`, go: () => { erpGo('stock'); } }); });
+  orgs().forEach(o => { if (has(o.name)) R.push({ g: 'Харилцагч', t: o.name, s: o.phone || '', go: () => erpGo('info:org') }); });
+  return R.slice(0, 40);
+}
+function tbBindSearch() {
+  const q = $('#tbQ'), box = $('#tbRes'); let R = [], sel = 0, tm;
+  const draw = () => { if (!R.length) { box.innerHTML = q.value.trim().length > 1 ? '<div class="tr-none">Олдсонгүй</div>' : ''; box.hidden = !box.innerHTML; return; } let g = ''; box.innerHTML = R.map((r, i) => { const h = r.g !== g ? `<div class="tr-g">${esc(r.g)}</div>` : ''; g = r.g; return `${h}<button class="tr-i${i === sel ? ' on' : ''}" data-i="${i}"><b>${esc(r.t)}</b><span>${esc(r.s)}</span></button>`; }).join(''); box.hidden = false; };
+  const go = i => { const r = R[i]; if (!r) return; box.hidden = true; q.value = ''; q.blur(); try { r.go(); } catch (e) { toast(e.message); } };
+  q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { R = tbFind(q.value); sel = 0; draw(); }, 140); });
+  q.addEventListener('focus', () => { if (R.length) box.hidden = false; });
+  q.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { sel = Math.min(R.length - 1, sel + 1); draw(); e.preventDefault(); } else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); draw(); e.preventDefault(); } else if (e.key === 'Enter') go(sel); else if (e.key === 'Escape') { box.hidden = true; q.blur(); } });
+  box.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); q.focus(); q.select(); } });
+}
+/* ---------- notifications (what needs attention now) ---------- */
+function tbAlerts() {
+  const A = [], JB = topJobs().filter(j => !isQ(j) && !['done', 'given'].includes(j.status));
+  JB.filter(j => j.due && j.due < today()).forEach(j => A.push({ c: 'bad', ic: '⏱', t: `${j.no} хугацаа хэтэрсэн`, s: `${j.customer || ''} · ${j.due}`, go: () => { erpGo('jobs'); J.sel = j.id; J.sub = 'main'; renderJobs(); erpNav(); } }));
+  JB.filter(j => j.due && j.due >= today() && j.due <= addDays(today(), 2)).forEach(j => A.push({ c: 'warn', ic: '⏳', t: `${j.no} ${j.due === today() ? 'өнөөдөр' : 'удахгүй'} дуусна`, s: `${j.customer || ''} · ${j.due}`, go: () => { erpGo('jobs'); J.sel = j.id; J.sub = 'main'; renderJobs(); erpNav(); } }));
+  (typeof receivables === 'function' ? receivables() : []).filter(r => r.st[0] === 'late').forEach(r => A.push({ c: 'bad', ic: '₮', t: `${r.i.no || 'Нэхэмжлэх'} төлбөр хэтэрсэн`, s: `${money(r.left)} ₮ · ${(r.j && r.j.customer) || ''}`, go: () => { if (typeof openInvoice === 'function') { openInvoice(r.i.id); erpNav(); } } }));
+  (typeof pos === 'function' ? pos() : []).filter(poLate).forEach(p => A.push({ c: 'warn', ic: '🛒', t: `${p.no} бараа ирээгүй`, s: `${p.sup} · ${p.need}`, go: () => poGo('po', p.id) }));
+  (typeof ncrs === 'function' ? ncrs() : []).filter(n => n.st !== 'closed').forEach(n => A.push({ c: n.caDue && n.caDue < today() ? 'bad' : 'warn', ic: '⚠', t: `${n.no} нээлттэй`, s: String(n.desc || '').slice(0, 60), go: () => mfGo('ncr', n.id) }));
+  (typeof gauges === 'function' ? gauges() : []).filter(g => gSt(g)[0] === 'over').forEach(g => A.push({ c: 'bad', ic: '📏', t: `${g.code || ''} ${g.name} тохируулга хэтэрсэн`, s: gNext(g), go: () => mfGo('gauge') }));
+  stk().filter(it => it.min > 0 && +it.qty <= +it.min).slice(0, 10).forEach(it => A.push({ c: 'warn', ic: '📦', t: `${stkName(it)} дутуу`, s: `үлд. ${nf(+it.qty || 0, 2)} / доод ${it.min}`, go: () => poGo('need') }));
+  if (typeof MINE !== 'undefined') MINE.todos.filter(t => !t.done && t.due && t.due <= today()).forEach(t => A.push({ c: t.due < today() ? 'bad' : 'warn', ic: '📝', t: t.t, s: t.due < today() ? `TODO хэтэрсэн · ${t.due}` : 'TODO өнөөдөр', go: () => mineDrawer(true) }));
+  return A;
+}
+function tbBellCount() { const e = $('#tbBell em'); if (!e) return; let n = 0; try { n = tbAlerts().length; } catch (x) { } e.textContent = n > 99 ? '99+' : n; e.hidden = !n; }
+function tbBellDraw() {
+  const p = $('#tbBp'), A = tbAlerts(); tbBellCount();
+  p.innerHTML = `<div class="bp-h"><b>Мэдэгдэл</b><span>${A.length}</span></div><div class="bp-l">${A.length ? A.slice(0, 40).map((a, i) => `<button class="bp-i ${a.c}" data-i="${i}"><i>${a.ic}</i><span><b>${esc(a.t)}</b><small>${esc(a.s || '')}</small></span></button>`).join('') : '<div class="bp-none">✓ Анхаарах зүйл алга</div>'}</div>`;
+  p.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { p.hidden = true; try { A[+b.dataset.i].go(); } catch (e) { } }));
+}
+/* ---------- page change animation (only when the page changes, not on every edit) ---------- */
+function pgAnim() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const m = $$('.main').find(x => !x.hidden); if (!m) return; m.classList.remove('pg-in'); void m.offsetWidth; m.classList.add('pg-in'); clearTimeout(m._pa); m._pa = setTimeout(() => m.classList.remove('pg-in'), 900);
+  m.querySelectorAll('[data-count]').forEach(countUp);
+}
+function countUp(el) {
+  const to = +el.dataset.count, dec = +el.dataset.dec || 0, t0 = performance.now(), D = 700; if (!isFinite(to)) return;
+  const f = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = nf(to * e, dec); if (k < 1) requestAnimationFrame(f); else el.textContent = nf(to, dec); }; requestAnimationFrame(f);
+}
+{ const _go = erpGo; erpGo = function (r, o) { const prev = ERP.route; const x = _go(r, o); if (r !== prev || r === 'dash') requestAnimationFrame(pgAnim); return x; }; }
+{ const _nv = erpNav; erpNav = function () { _nv(); sbSync(); }; }
+
+/* build now if the ERP shell is already up, otherwise when it is */
+if ($('#erpNav')) { sbBuild(); requestAnimationFrame(pgAnim); } else { const _eb = erpBuild; erpBuild = function () { _eb(); sbBuild(); }; }
+
+/* ================= Нүүр хуудасны график, KPI, ажлын урсгал ================= */
+const DS_C = { purple: '#7c5cff', green: '#12b76a', orange: '#f79009', blue: '#2e90fa', pink: '#ee46bc', teal: '#15b79e', red: '#f04438', gray: '#98a2b3' };
+function dsMonths(n) { const L = []; const d = new Date(today().slice(0, 7) + '-01T00:00:00Z'); for (let i = 0; i < n; i++) { L.unshift(d.toISOString().slice(0, 7)); d.setUTCMonth(d.getUTCMonth() - 1); } return L; }
+function dsData() {
+  const M = dsMonths(12), ix = {}; M.forEach((m, i) => ix[m] = i); const z = () => M.map(() => 0), won = z(), paid = z(), exp = z(), inv = z(), nWon = z();
+  topJobs().filter(j => !isQ(j)).forEach(j => { const i = ix[String(j.created || '').slice(0, 7)]; if (i != null) { won[i] += +(jobMoney(j).price) || 0; nWon[i]++; } ((j.prog && j.prog.exp) || []).forEach(e => { const k = ix[String(e.date || '').slice(0, 7)]; if (k != null) exp[k] += +e.amount || 0; }); });
+  allInvoices().forEach(({ i }) => { const k = ix[String(i.date || '').slice(0, 7)]; if (k != null) inv[k] += +i.amount || 0; (i.pays || []).forEach(p => { const k2 = ix[String(p.date || '').slice(0, 7)]; if (k2 != null) paid[k2] += +p.amount || 0; }); });
+  return { M, won, paid, exp, inv, nWon };
+}
+const dsDelta = (a, b, inv) => { if (!b) return a ? `<span class="ds-d up">шинэ</span>` : '<span class="ds-d">—</span>'; const p = (a - b) / b * 100, good = inv ? p <= 0 : p >= 0; return `<span class="ds-d ${good ? 'up' : 'dn'}">${p >= 0 ? '↗' : '↘'} ${nf(Math.abs(p), 1)}%</span>`; };
+function dsSpark(v, c) {
+  const W = 120, H = 34, mx = Math.max(1, ...v), mn = Math.min(0, ...v), y = x => H - 3 - (x - mn) / (mx - mn || 1) * (H - 8), dx = W / (v.length - 1 || 1);
+  const p = v.map((x, i) => `${i ? 'L' : 'M'}${(i * dx).toFixed(1)},${y(x).toFixed(1)}`).join(' ');
+  return `<svg class="ds-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="g${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${p} L${W},${H} L0,${H}Z" fill="url(#g${c.slice(1)})" class="ar"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="ln"/></svg>`;
+}
+const dsIco = { won: '<path d="M12 19V5M5 12l7-7 7 7"/>', paid: '<path d="M12 5v14M5 12l7 7 7-7"/>', exp: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-1.8 3-1.8s3 .8 3 1.8-1.3 1.6-3 1.9-3 .9-3 1.9 1.3 1.8 3 1.8 3-.8 3-1.8"/>', job: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>' };
+const dsI = (k, c) => `<i class="ds-ic" style="--c:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${dsIco[k]}</svg></i>`;
+function dsKpis(D, act, late) {
+  const L = D.M.length - 1, sl = a => a.slice(-7), mn = a => a[L] / 1e6, ot = act.length ? (act.length - late.length) / act.length * 100 : 100;
+  const card = (cls, k, c, title, v, dl, sub, sp, go) => `<button class="ds-kpi ${cls}" data-go="${go}" style="--c:${c}">${dsI(k, c)}<span class="t">${title}</span><span class="v"><b data-count="${v.n}" data-dec="${v.d || 0}">${nf(v.n, v.d || 0)}</b>${v.u ? `<small>${v.u}</small>` : ''}</span><span class="s">${dl} ${sub}</span>${sp}</button>`;
+  return `<div class="ds-kpis">
+    ${card('k1', 'won', DS_C.purple, 'Батлагдсан гэрээ · энэ сар', { n: mn(D.won), d: 1, u: 'сая ₮' }, dsDelta(D.won[L], D.won[L - 1]), 'өмнөх сараас', dsSpark(sl(D.won), DS_C.purple), 'jobs')}
+    ${card('k2', 'paid', DS_C.green, 'Орсон төлбөр · энэ сар', { n: mn(D.paid), d: 1, u: 'сая ₮' }, dsDelta(D.paid[L], D.paid[L - 1]), 'өмнөх сараас', dsSpark(sl(D.paid), DS_C.green), 'docs:invoices')}
+    ${card('k3', 'exp', DS_C.orange, 'Зардал · энэ сар', { n: mn(D.exp), d: 1, u: 'сая ₮' }, dsDelta(D.exp[L], D.exp[L - 1], 1), 'өмнөх сараас', dsSpark(sl(D.exp), DS_C.orange), 'rep')}
+    ${card('k4', 'job', DS_C.blue, 'Идэвхтэй ажил', { n: act.length }, `<span class="ds-d ${late.length ? 'dn' : 'up'}">${Math.round(ot)}%</span>`, 'хугацаандаа', `<span class="ds-bar"><i style="width:${Math.round(ot)}%"></i></span>`, 'jobs')}</div>`;
+}
+/* line / area chart with hover tooltip */
+function dsTrend(D) {
+  const W = 640, H = 230, P = { l: 44, r: 12, t: 14, b: 26 }, S1 = [['won', 'Батлагдсан гэрээ', DS_C.purple], ['paid', 'Орсон төлбөр', DS_C.teal], ['exp', 'Зардал', DS_C.orange]];
+  const mx = Math.max(1, ...S1.flatMap(([k]) => D[k])), e = Math.pow(10, Math.floor(Math.log10(mx))), nice = (mx / e <= 2 ? 2 : mx / e <= 5 ? 5 : 10) * e;
+  const n = D.M.length, x = i => P.l + i * (W - P.l - P.r) / (n - 1), y = v => H - P.b - v / nice * (H - P.t - P.b);
+  const sm = pts => pts.map((p, i) => { if (!i) return `M${p[0]},${p[1]}`; const q = pts[i - 1], cx = (q[0] + p[0]) / 2; return `C${cx},${q[1]} ${cx},${p[1]} ${p[0]},${p[1]}`; }).join(' ');
+  let g = ''; for (let i = 0; i <= 4; i++) { const v = nice * i / 4; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${nf(v / 1e6, v / 1e6 < 10 ? 1 : 0)}</text>`; }
+  D.M.forEach((m, i) => { if (i % 2 === n % 2 || i === n - 1) g += `<text x="${x(i)}" y="${H - 7}" text-anchor="middle">${m.slice(2).replace('-', '.')}</text>`; });
+  S1.forEach(([k, , c], si) => { const pts = D[k].map((v, i) => [x(i), y(v)]), p = sm(pts); if (si === 0) g += `<path d="${p} L${x(n - 1)},${H - P.b} L${x(0)},${H - P.b}Z" fill="url(#dsA)" class="ar"/>`; g += `<path d="${p}" fill="none" stroke="${c}" stroke-width="${si ? 2 : 2.6}" stroke-linecap="round" pathLength="1" class="ln" style="animation-delay:${si * 120}ms"/>`; });
+  const tot = D.won.reduce((a, b) => a + b, 0);
+  return `<div class="ds-card ds-trend"><div class="ds-ch"><div><h3>Борлуулалтын явц</h3><div class="ds-big"><b data-count="${tot / 1e6}" data-dec="1">${nf(tot / 1e6, 1)}</b><small>сая ₮ · 12 сард батлагдсан (тэнхлэг: сая ₮)</small></div></div><span class="sp"></span><button class="ds-sel" data-go="rep:sales">12 сар ›</button></div>
+    <div class="ds-cw"><svg class="ds-chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="dsA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${DS_C.purple}" stop-opacity=".30"/><stop offset="1" stop-color="${DS_C.purple}" stop-opacity="0"/></linearGradient></defs>${g}<line class="hv" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" style="opacity:0"/>${D.M.map((m, i) => `<rect class="hz" data-i="${i}" x="${x(i) - (W - P.l - P.r) / (n - 1) / 2}" y="${P.t}" width="${(W - P.l - P.r) / (n - 1)}" height="${H - P.t - P.b}" fill="transparent"/>`).join('')}</svg><div class="ds-tip" hidden></div></div>
+    <div class="ds-leg">${S1.map(([, nm, c]) => `<span><i style="background:${c}"></i>${nm}</span>`).join('')}</div></div>`;
+}
+function dsBindTrend(el, D) {
+  const svg = el.querySelector('.ds-trend svg'), tip = el.querySelector('.ds-tip'), hv = el.querySelector('.ds-trend .hv'); if (!svg) return;
+  svg.querySelectorAll('.hz').forEach(r => { r.addEventListener('mouseenter', () => { const i = +r.dataset.i, cx = +r.getAttribute('x') + +r.getAttribute('width') / 2; hv.setAttribute('x1', cx); hv.setAttribute('x2', cx); hv.style.opacity = 1;
+    tip.innerHTML = `<b>${D.M[i]}</b><span><i style="background:${DS_C.purple}"></i>Гэрээ <em>${money(D.won[i])}</em></span><span><i style="background:${DS_C.teal}"></i>Төлбөр <em>${money(D.paid[i])}</em></span><span><i style="background:${DS_C.orange}"></i>Зардал <em>${money(D.exp[i])}</em></span>`;
+    tip.hidden = false; const bw = svg.getBoundingClientRect().width / 640; tip.style.left = Math.min(svg.clientWidth - 170, Math.max(0, cx * bw - 80)) + 'px'; }); });
+  svg.addEventListener('mouseleave', () => { tip.hidden = true; hv.style.opacity = 0; });
+}
+function dsDonut(act) {
+  const C = [DS_C.gray, DS_C.blue, DS_C.purple, DS_C.orange, DS_C.green, DS_C.teal], st = JST.slice(0, 5).map(([k, n], i) => [k, n, act.concat(topJobs().filter(j => !isQ(j) && j.status === 'done')).filter(j => j.status === k).length, C[i]]).filter(x => x[2]);
+  const tot = st.reduce((a, x) => a + x[2], 0) || 1, R = 54, L = 2 * Math.PI * R; let off = 0;
+  const seg = st.map(([k, n, c, col], i) => { const len = c / tot * L, s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${Math.max(0, len - 2)} ${L}" stroke-dashoffset="${-off}" class="dn" style="animation-delay:${i * 90}ms"/>`; off += len; return s; }).join('');
+  return `<div class="ds-card ds-don"><div class="ds-ch"><h3>Ажлын төлөв</h3><span class="sp"></span><button class="ds-sel" data-go="jobs:kanban">Kanban ›</button></div>
+    <div class="ds-dw"><svg viewBox="0 0 140 140" class="ds-donut"><g transform="rotate(-90 70 70)"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--line-2)" stroke-width="20"/>${seg}</g><text x="70" y="68" text-anchor="middle" class="dv">${tot === 1 && !st.length ? 0 : tot}</text><text x="70" y="86" text-anchor="middle" class="dl">ажил</text></svg>
+    <div class="ds-dl">${st.length ? st.map(([k, n, c, col]) => `<button data-go="jobs:kanban"><i style="background:${col}"></i><span>${esc(n)}</span><b>${c}</b><small>${Math.round(c / tot * 100)}%</small></button>`).join('') : '<p class="note">Идэвхтэй ажил алга</p>'}</div></div></div>`;
+}
+/* the workflow: quote → job → preparation → production → QC → done → delivered → paid */
+function dsFlow(act) {
+  const QO = topJobs().filter(j => isQ(j) && ['draft', 'sent'].includes(j.qst || 'draft')), y0 = today().slice(0, 4) + '-01-01', JB = topJobs().filter(j => !isQ(j)), money2 = L => L.reduce((a, j) => a + (+(jobMoney(j).price) || 0), 0);
+  const qv = L => L.reduce((a, j) => { try { return a + quoteCalc(j).net; } catch (e) { return a; } }, 0), RC = typeof receivables === 'function' ? receivables() : [];
+  const S2 = [['Үнийн санал', QO.length, qv(QO), 'quotes', DS_C.gray], ...JST.slice(0, 5).map(([k, n], i) => { const L = JB.filter(j => j.status === k); return [n, L.length, money2(L), 'jobs:kanban', [DS_C.blue, DS_C.purple, DS_C.orange, DS_C.pink, DS_C.green][i]]; }),
+    ['Хүлээлгэсэн (энэ жил)', JB.filter(j => j.status === 'given' && (j.created || '') >= y0).length, money2(JB.filter(j => j.status === 'given' && (j.created || '') >= y0)), 'jobs', DS_C.teal], ['Төлбөр хүлээгдэж буй', RC.length, RC.reduce((a, r) => a + r.left, 0), 'docs:invoices', DS_C.red]];
+  return `<div class="ds-card ds-flow"><div class="ds-ch"><h3>Ажлын урсгал</h3><small class="muted">үнийн саналаас төлбөр хүртэл — дарж тухайн шат руу орно</small></div>
+    <div class="ds-fl">${S2.map(([n, c, v, go, col], i) => `<button class="ds-st" data-go="${go}" style="--c:${col};animation-delay:${i * 60}ms"><span class="n">${esc(n)}</span><b>${c}</b><small>${v ? nf(v / 1e6, v >= 1e8 ? 0 : 1) + ' сая ₮' : '—'}</small></button>`).join('')}</div></div>`;
+}
+function dsMach() {
+  if (typeof mfSchedule !== 'function') return ''; const SC = mfSchedule(), d1 = today(), d7 = addDays(today(), 6), M = machines().slice(0, 7);
+  const L = M.map(m => { const h = Object.entries(SC.used[m.id] || {}).filter(([d]) => d >= d1 && d <= d7).reduce((a, [, x]) => a + x, 0); return [m, h, +m.cap ? h / +m.cap * 100 : 0]; });
+  const col = p => p > 95 ? DS_C.red : p > 75 ? DS_C.orange : p > 30 ? DS_C.blue : DS_C.teal;
+  return `<div class="ds-card ds-mach"><div class="ds-ch"><h3>Ажлын байрны ачаалал</h3><small class="muted">ирэх 7 хоног</small><span class="sp"></span><button class="ds-sel" data-go="mfg:wc">Хуваарь ›</button></div>
+    <div class="ds-bars">${L.map(([m, h, p], i) => `<div class="ds-br"><span>${esc(m.name)}</span><span class="b"><i style="width:${Math.min(100, p)}%;background:${col(p)};animation-delay:${i * 70}ms"></i></span><b>${Math.round(p)}%</b></div>`).join('')}</div></div>`;
+}
+function dsInv() {
+  const A = (typeof allInvoices === 'function' ? allInvoices() : []).filter(o => !o.i.imp).sort((a, b) => String(b.i.date || '').localeCompare(String(a.i.date || ''))).slice(0, 6);
+  const st = i => { const p = invPaid(i), a = +i.amount || 0; return p >= a && a ? ['Төлсөн', 'ok'] : invState(i)[0] === 'late' ? ['Хэтэрсэн', 'bad'] : p > 0 ? ['Хэсэгчлэн', 'warn'] : ['Хүлээгдэж буй', 'info']; };
+  return `<div class="ds-card ds-inv"><div class="ds-ch"><h3>Сүүлийн нэхэмжлэх</h3><span class="sp"></span><button class="ds-sel" data-go="docs:invoices">Бүгд ›</button></div>
+    ${A.length ? `<table class="ds-t"><thead><tr><th>Дугаар</th><th>Харилцагч</th><th class="r">Дүн, ₮</th><th>Төлөв</th><th>Огноо</th></tr></thead><tbody>${A.map(({ i, job }) => { const s = st(i); return `<tr data-inv="${i.id}"><td class="mono"><b>${esc(i.no || '')}</b></td><td>${esc((job && job.customer) || (i.bill && i.bill.company) || '')}</td><td class="r mono">${money(+i.amount || 0)}</td><td><span class="ds-pill ${s[1]}">${s[0]}</span></td><td class="mono muted">${esc(i.date || '')}</td></tr>`; }).join('')}</tbody></table>` : '<p class="note" style="padding:0 18px 16px">Нэхэмжлэх алга</p>'}</div>`;
+}
+function dsAct() {
+  const A = []; topJobs().forEach(j => (j.log || []).slice(-6).forEach(l => A.push({ t: l.t || '', m: l.m || '', j })));
+  allInvoices().forEach(({ i, job }) => (i.pays || []).forEach(p => A.push({ t: p.date || '', m: `Төлбөр орлоо: ${money(+p.amount || 0)} ₮ · ${i.no || ''}`, j: job, pay: 1 })));
+  const L = A.filter(x => x.t).sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 7);
+  return `<div class="ds-card ds-act"><div class="ds-ch"><h3>Сүүлийн үйл ажиллагаа</h3></div><div class="ds-al">${L.length ? L.map(x => `<button ${x.j && x.j.id ? `data-job="${x.j.id}"` : ''}><i class="${x.pay ? 'in' : ''}">${x.pay ? '↓' : '•'}</i><span><b>${esc(x.m.slice(0, 90))}</b><small>${x.j ? esc(x.j.no || '') + ' · ' : ''}${esc(String(x.t).slice(0, 16).replace('T', ' '))}</small></span></button>`).join('') : '<p class="note">—</p>'}</div></div>`;
+}
+
 /* ================= Kh International — ERP shell (Odoo-style): apps & top menu, breadcrumbs, control panel,
    list / kanban views, form status bar + smart buttons + chatter, home dashboard.
    It sits on top of the existing modules: they still render their own content; this file arranges it. ================= */
@@ -16718,6 +17034,8 @@ const ERP_IC = {
   task: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>', file: '<path d="M21 12l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/>',
   chat: '<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>', calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/>',
   qual: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'
 };
@@ -17023,21 +17341,17 @@ function erpHome(el) {
   const ag = [...myT.map(t => ({ d: t.due || '9999', h: `<button data-task="${t.id}"><span class="erp-b s-${t.status === 'doing' ? 'cut' : 'draft'}">${t.status === 'doing' ? 'хийгдэж буй' : 'даалгавар'}</span><span class="t">${esc(t.title || '(гарчиггүй)')}</span><span class="r${t.due && t.due < today() ? ' bad' : ''}">${esc(t.due || '')}</span></button>` })),
     ...myJ.map(j => ({ d: j.due, h: `<button data-job="${j.id}"><span class="erp-b s-${j.status}">${esc(jstName(j.status))}</span><span class="t"><b class="mono">${esc(j.no)}</b> ${esc(j.title || '')}</span><span class="r${j.due < today() ? ' bad' : ''}">⏱ ${esc(j.due)}</span></button>` })),
     ...myOps.map(({ m, o }) => ({ d: '0', h: `<button data-mo="${m.id}"><span class="erp-b s-${o.st === 'run' ? 'cut' : 'sent'}">${o.st === 'run' ? 'хийгдэж буй' : 'үйлдэл'}</span><span class="t"><b class="mono">${esc(m.no)}</b> ${esc(o.name)}</span><span class="r">${esc(machName(o.mach) || '')}</span></button>` }))].sort((x, y) => x.d.localeCompare(y.d));
+  const DD = dsData();
   el.innerHTML = `<div class="erp-home erp-home2">
-    <div class="eh-top"><div class="erp-hi"><h1>${greet}${me ? ', ' + esc(me) : ''}</h1><span>${['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'][new Date().getDay()]} · ${today()} · Kh International</span></div>
+    <div class="eh-top"><div class="erp-hi"><h1>${greet}${me ? ', ' + esc(me.split(' ').pop()) : ''} 👋</h1><span>Kh International-д өнөөдөр юу болж байна · ${['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'][new Date().getDay()]}, ${today()}</span></div>
       <div class="eh-pills"><span class="eh-pill"><b>${mineTodos('today').length}</b> TODO өнөөдөр</span><span class="eh-pill"><b>${ag.length}</b> надад оноогдсон</span>${late.length ? `<span class="eh-pill bad"><b>${late.length}</b> хэтэрсэн ажил</span>` : ''}</div></div>
     <div class="eh-grid"><div class="eh-main">
-    <div class="erp-appsrow">${ERP_APPS.filter(a => a.k !== 'home').map(a => `<button class="erp-tile" data-app="${a.k}"><i style="background:${a.c}">${erpIcon(a.ic)}</i><b>${esc(a.n)}</b><small>${esc(cnt[a.k] || '')}</small></button>`).join('')}</div>
-    <div class="erp-kpis">
-      ${kpi('Нээлттэй үнийн санал', `${QO.length}`, `${erpM(QO.reduce((a, j) => a + qv(j), 0))} ₮ нийт`, 'quotes')}
-      ${kpi('Энэ сард батлагдсан', `${wonM.length}`, `${erpM(wonM.reduce((a, j) => a + (jobMoney(j).price || 0), 0))} ₮`, 'jobs', 'good')}
-      ${kpi('Идэвхтэй ажил', `${act.length}`, `${erpM(act.reduce((a, j) => a + (jobMoney(j).price || 0), 0))} ₮ гэрээ`, 'jobs')}
-      ${kpi('Хугацаа хэтэрсэн ажил', `${late.length}`, late.slice(0, 3).map(j => j.no).join(', ') || 'алга', 'jobs:late', late.length ? 'bad' : '')}
-      ${kpi('Авлага', `${nf(rcSum / 1e6, 1)}<small>сая ₮</small>`, `${RC.length} нэхэмжлэх`, 'docs:invoices')}
-      ${kpi('Хугацаа хэтэрсэн авлага', `${nf(rcLate.reduce((a, r) => a + r.left, 0) / 1e6, 1)}<small>сая ₮</small>`, `${rcLate.length} нэхэмжлэх`, 'docs:invoices', rcLate.length ? 'bad' : '')}
-      ${kpi('Дутуу бараа', `${low.length}`, low.slice(0, 3).map(i => i.name).join(', ') || 'бүгд хүрэлцээтэй', 'stock', low.length ? 'bad' : '')}
-      ${kpi('Нээлттэй даалгавар', `${TK.length}`, `${TK.filter(t => t.status === 'doing').length} хийгдэж буй`, 'team')}
-    </div>
+    ${dsKpis(DD, act, late)}
+    <div class="ds-row2">${dsTrend(DD)}${dsDonut(act)}</div>
+    ${dsFlow(act)}
+    <div class="ds-row2 r3">${dsMach()}${dsAct()}</div>
+    ${dsInv()}
+    <div class="ds-chips">${[['Нээлттэй үнийн санал', QO.length, `${erpM(QO.reduce((a, j) => a + qv(j), 0))} ₮`, 'quotes', ''], ['Хугацаа хэтэрсэн ажил', late.length, '', 'jobs:late', late.length ? 'bad' : ''], ['Авлага', `${nf(rcSum / 1e6, 1)} сая`, `${RC.length} нэхэмжлэх`, 'docs:invoices', ''], ['Хэтэрсэн авлага', `${nf(rcLate.reduce((a, r) => a + r.left, 0) / 1e6, 1)} сая`, `${rcLate.length}`, 'docs:invoices', rcLate.length ? 'bad' : ''], ['Дутуу бараа', low.length, '', 'po:need', low.length ? 'bad' : ''], ['Нээлттэй даалгавар', TK.length, '', 'team', '']].map(([k, v, s2, go, c]) => `<button class="ds-chip ${c}" data-go="${go}"><span>${k}</span><b>${v}</b>${s2 ? `<small>${s2}</small>` : ''}</button>`).join('')}</div>
     <div class="erp-panel"><h3>Миний ажил — надад оноогдсон<span class="cnt">${ag.length}</span></h3>${al(ag, x => x.h, 'Танд оноогдсон даалгавар, 7 хоногт дуусах ажил, цехийн үйлдэл алга. (Хариуцагч / гүйцэтгэгчээр таныг сонгосон зүйлс энд гарна.)')}</div>
     <div class="erp-cols">
       <div class="erp-panel"><h3>Анхаарах: хугацаа хэтэрсэн ажил<span class="cnt">${late.length}</span></h3>${al(late.sort((a, b) => a.due.localeCompare(b.due)), j => `<button data-job="${j.id}"><span class="erp-b s-${j.status}">${esc(jstName(j.status))}</span><span class="t"><b class="mono">${esc(j.no)}</b> ${esc(j.title || '')} <span class="muted">· ${esc(j.customer || '')}</span></span><span class="r bad">${-daysLeft(j.due)} хоног</span></button>`, 'Хугацаа хэтэрсэн ажил алга 👍')}</div>
@@ -17054,7 +17368,8 @@ function erpHome(el) {
   el.querySelectorAll('[data-mo]').forEach(b => b.addEventListener('click', () => mfGo('mo', b.dataset.mo)));
   el.querySelectorAll('[data-ncr]').forEach(b => b.addEventListener('click', () => mfGo('ncr', b.dataset.ncr)));
   el.querySelectorAll('[data-app]').forEach(b => b.addEventListener('click', () => { const a = ERP_APPS.find(x => x.k === b.dataset.app); erpGo(a.items[0][0]); }));
-  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'jobs:late') { EV.jobs.f = ['active', 'late']; EV.jobs.view = 'list'; evSave(); erpGo('jobs'); } else erpGo(g); }));
+  dsBindTrend(el, DD);
+  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'jobs:kanban') { EV.jobs.view = 'kanban'; EV.jobs.f = ['active']; evSave(); erpGo('jobs'); return; } if (g === 'jobs:late') { EV.jobs.f = ['active', 'late']; EV.jobs.view = 'list'; evSave(); erpGo('jobs'); } else erpGo(g); }));
   el.querySelectorAll('[data-job]').forEach(b => b.addEventListener('click', () => { const j = findJob(b.dataset.job); setModule(isQ(j) ? 'quotes' : 'jobs'); J.sel = j.id; J.sub = isQ(j) ? 'quote' : 'main'; renderJobs(); erpNav(); }));
   el.querySelectorAll('[data-inv]').forEach(b => b.addEventListener('click', () => { if (typeof openInvoice === 'function') openInvoice(b.dataset.inv); erpNav(); }));
   const od = el.querySelector('details'); od.addEventListener('toggle', () => { if (od.open && !od.dataset.done) { od.dataset.done = 1; try { renderDash(el.querySelector('#erpOldDash')); } catch (e) { } } });
@@ -17072,7 +17387,7 @@ function erpBuild() {
   const more = document.createElement('div'); more.className = 'erp-more';
   more.innerHTML = `<button class="btn ghost" id="erpMoreBtn" title="Тохиргоо, өгөгдөл">⚙</button><div class="erp-dd" id="erpDD" hidden><div class="ddh">Харагдах байдал</div></div>`;
   const dd = more.querySelector('#erpDD');
-  ['#skinSel', '#densSel', '#btnTheme'].forEach(s => { const n = $(s); if (n) dd.appendChild(n); });
+  ['#skinSel', '#densSel'].forEach(s => { const n = $(s); if (n) dd.appendChild(n); });
   const h2 = document.createElement('div'); h2.className = 'ddh'; h2.textContent = 'Өгөгдөл, төсөл'; dd.appendChild(h2);
   ['#btnDataDir', '#jobName', '#btnOpenProj', '#btnSaveProj'].forEach(s => { const n = $(s); if (n) dd.appendChild(n); });
   const iso = document.createElement('button'); iso.className = 'btn ghost'; iso.textContent = 'ISO маягтын код, операторууд, лого'; iso.addEventListener('click', erpIsoDlg); dd.appendChild(iso);

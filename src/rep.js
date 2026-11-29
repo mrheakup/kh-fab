@@ -71,7 +71,7 @@ function rpChart(rows, keys) {
   const nice = (() => { const e = Math.pow(10, Math.floor(Math.log10(mx))), f = mx / e; return (f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; })(), y = v => H - P.b - v / nice * (H - P.t - P.b);
   let g = ''; for (let i = 0; i <= 4; i++) { const v = nice * i / 4; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v / 1e6, v / 1e6 < 10 ? 1 : 0)}</text>`; }
   rows.forEach((r, i) => { const x0 = P.l + i * gw + (gw - bw * keys.length) / 2; keys.forEach(([k, , c], j) => { const v = r[k]; if (v > 0) g += `<rect x="${x0 + j * bw}" y="${y(v)}" width="${bw - 2}" height="${H - P.b - y(v)}" rx="2" fill="${c}"><title>${r.m} · ${money(v)} ₮</title></rect>`; }); g += `<text x="${P.l + i * gw + gw / 2}" y="${H - 8}" text-anchor="middle">${r.m.slice(2).replace('-', '.')}</text>`; });
-  return `<svg class="rp-chart" viewBox="0 0 ${W} ${H}" style="color:var(--ink-3)">${g}<text x="6" y="12">сая ₮</text></svg><div class="rp-leg">${keys.map(([, n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div>`;
+  return `<svg class="rp-chart" viewBox="0 0 ${W} ${H}" style="color:var(--ink-3)">${g}<text x="${P.l + 4}" y="9">сая ₮</text></svg><div class="rp-leg">${keys.map(([, n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div>`;
 }
 function rpSalesPage(el) {
   const R = rpMonths(), S1 = k => R.reduce((a, r) => a + r[k], 0), dec = R.reduce((a, r) => a + r.nW + r.lost, 0), wr = dec ? R.reduce((a, r) => a + r.nW, 0) / Math.max(1, R.reduce((a, r) => a + r.nQ, 0)) * 100 : null;

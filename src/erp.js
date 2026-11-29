@@ -20,6 +20,8 @@ const ERP_IC = {
   task: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>', file: '<path d="M21 12l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/>',
   chat: '<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>', calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/>',
   qual: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'
 };
@@ -325,21 +327,17 @@ function erpHome(el) {
   const ag = [...myT.map(t => ({ d: t.due || '9999', h: `<button data-task="${t.id}"><span class="erp-b s-${t.status === 'doing' ? 'cut' : 'draft'}">${t.status === 'doing' ? 'хийгдэж буй' : 'даалгавар'}</span><span class="t">${esc(t.title || '(гарчиггүй)')}</span><span class="r${t.due && t.due < today() ? ' bad' : ''}">${esc(t.due || '')}</span></button>` })),
     ...myJ.map(j => ({ d: j.due, h: `<button data-job="${j.id}"><span class="erp-b s-${j.status}">${esc(jstName(j.status))}</span><span class="t"><b class="mono">${esc(j.no)}</b> ${esc(j.title || '')}</span><span class="r${j.due < today() ? ' bad' : ''}">⏱ ${esc(j.due)}</span></button>` })),
     ...myOps.map(({ m, o }) => ({ d: '0', h: `<button data-mo="${m.id}"><span class="erp-b s-${o.st === 'run' ? 'cut' : 'sent'}">${o.st === 'run' ? 'хийгдэж буй' : 'үйлдэл'}</span><span class="t"><b class="mono">${esc(m.no)}</b> ${esc(o.name)}</span><span class="r">${esc(machName(o.mach) || '')}</span></button>` }))].sort((x, y) => x.d.localeCompare(y.d));
+  const DD = dsData();
   el.innerHTML = `<div class="erp-home erp-home2">
-    <div class="eh-top"><div class="erp-hi"><h1>${greet}${me ? ', ' + esc(me) : ''}</h1><span>${['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'][new Date().getDay()]} · ${today()} · Kh International</span></div>
+    <div class="eh-top"><div class="erp-hi"><h1>${greet}${me ? ', ' + esc(me.split(' ').pop()) : ''} 👋</h1><span>Kh International-д өнөөдөр юу болж байна · ${['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'][new Date().getDay()]}, ${today()}</span></div>
       <div class="eh-pills"><span class="eh-pill"><b>${mineTodos('today').length}</b> TODO өнөөдөр</span><span class="eh-pill"><b>${ag.length}</b> надад оноогдсон</span>${late.length ? `<span class="eh-pill bad"><b>${late.length}</b> хэтэрсэн ажил</span>` : ''}</div></div>
     <div class="eh-grid"><div class="eh-main">
-    <div class="erp-appsrow">${ERP_APPS.filter(a => a.k !== 'home').map(a => `<button class="erp-tile" data-app="${a.k}"><i style="background:${a.c}">${erpIcon(a.ic)}</i><b>${esc(a.n)}</b><small>${esc(cnt[a.k] || '')}</small></button>`).join('')}</div>
-    <div class="erp-kpis">
-      ${kpi('Нээлттэй үнийн санал', `${QO.length}`, `${erpM(QO.reduce((a, j) => a + qv(j), 0))} ₮ нийт`, 'quotes')}
-      ${kpi('Энэ сард батлагдсан', `${wonM.length}`, `${erpM(wonM.reduce((a, j) => a + (jobMoney(j).price || 0), 0))} ₮`, 'jobs', 'good')}
-      ${kpi('Идэвхтэй ажил', `${act.length}`, `${erpM(act.reduce((a, j) => a + (jobMoney(j).price || 0), 0))} ₮ гэрээ`, 'jobs')}
-      ${kpi('Хугацаа хэтэрсэн ажил', `${late.length}`, late.slice(0, 3).map(j => j.no).join(', ') || 'алга', 'jobs:late', late.length ? 'bad' : '')}
-      ${kpi('Авлага', `${nf(rcSum / 1e6, 1)}<small>сая ₮</small>`, `${RC.length} нэхэмжлэх`, 'docs:invoices')}
-      ${kpi('Хугацаа хэтэрсэн авлага', `${nf(rcLate.reduce((a, r) => a + r.left, 0) / 1e6, 1)}<small>сая ₮</small>`, `${rcLate.length} нэхэмжлэх`, 'docs:invoices', rcLate.length ? 'bad' : '')}
-      ${kpi('Дутуу бараа', `${low.length}`, low.slice(0, 3).map(i => i.name).join(', ') || 'бүгд хүрэлцээтэй', 'stock', low.length ? 'bad' : '')}
-      ${kpi('Нээлттэй даалгавар', `${TK.length}`, `${TK.filter(t => t.status === 'doing').length} хийгдэж буй`, 'team')}
-    </div>
+    ${dsKpis(DD, act, late)}
+    <div class="ds-row2">${dsTrend(DD)}${dsDonut(act)}</div>
+    ${dsFlow(act)}
+    <div class="ds-row2 r3">${dsMach()}${dsAct()}</div>
+    ${dsInv()}
+    <div class="ds-chips">${[['Нээлттэй үнийн санал', QO.length, `${erpM(QO.reduce((a, j) => a + qv(j), 0))} ₮`, 'quotes', ''], ['Хугацаа хэтэрсэн ажил', late.length, '', 'jobs:late', late.length ? 'bad' : ''], ['Авлага', `${nf(rcSum / 1e6, 1)} сая`, `${RC.length} нэхэмжлэх`, 'docs:invoices', ''], ['Хэтэрсэн авлага', `${nf(rcLate.reduce((a, r) => a + r.left, 0) / 1e6, 1)} сая`, `${rcLate.length}`, 'docs:invoices', rcLate.length ? 'bad' : ''], ['Дутуу бараа', low.length, '', 'po:need', low.length ? 'bad' : ''], ['Нээлттэй даалгавар', TK.length, '', 'team', '']].map(([k, v, s2, go, c]) => `<button class="ds-chip ${c}" data-go="${go}"><span>${k}</span><b>${v}</b>${s2 ? `<small>${s2}</small>` : ''}</button>`).join('')}</div>
     <div class="erp-panel"><h3>Миний ажил — надад оноогдсон<span class="cnt">${ag.length}</span></h3>${al(ag, x => x.h, 'Танд оноогдсон даалгавар, 7 хоногт дуусах ажил, цехийн үйлдэл алга. (Хариуцагч / гүйцэтгэгчээр таныг сонгосон зүйлс энд гарна.)')}</div>
     <div class="erp-cols">
       <div class="erp-panel"><h3>Анхаарах: хугацаа хэтэрсэн ажил<span class="cnt">${late.length}</span></h3>${al(late.sort((a, b) => a.due.localeCompare(b.due)), j => `<button data-job="${j.id}"><span class="erp-b s-${j.status}">${esc(jstName(j.status))}</span><span class="t"><b class="mono">${esc(j.no)}</b> ${esc(j.title || '')} <span class="muted">· ${esc(j.customer || '')}</span></span><span class="r bad">${-daysLeft(j.due)} хоног</span></button>`, 'Хугацаа хэтэрсэн ажил алга 👍')}</div>
@@ -356,7 +354,8 @@ function erpHome(el) {
   el.querySelectorAll('[data-mo]').forEach(b => b.addEventListener('click', () => mfGo('mo', b.dataset.mo)));
   el.querySelectorAll('[data-ncr]').forEach(b => b.addEventListener('click', () => mfGo('ncr', b.dataset.ncr)));
   el.querySelectorAll('[data-app]').forEach(b => b.addEventListener('click', () => { const a = ERP_APPS.find(x => x.k === b.dataset.app); erpGo(a.items[0][0]); }));
-  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'jobs:late') { EV.jobs.f = ['active', 'late']; EV.jobs.view = 'list'; evSave(); erpGo('jobs'); } else erpGo(g); }));
+  dsBindTrend(el, DD);
+  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'jobs:kanban') { EV.jobs.view = 'kanban'; EV.jobs.f = ['active']; evSave(); erpGo('jobs'); return; } if (g === 'jobs:late') { EV.jobs.f = ['active', 'late']; EV.jobs.view = 'list'; evSave(); erpGo('jobs'); } else erpGo(g); }));
   el.querySelectorAll('[data-job]').forEach(b => b.addEventListener('click', () => { const j = findJob(b.dataset.job); setModule(isQ(j) ? 'quotes' : 'jobs'); J.sel = j.id; J.sub = isQ(j) ? 'quote' : 'main'; renderJobs(); erpNav(); }));
   el.querySelectorAll('[data-inv]').forEach(b => b.addEventListener('click', () => { if (typeof openInvoice === 'function') openInvoice(b.dataset.inv); erpNav(); }));
   const od = el.querySelector('details'); od.addEventListener('toggle', () => { if (od.open && !od.dataset.done) { od.dataset.done = 1; try { renderDash(el.querySelector('#erpOldDash')); } catch (e) { } } });
@@ -374,7 +373,7 @@ function erpBuild() {
   const more = document.createElement('div'); more.className = 'erp-more';
   more.innerHTML = `<button class="btn ghost" id="erpMoreBtn" title="Тохиргоо, өгөгдөл">⚙</button><div class="erp-dd" id="erpDD" hidden><div class="ddh">Харагдах байдал</div></div>`;
   const dd = more.querySelector('#erpDD');
-  ['#skinSel', '#densSel', '#btnTheme'].forEach(s => { const n = $(s); if (n) dd.appendChild(n); });
+  ['#skinSel', '#densSel'].forEach(s => { const n = $(s); if (n) dd.appendChild(n); });
   const h2 = document.createElement('div'); h2.className = 'ddh'; h2.textContent = 'Өгөгдөл, төсөл'; dd.appendChild(h2);
   ['#btnDataDir', '#jobName', '#btnOpenProj', '#btnSaveProj'].forEach(s => { const n = $(s); if (n) dd.appendChild(n); });
   const iso = document.createElement('button'); iso.className = 'btn ghost'; iso.textContent = 'ISO маягтын код, операторууд, лого'; iso.addEventListener('click', erpIsoDlg); dd.appendChild(iso);
