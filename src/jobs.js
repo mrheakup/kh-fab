@@ -46,7 +46,7 @@ function importQuotes(arr) {
     if (r.breakdown && r.breakdown.length) job.scope.desc = 'Задаргаа (Excel):\n' + r.breakdown.map(b => `• ${b.d} — ${b.q} ${b.u} × ${money(b.p)}`).join('\n');
     if (job.customer) { const o = orgLearn({ org: job.customer, ...q.qf }, true); if (o) job.customer = o.name; }
     if (isNew) { jobLog(`Үнийн санал импортолсон (${r.src || 'Excel'})`, job); n++; } else u++;
-    try { jx(job); if (stagesBlank(job.scope)) scopeFromQuote(job); } catch (e) { }
+    try { jx(job); if (stagesBlank(job.scope)) scopeFromQuote(job); if (typeof anApply === 'function' && (isNew || job.quote.noCost)) anApply(job); } catch (e) { console.error(e); }
   });
   S.jobs.sort((a, b) => String((b.quote && b.quote.date) || b.created || '').localeCompare(String((a.quote && a.quote.date) || a.created || '')));
   save(); return { n, u, skip };
