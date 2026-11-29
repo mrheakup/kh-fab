@@ -31,7 +31,7 @@ const ERP_APPS = [
   { k: 'home', n: 'Нүүр', ic: 'home', c: '#344054', items: [['dash', 'Хяналтын самбар']] },
   { k: 'sales', n: 'Борлуулалт', ic: 'sales', c: '#e0650f', items: [['quotes', 'Үнийн санал'], ['docs:invoices', 'Нэхэмжлэх'], ['info:org', 'Харилцагч'], ['docs:forms', 'Маягт']] },
   { k: 'mfg', n: 'Үйлдвэрлэл', ic: 'mfg', c: '#1d4ed8', items: [['jobs', 'Ажил'], ['mfg', 'Үйлдвэрлэлийн захиалга'], ['mfg:wc', 'Ажлын байр'], ['plan', 'Төлөвлөгөө'], ['docs:scopes', 'Scope'], ['docs:dockets', 'Packing list']] },
-  { k: 'cut', n: 'Инженер', ic: 'cut', c: '#0e7490', items: [['eng', 'Тооцоолол'], ['eng:bolt', 'Боолт'], ['eng:units', 'Нэгж хувиргагч'], ['nest', 'Лазер өрөлт'], ['bend', 'Нугалалт'], ['docs:kits', 'Иж бүрдэл']] },
+  { k: 'cut', n: 'Инженер', ic: 'cut', c: '#0e7490', items: [['eng', 'Тооцоолол'], ['eng:bolt', 'Боолт'], ['eng:dxf', 'DXF үүсгэгч'], ['eng:parts', 'Стандарт эд анги'], ['eng:wps', 'WPS / PQR'], ['eng:sop', 'SOP заавар'], ['eng:rca', '5 Why · Fishbone'], ['eng:units', 'Нэгж хувиргагч'], ['nest', 'Лазер өрөлт'], ['bend', 'Нугалалт'], ['docs:kits', 'Иж бүрдэл']] },
   { k: 'stock', n: 'Агуулах', ic: 'stock', c: '#15803d', items: [['stock', 'Агуулах'], ['docs:certs', 'Материалын гэрчилгээ']] },
   { k: 'buy', n: 'Худалдан авалт', ic: 'buy', c: '#b45309', items: [['po', 'Худалдан авалтын захиалга'], ['po:need', 'Хэрэгцээ (MRP)'], ['po:sup', 'Нийлүүлэгчийн үнэлгээ']] },
   { k: 'rep', n: 'Тайлан', ic: 'rep', c: '#4338ca', items: [['rep', 'Ажлын ашиг'], ['rep:sales', 'Борлуулалт'], ['rep:cust', 'Захиалагчаар'], ['rep:mach', 'Машины ашиглалт']] },
@@ -56,7 +56,7 @@ function erpGo(route, o = {}) {
     setModule('docs'); J.tab = t || 'dockets'; J.dash = false;
     $$('[data-jtab]').forEach(x => x.classList.toggle('on', x.dataset.jtab === J.tab)); ['jobs', 'kits', 'certs', 'dockets', 'forms', 'scopes', 'invoices'].forEach(k => { const e = $('#jtab-' + k); if (e) e.hidden = k !== J.tab; });
     renderJobs();
-  } else if (m === 'eng') { if (typeof ENG !== 'undefined') { ENG.tool = t || (['bolt', 'units'].includes(ENG.tool) && route === 'eng' ? 'beam' : ENG.tool); engSave(); } setModule('eng'); }
+  } else if (m === 'eng') { if (typeof ENG !== 'undefined') { ENG.tool = t || (['bolt', 'units', 'dxf', 'parts', 'wps', 'sop', 'rca'].includes(ENG.tool) && route === 'eng' ? 'beam' : ENG.tool); engSave(); } setModule('eng'); }
   else if (m === 'po') { if (typeof PV !== 'undefined') { PV.tab = t || 'po'; if (!o.keep) PV.sel = null; PV.q = ''; PV.f = 'open'; pvSave(); } setModule('po'); }
   else if (m === 'rep') { if (typeof RP !== 'undefined') { RP.tab = t || 'job'; } setModule('rep'); }
   else if (m === 'mfg') { if (typeof MF !== 'undefined') { MF.tab = t || 'mo'; if (!o.keep) MF.sel = null; MF.f = MF.tab === 'mo' ? 'act' : MF.tab === 'ncr' ? 'open' : ''; MF.q = ''; mfSave(); } setModule('mfg'); }
@@ -73,7 +73,7 @@ function erpCurRoute() {
   if (m === 'po') return (typeof PV !== 'undefined' && PV.tab !== 'po') ? 'po:' + PV.tab : 'po';
   if (m === 'rep') return (typeof RP !== 'undefined' && RP.tab !== 'job') ? 'rep:' + RP.tab : 'rep';
   if (m === 'mfg') return (typeof MF !== 'undefined' && MF.tab !== 'mo') ? 'mfg:' + MF.tab : 'mfg';
-  if (m === 'eng') return (typeof ENG !== 'undefined' && ['bolt', 'units'].includes(ENG.tool)) ? 'eng:' + ENG.tool : 'eng';
+  if (m === 'eng') return (typeof ENG !== 'undefined' && ['bolt', 'units', 'dxf', 'parts', 'wps', 'sop', 'rca'].includes(ENG.tool)) ? 'eng:' + ENG.tool : 'eng';
   return m;
 }
 function erpNav() {
