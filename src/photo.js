@@ -64,9 +64,10 @@ function phRender(el) {
   const drawLoop = (L, closed, col, w) => { if (!L.length || !PH.Hi) return; x.beginPath(); const pts = closed ? flattenLoop(L, 1).map(p => ({ x: p[0], y: p[1] })) : (() => { const R = []; L.forEach((p, i) => { const q = L[i + 1]; if (q && Math.abs(p.b) > 1e-9) flattenLoop([p, { ...q, b: 0 }], 1).slice(0, -1).forEach(f => R.push({ x: f[0], y: f[1] })); else R.push(p); }); return R; })();
     pts.forEach((p, i) => { const s = mm2s(p); i ? x.lineTo(s[0], s[1]) : x.moveTo(s[0], s[1]); }); if (closed) x.closePath(); x.strokeStyle = col; x.lineWidth = w; x.stroke(); };
   const draw = () => {
+    if (!cv.isConnected || !el.querySelector('#phHint')) return;
     const dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.fillStyle = '#1e232a'; x.fillRect(0, 0, w, h);
-    if (!PH.img) { el.querySelector('#phHint').textContent = '📷 Зураг сонгоно уу'; return; } if (!PH.view) fit();
+    if (!PH.img) { (el.querySelector('#phHint') || {}).textContent = '📷 Зураг сонгоно уу'; return; } if (!PH.view) fit();
     x.drawImage(PH.img, PH.view.ox, PH.view.oy, PH.img.width * PH.view.k, PH.img.height * PH.view.k);
     /* reference */
     if (PH.ref.length) { x.strokeStyle = '#22d3ee'; x.lineWidth = 2; x.beginPath(); PH.ref.forEach((p, i) => { const s = toS(p); i ? x.lineTo(s[0], s[1]) : x.moveTo(s[0], s[1]); }); if (PH.ref.length === 4) x.closePath(); x.stroke(); PH.ref.forEach((p, i) => { const s = toS(p); x.fillStyle = '#22d3ee'; x.beginPath(); x.arc(s[0], s[1], 5, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 12px system-ui'; x.fillText(['ДЗ', 'ДБ', 'ДэБ', 'ДэЗ'][i], s[0] + 7, s[1] - 7); }); }
