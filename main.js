@@ -83,6 +83,13 @@ ipcMain.handle('save-file', async (e, name, data) => {
   c.dirs = { ...(c.dirs || {}), [ext]: path.dirname(r.filePath) }; writeCfg(c);
   return r.filePath;
 });
+/* online info for the dashboard (weather, air quality, exchange rates) — only these hosts, read-only GET, short timeout */
+const NET_OK = ['api.open-meteo.com', 'air-quality-api.open-meteo.com', 'open.er-api.com'];
+ipcMain.handle('net-json', async (e, url) => {
+  try { const u = new URL(String(url)); if (u.protocol !== 'https:' || !NET_OK.includes(u.hostname)) return { ok: false, err: 'host' };
+    const r = await fetch(u, { signal: AbortSignal.timeout(9000), headers: { 'User-Agent': 'KH-Fab' } }); if (!r.ok) return { ok: false, err: 'http ' + r.status }; return { ok: true, data: await r.json() };
+  } catch (err) { return { ok: false, err: String(err && err.message || err) }; }
+});
 ipcMain.handle('show-in-folder', (e, p) => shell.showItemInFolder(p));
 /* data store: userData/kh-data.json (+ daily backups, 60 kept) */
 const dataFile = () => path.join(app.getPath('userData'), 'kh-data.json');

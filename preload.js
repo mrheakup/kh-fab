@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('kh', {
   thumb: (p, w) => ipcRenderer.invoke('thumb', p, w),
   pickDir: () => ipcRenderer.invoke('pick-dir'),
   linkInfo: () => ipcRenderer.invoke('link-info'),
+  netJson: url => ipcRenderer.invoke('net-json', url),
   backupSet: clear => ipcRenderer.invoke('backup-set', clear),
   backupNow: () => ipcRenderer.invoke('backup-now'),
   openDir: p => ipcRenderer.invoke('open-dir', p),

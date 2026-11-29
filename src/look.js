@@ -13,7 +13,7 @@ function sbBuild() {
     <div class="sb-foot"><span title="Цайвар">☀</span><button class="sb-tg" id="sbTg" role="switch" title="Цайвар / харанхуй"><i></i></button><span title="Харанхуй">☾</span><small id="sbTgL"></small></div>`;
   const app = $('#app'); app.insertBefore(sb, app.firstChild);
   sb.querySelector('.sb-min').addEventListener('click', () => { SB.min = !SB.min; sbSave(); sbSync(); });
-  sb.querySelector('#sbTg').addEventListener('click', () => { const dark = erpThemeNow() === 'neon'; let l = 'lav'; try { l = localStorage.getItem('kh-erpt-light') || 'lav'; } catch (e) { } erpTheme(dark ? l : 'neon'); });
+  sb.querySelector('#sbTg').addEventListener('click', () => { const k = erpThemeNow(); if (k === 'value') return erpTheme('valuel'); if (k === 'valuel') return erpTheme('value'); let l = 'lav'; try { l = localStorage.getItem('kh-erpt-light') || 'lav'; } catch (e) { } erpTheme(erpThemeDark() ? l : 'neon'); });
   sb.querySelector('#sbNav').addEventListener('click', e => {
     const s = e.target.closest('[data-erp]'); if (s) { erpGo(s.dataset.erp); return; }
     const a = e.target.closest('[data-sbapp]'); if (!a) return; const A = ERP_APPS.find(x => x.k === a.dataset.sbapp); if (!A) return;
@@ -26,6 +26,7 @@ function sbBuild() {
   top.insertBefore(srch, nav);
   const bell = document.createElement('div'); bell.className = 'tb-bell'; bell.innerHTML = `<button class="tb-bb" id="tbBell" title="Мэдэгдэл">${erpIcon('bell')}<em hidden></em></button><div class="tb-bp" id="tbBp" hidden></div>`;
   acts.insertBefore(bell, acts.querySelector('.erp-more'));
+  const net = document.createElement('span'); net.id = 'tbNet'; net.className = 'tb-net'; acts.insertBefore(net, bell); if (typeof onlDraw === 'function') onlDraw();
   tbBindSearch(); bell.querySelector('#tbBell').addEventListener('click', e => { e.stopPropagation(); const p = $('#tbBp'); p.hidden = !p.hidden; if (!p.hidden) tbBellDraw(); });
   document.addEventListener('click', e => { if (!bell.contains(e.target)) $('#tbBp').hidden = true; if (!srch.contains(e.target)) $('#tbRes').hidden = true; });
   sbSync(); setTimeout(tbBellCount, 1500); setInterval(tbBellCount, 60000);
@@ -40,7 +41,7 @@ function sbSync() {
   const td = typeof mineTodos === 'function' ? mineTodos('today').length : 0, late = typeof MINE !== 'undefined' ? MINE.todos.filter(t => !t.done && t.due && t.due < today()).length : 0;
   sb.querySelector('#sbCard').innerHTML = `<div class="sbc-ic">📝</div><b>Миний жагсаалт</b><p>${td ? `Өнөөдөр <b>${td}</b> зүйл${late ? `, <b class="bad">${late}</b> хэтэрсэн` : ''}` : 'Өнөөдрийн жагсаалт хоосон 🎉'}</p><button class="sbc-b">+ TODO / тэмдэглэл</button>`;
   sb.querySelector('.sbc-b').onclick = () => mineDrawer(true);
-  const dark = typeof erpThemeNow === 'function' && erpThemeNow() === 'neon'; sb.querySelector('#sbTg').classList.toggle('on', dark); sb.querySelector('#sbTgL').textContent = dark ? 'Харанхуй' : 'Цайвар';
+  const dark = typeof erpThemeDark === 'function' && erpThemeDark(); sb.querySelector('#sbTg').classList.toggle('on', dark); sb.querySelector('#sbTgL').textContent = dark ? 'Харанхуй' : 'Цайвар';
 }
 /* ---------- global search (Ctrl+K) ---------- */
 function tbFind(q) {
@@ -128,29 +129,29 @@ function dsKpis(D, act, late) {
 }
 /* line / area chart with hover tooltip */
 function dsTrend(D) {
-  const W = 640, H = 230, P = { l: 44, r: 12, t: 14, b: 26 }, S1 = [['won', 'Батлагдсан гэрээ', DS_C.purple], ['paid', 'Орсон төлбөр', DS_C.teal], ['exp', 'Зардал', DS_C.orange]];
+  const W = 640, H = 230, P = { l: 44, r: 12, t: 14, b: 26 }, S1 = [['won', 'Батлагдсан гэрээ', 'var(--ch1,#7c5cff)'], ['paid', 'Орсон төлбөр', 'var(--ch2,#15b79e)'], ['exp', 'Зардал', 'var(--ch3,#f79009)']];
   const mx = Math.max(1, ...S1.flatMap(([k]) => D[k])), e = Math.pow(10, Math.floor(Math.log10(mx))), nice = (mx / e <= 2 ? 2 : mx / e <= 5 ? 5 : 10) * e;
   const n = D.M.length, x = i => P.l + i * (W - P.l - P.r) / (n - 1), y = v => H - P.b - v / nice * (H - P.t - P.b);
   const sm = pts => pts.map((p, i) => { if (!i) return `M${p[0]},${p[1]}`; const q = pts[i - 1], cx = (q[0] + p[0]) / 2; return `C${cx},${q[1]} ${cx},${p[1]} ${p[0]},${p[1]}`; }).join(' ');
   let g = ''; for (let i = 0; i <= 4; i++) { const v = nice * i / 4; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${nf(v / 1e6, v / 1e6 < 10 ? 1 : 0)}</text>`; }
   D.M.forEach((m, i) => { if (i % 2 === n % 2 || i === n - 1) g += `<text x="${x(i)}" y="${H - 7}" text-anchor="middle">${m.slice(2).replace('-', '.')}</text>`; });
-  S1.forEach(([k, , c], si) => { const pts = D[k].map((v, i) => [x(i), y(v)]), p = sm(pts); if (si === 0) g += `<path d="${p} L${x(n - 1)},${H - P.b} L${x(0)},${H - P.b}Z" fill="url(#dsA)" class="ar"/>`; g += `<path d="${p}" fill="none" stroke="${c}" stroke-width="${si ? 2 : 2.6}" stroke-linecap="round" pathLength="1" class="ln" style="animation-delay:${si * 120}ms"/>`; });
+  S1.forEach(([k, , c], si) => { const pts = D[k].map((v, i) => [x(i), y(v)]), p = sm(pts); if (si === 0) g += `<path d="${p} L${x(n - 1)},${H - P.b} L${x(0)},${H - P.b}Z" fill="url(#dsA)" class="ar"/>`; g += `<path d="${p}" fill="none" style="stroke:${c}" stroke-width="${si ? 2 : 2.6}" stroke-linecap="round" pathLength="1" class="ln" style="animation-delay:${si * 120}ms"/>`; });
   const tot = D.won.reduce((a, b) => a + b, 0);
   return `<div class="ds-card ds-trend"><div class="ds-ch"><div><h3>Борлуулалтын явц</h3><div class="ds-big"><b data-count="${tot / 1e6}" data-dec="1">${nf(tot / 1e6, 1)}</b><small>сая ₮ · 12 сард батлагдсан (тэнхлэг: сая ₮)</small></div></div><span class="sp"></span><button class="ds-sel" data-go="rep:sales">12 сар ›</button></div>
-    <div class="ds-cw"><svg class="ds-chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="dsA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${DS_C.purple}" stop-opacity=".30"/><stop offset="1" stop-color="${DS_C.purple}" stop-opacity="0"/></linearGradient></defs>${g}<line class="hv" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" style="opacity:0"/>${D.M.map((m, i) => `<rect class="hz" data-i="${i}" x="${x(i) - (W - P.l - P.r) / (n - 1) / 2}" y="${P.t}" width="${(W - P.l - P.r) / (n - 1)}" height="${H - P.t - P.b}" fill="transparent"/>`).join('')}</svg><div class="ds-tip" hidden></div></div>
+    <div class="ds-cw"><svg class="ds-chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="dsA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ch1,#7c5cff)" stop-opacity=".32"/><stop offset="1" style="stop-color:var(--ch1,#7c5cff)" stop-opacity="0"/></linearGradient></defs>${g}<line class="hv" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" style="opacity:0"/>${D.M.map((m, i) => `<rect class="hz" data-i="${i}" x="${x(i) - (W - P.l - P.r) / (n - 1) / 2}" y="${P.t}" width="${(W - P.l - P.r) / (n - 1)}" height="${H - P.t - P.b}" fill="transparent"/>`).join('')}</svg><div class="ds-tip" hidden></div></div>
     <div class="ds-leg">${S1.map(([, nm, c]) => `<span><i style="background:${c}"></i>${nm}</span>`).join('')}</div></div>`;
 }
 function dsBindTrend(el, D) {
   const svg = el.querySelector('.ds-trend svg'), tip = el.querySelector('.ds-tip'), hv = el.querySelector('.ds-trend .hv'); if (!svg) return;
   svg.querySelectorAll('.hz').forEach(r => { r.addEventListener('mouseenter', () => { const i = +r.dataset.i, cx = +r.getAttribute('x') + +r.getAttribute('width') / 2; hv.setAttribute('x1', cx); hv.setAttribute('x2', cx); hv.style.opacity = 1;
-    tip.innerHTML = `<b>${D.M[i]}</b><span><i style="background:${DS_C.purple}"></i>Гэрээ <em>${money(D.won[i])}</em></span><span><i style="background:${DS_C.teal}"></i>Төлбөр <em>${money(D.paid[i])}</em></span><span><i style="background:${DS_C.orange}"></i>Зардал <em>${money(D.exp[i])}</em></span>`;
+    tip.innerHTML = `<b>${D.M[i]}</b><span><i style="background:var(--ch1,#7c5cff)"></i>Гэрээ <em>${money(D.won[i])}</em></span><span><i style="background:var(--ch2,#15b79e)"></i>Төлбөр <em>${money(D.paid[i])}</em></span><span><i style="background:var(--ch3,#f79009)"></i>Зардал <em>${money(D.exp[i])}</em></span>`;
     tip.hidden = false; const bw = svg.getBoundingClientRect().width / 640; tip.style.left = Math.min(svg.clientWidth - 170, Math.max(0, cx * bw - 80)) + 'px'; }); });
   svg.addEventListener('mouseleave', () => { tip.hidden = true; hv.style.opacity = 0; });
 }
 function dsDonut(act) {
-  const C = [DS_C.gray, DS_C.blue, DS_C.purple, DS_C.orange, DS_C.green, DS_C.teal], st = JST.slice(0, 5).map(([k, n], i) => [k, n, act.concat(topJobs().filter(j => !isQ(j) && j.status === 'done')).filter(j => j.status === k).length, C[i]]).filter(x => x[2]);
+  const C = ['var(--d1,#98a2b3)', 'var(--d2,#2e90fa)', 'var(--d3,#7c5cff)', 'var(--d4,#f79009)', 'var(--d5,#12b76a)', 'var(--d6,#15b79e)'], st = JST.slice(0, 5).map(([k, n], i) => [k, n, act.concat(topJobs().filter(j => !isQ(j) && j.status === 'done')).filter(j => j.status === k).length, C[i]]).filter(x => x[2]);
   const tot = st.reduce((a, x) => a + x[2], 0) || 1, R = 54, L = 2 * Math.PI * R; let off = 0;
-  const seg = st.map(([k, n, c, col], i) => { const len = c / tot * L, s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${Math.max(0, len - 2)} ${L}" stroke-dashoffset="${-off}" class="dn" style="animation-delay:${i * 90}ms"/>`; off += len; return s; }).join('');
+  const seg = st.map(([k, n, c, col], i) => { const len = c / tot * L, s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke-width="20" stroke-dasharray="${Math.max(0, len - 2)} ${L}" stroke-dashoffset="${-off}" class="dn" style="stroke:${col};animation-delay:${i * 90}ms"/>`; off += len; return s; }).join('');
   return `<div class="ds-card ds-don"><div class="ds-ch"><h3>Ажлын төлөв</h3><span class="sp"></span><button class="ds-sel" data-go="jobs:kanban">Kanban ›</button></div>
     <div class="ds-dw"><svg viewBox="0 0 140 140" class="ds-donut"><g transform="rotate(-90 70 70)"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--line-2)" stroke-width="20"/>${seg}</g><text x="70" y="68" text-anchor="middle" class="dv">${tot === 1 && !st.length ? 0 : tot}</text><text x="70" y="86" text-anchor="middle" class="dl">ажил</text></svg>
     <div class="ds-dl">${st.length ? st.map(([k, n, c, col]) => `<button data-go="jobs:kanban"><i style="background:${col}"></i><span>${esc(n)}</span><b>${c}</b><small>${Math.round(c / tot * 100)}%</small></button>`).join('') : '<p class="note">Идэвхтэй ажил алга</p>'}</div></div></div>`;

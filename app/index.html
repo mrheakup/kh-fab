@@ -976,6 +976,78 @@ html[data-theme="dark"] .an-risk>div{background:var(--surface-2)!important;color
 .an-card{min-width:0;max-width:100%}.an-card .jbody{min-width:0}.an-card .tblwrap{overflow-x:auto;max-width:100%}.an-card .dt{min-width:0!important}
 .an-card{overflow:hidden}.erp-sheet>*{min-width:0;max-width:100%}.jbody.qfwrap{overflow-x:auto;max-width:100%}
 .an-card .dt td,.an-card .dt th{white-space:normal}.an-card .dt td.num{white-space:nowrap}
+/* ================= hero banner, weather, exchange rates, daily goal, shop hours ================= */
+.ds-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center;padding:26px 28px 22px;border-radius:calc(var(--rc) + 6px);background:var(--hero-bg,linear-gradient(120deg,#eef0ff 0%,#e3e8ff 55%,#f3ecff 100%));color:var(--hero-ink,var(--ink));overflow:hidden;box-shadow:var(--sh);min-height:220px}
+.ds-hero::before{content:'';position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);pointer-events:none}
+.hr-t{position:relative;z-index:1;display:grid;gap:8px}.hr-date{font-size:12.5px;opacity:.75}.hr-date b{font-family:var(--f-mono,monospace)}
+.ds-hero h1{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.02em}.ds-hero h1 em{font-style:normal;color:var(--hero-em,var(--accent))}
+.ds-hero p{margin:0;font-size:14px;opacity:.85}
+.hr-a{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.hr-go{border:0;border-radius:999px;padding:11px 20px;background:var(--hero-btn,var(--accent));color:#fff;font:600 14px var(--f-ui);cursor:pointer;box-shadow:0 8px 20px -6px var(--hero-btn,var(--accent));transition:transform .18s,box-shadow .18s}.hr-go span{display:inline-block;transition:transform .2s;margin-left:6px}.hr-go:hover{transform:translateY(-2px)}.hr-go:hover span{transform:translateX(4px)}
+.hr-g2{border:1px solid currentColor;border-radius:999px;padding:10px 18px;background:transparent;color:inherit;font:600 13.5px var(--f-ui);cursor:pointer;opacity:.8}.hr-g2:hover{opacity:1}
+.hr-art{position:relative;height:190px}.hr-svg{width:100%;height:100%}
+.hr-wx{position:absolute;right:6px;top:0;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);color:#1d2939;border-radius:16px;padding:4px 12px 4px 4px;box-shadow:0 6px 18px rgba(16,24,60,.12);backdrop-filter:blur(8px)}.hr-wx:empty{display:none}.hr-wx span{display:grid}.hr-wx b{font-size:17px}.hr-wx small{font-size:11px;color:#475467}
+.hr-cont{grid-column:1/-1;position:relative;z-index:1;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.75);color:#1d2939;border-radius:14px;padding:10px 14px;cursor:pointer;backdrop-filter:blur(6px);transition:transform .18s}.hr-cont:hover{transform:translateY(-2px)}
+.hr-ci{font-size:24px}.hr-cn{flex:1;display:grid;gap:2px;min-width:0}.hr-cn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hr-cn small{color:#667085;font-size:12px}.hr-pb{height:7px;border-radius:999px;background:#e4e7ec;overflow:hidden;margin-top:4px}.hr-pb i{display:block;height:100%;border-radius:999px;background:var(--hero-btn,var(--accent))}.hr-pc{font-family:var(--f-mono,monospace)}
+@media (max-width:1100px){.ds-hero{grid-template-columns:1fr}.hr-art{display:none}}
+@keyframes hrGear{to{transform:rotate(360deg)}}@keyframes hrHook{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes hrSmoke{0%{transform:translateY(6px);opacity:0}40%{opacity:1}100%{transform:translate(10px,-14px);opacity:0}}@keyframes hrSpark{0%,100%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.2)}60%{opacity:.6}}
+.hr-gear{animation:hrGear 6s linear infinite}.hr-hook{transform-origin:160px 35px;animation:hrHook 3.2s ease-in-out infinite}.hr-smoke circle{animation:hrSmoke 3s ease-in infinite}.hr-smoke circle:nth-child(2){animation-delay:1s}.hr-smoke circle:nth-child(3){animation-delay:2s}.hr-spark circle{transform-box:fill-box;transform-origin:center;animation:hrSpark .9s ease-out infinite}
+/* weather icons */
+@keyframes wxSpin{to{transform:rotate(360deg)}}@keyframes wxDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}@keyframes wxDrop{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}@keyframes wxSnow{0%{transform:translateY(-8px) rotate(0);opacity:0}30%{opacity:1}100%{transform:translateY(8px) rotate(90deg);opacity:0}}@keyframes wxFlash{0%,80%,100%{opacity:1}85%,95%{opacity:.2}}@keyframes wxFog{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.wx-sun{transform-origin:32px 32px;animation:wxSpin 14s linear infinite}.wx-cloud{animation:wxDrift 5s ease-in-out infinite}.wx-drop{animation:wxDrop 1s linear infinite}.wx-flake{transform-box:fill-box;transform-origin:center;animation:wxSnow 2.2s linear infinite}.wx-bolt{animation:wxFlash 2.5s infinite}.wx-fog{animation:wxFog 4s ease-in-out infinite}
+.onl-side{display:grid;gap:14px}
+.wx-card,.fx-card,.goal-card{background:var(--surface);border:1px solid var(--cb);border-radius:var(--rc);box-shadow:var(--sh);padding:14px 16px;display:grid;gap:10px}
+.wx-card{background:var(--wx-bg,linear-gradient(160deg,#e0f2fe 0%,#f0f9ff 60%,var(--surface) 100%))}.wx-card.night{background:var(--wx-bgn,linear-gradient(160deg,#1e2a5a,#2c3e7a));color:#e0e7ff}.wx-card.night .wx-s,.wx-card.night .wx-src,.wx-card.night .wx-d small{color:#a5b4fc}.wx-card.k-rain,.wx-card.k-storm{background:var(--wx-bgr,linear-gradient(160deg,#dbe4f0,#eef2f7))}.wx-card.k-snow{background:linear-gradient(160deg,#eef6ff,#f8fbff)}
+.wx-h{display:flex;align-items:center;gap:8px}.wx-h b{font-size:14px}.wx-h small{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.wx-loc{margin-left:auto;border:1px solid var(--line);border-radius:8px;padding:3px 6px;font:12px var(--f-ui);background:var(--surface);color:var(--ink);max-width:130px}
+.wx-r{border:0;background:transparent;cursor:pointer;color:inherit;font-size:15px;opacity:.6}.wx-r.spin{animation:wxSpin 1s linear infinite}
+.wx-now{display:flex;align-items:center;gap:12px}.wx-t{font-size:15px}.wx-t b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}.wx-s{font-size:12.5px;color:var(--ink-2)}
+.wx-m{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink-2)}
+.aq{border-radius:999px;padding:1px 8px;font-weight:600}.aq-g{background:#dcfae6;color:#067647}.aq-m{background:#fef7c3;color:#854a0e}.aq-o{background:#fdead7;color:#b93815}.aq-r{background:#fee4e2;color:#b42318}.aq-p{background:#ebe9fe;color:#5925dc}
+.wx-days{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border-top:1px solid rgba(0,0,0,.06);padding-top:8px}.wx-d{display:grid;justify-items:center;font-size:12px;gap:0}.wx-d span{color:var(--ink-3);font-size:11px}.wx-d small{color:var(--ink-3)}
+.wx-adv{display:grid;gap:4px}.wx-adv>div{font-size:12px;border-radius:8px;padding:6px 9px;background:#fffaeb;color:#93370d}.wx-adv .bad{background:#fef3f2;color:#912018}
+.wx-src{font-size:10.5px;color:var(--ink-3)}
+.fx-l{display:grid;gap:2px}.fx-r{display:grid;grid-template-columns:24px minmax(0,1fr) auto 62px;gap:8px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line-2);font-size:13px}.fx-r:last-child{border-bottom:0}.fx-r .fl{font-size:17px}.fx-r .n{display:grid}.fx-r .n small{font-size:11px;color:var(--ink-3)}.fx-r .v{font-family:var(--f-mono,monospace)}.fx-r .dd{font-size:11px;text-align:right;color:var(--ink-3)}.fx-r .dd.up{color:#d92d20}.fx-r .dd.dn{color:#079455}
+.fx-cv{display:flex;gap:6px;align-items:center;font-size:13px}.fx-cv input{width:90px;border:1px solid var(--line);border-radius:7px;padding:5px 7px;font:13px var(--f-mono,monospace);background:var(--surface);color:var(--ink)}.fx-cv select{border:1px solid var(--line);border-radius:7px;padding:5px;background:var(--surface);color:var(--ink)}.fx-cv b{margin-left:auto;font-family:var(--f-mono,monospace)}
+.goal-b{display:flex;gap:14px;align-items:center}.goal-r{width:92px;height:92px;flex:none}.goal-r .gv{font:800 18px var(--f-ui);fill:var(--ink)}.goal-r .gl{font:11px var(--f-ui);fill:var(--ink-3)}
+.goal-t{display:grid;gap:8px;font-size:13px;color:var(--ink-2)}.goal-t b{color:var(--ink)}
+.goal-w{display:flex;gap:6px}.goal-w span{display:grid;justify-items:center;gap:2px;font-size:10.5px;color:var(--ink-3)}.goal-w i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff}.goal-w span.on i{background:var(--accent);border-color:var(--accent)}.goal-w span.td i{box-shadow:0 0 0 2px var(--accent-soft)}
+.dy-b{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;height:170px;align-items:end;padding-top:14px}
+.dy-c{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:end;justify-items:center;background:var(--dy-bg,var(--surface-2));border-radius:8px;padding:0 0 4px}
+.dy-c i{width:70%;border-radius:6px 6px 3px 3px;background:var(--dy-bar,linear-gradient(180deg,#a78bfa,#6d28d9));transform-origin:bottom;transition:filter .15s}.dy-c:hover i{filter:brightness(1.15)}.dy-c.td i{background:var(--dy-bar2,linear-gradient(180deg,#38bdf8,#2563eb))}
+.dy-c small{font-size:10.5px;color:var(--ink-3);margin-top:3px}.dy-v{position:absolute;top:-14px;font-size:10.5px;font-family:var(--f-mono,monospace);color:var(--ink-2)}
+@keyframes dyGrow{from{transform:scaleY(0)}}.pg-in .dy-c i{animation:dyGrow .8s cubic-bezier(.2,.7,.2,1) both}
+.tb-net{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);padding:0 6px;white-space:nowrap}.tb-net i{width:8px;height:8px;border-radius:50%;background:#98a2b3}.tb-net.on i{background:#12b76a;box-shadow:0 0 0 0 rgba(18,183,106,.5);animation:netPulse 2s infinite}.tb-net.off{color:#b54708}.tb-net.off i{background:#f79009}
+@keyframes netPulse{0%{box-shadow:0 0 0 0 rgba(18,183,106,.5)}70%{box-shadow:0 0 0 7px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+html[data-theme="dark"] .wx-card:not(.night){color:#1d2939}html[data-theme="dark"] .wx-card:not(.night) .wx-loc{background:#fff;color:#1d2939}
+
+/* ========== LOOK 5 · value — аналитик, харанхуй ========== */
+html[data-var="erp"][data-erpt="value"][data-theme]{--bg:#1f2142;--surface:#282b52;--surface-2:#30345f;--line:rgba(160,170,255,.14);--line-2:rgba(160,170,255,.08);--ink:#f3f4ff;--ink-2:#b8bce3;--ink-3:#7f84b5;--accent:#8b3dff;--accent-soft:rgba(139,61,255,.18);--acc:#8b3dff;--ok:#3ddc97;--bad:#ff4d6d;--cb:transparent;--sh:0 8px 24px rgba(8,10,40,.35);--rc:12px;--sb-bg:#22244a;--sb-ink:#b8bce3;--sb-hover:rgba(255,255,255,.05);--sb-on-bg:linear-gradient(90deg,#8b3dff,#a35bff);--sb-on-ink:#fff;--sb-on-sh:0 8px 20px rgba(139,61,255,.45);--sb-sub-on:#c4a5ff;--sb-line:transparent;--sb-card:rgba(139,61,255,.14);--sb-card-ink:#f3f4ff;--tb-bg:#1f2142;--ch1:#a855f7;--ch2:#22d3ee;--ch3:#f97316;--d1:#f97316;--d2:#ef4444;--d3:#a855f7;--d4:#3b82f6;--d5:#22d3ee;--d6:#facc15;--hero-bg:linear-gradient(120deg,#2b2e5c,#3b2a6e 60%,#5b2a86);--hero-ink:#f3f4ff;--hero-em:#f9a8d4;--hero-btn:#8b3dff;--hr1:#8b5cf6;--hr2:#6d28d9;--hr3:#4c1d95;--dy-bg:rgba(255,255,255,.04);--dy-bar:linear-gradient(180deg,#c084fc,#7c3aed);--dy-bar2:linear-gradient(180deg,#fb923c,#ef4444);--wx-bg:linear-gradient(160deg,#3a3f7a,#2b2e5c);--wx-bgr:linear-gradient(160deg,#323863,#282b52)}
+html[data-var="erp"][data-erpt="value"] .wx-card:not(.night){color:var(--ink)}html[data-var="erp"][data-erpt="value"] .wx-card .wx-loc{background:var(--surface-2);color:var(--ink)}
+html[data-var="erp"][data-erpt="value"] .sb-brand img{background:#fff;padding:3px 7px;height:32px}
+html[data-var="erp"][data-erpt="value"] .ds-kpi{background:var(--surface)}html[data-var="erp"][data-erpt="value"] .ds-ic{background:color-mix(in srgb,var(--c) 22%,transparent)}
+html[data-var="erp"][data-erpt="value"] .btn.primary{background:linear-gradient(90deg,#8b3dff,#a35bff)!important;border-color:transparent!important}
+html[data-var="erp"][data-erpt="value"] .ds-chart .ln{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+/* ========== LOOK 6 · valuel — аналитик, цайвар ========== */
+html[data-var="erp"][data-erpt="valuel"]:not([data-theme="dark"]){--bg:#e9ebf7;--surface:#f7f8fe;--surface-2:#eef0fa;--line:#dfe2f2;--line-2:#e9ebf6;--ink:#1d1f3d;--ink-2:#575b85;--ink-3:#9a9dc0;--accent:#8b3dff;--accent-soft:#efe5ff;--acc:#8b3dff;--cb:transparent;--sh:0 4px 14px rgba(60,60,140,.07);--rc:12px;--sb-bg:#f3f4fb;--sb-ink:#575b85;--sb-hover:#e9ebf7;--sb-on-bg:linear-gradient(90deg,#8b3dff,#a35bff);--sb-on-ink:#fff;--sb-on-sh:0 8px 18px rgba(139,61,255,.35);--sb-sub-on:#7a2ff0;--sb-line:transparent;--sb-card:#ece3ff;--tb-bg:#e9ebf7;--ch1:#8b3dff;--ch2:#06b6d4;--ch3:#f97316;--d1:#f97316;--d2:#ef4444;--d3:#a855f7;--d4:#3b82f6;--d5:#06b6d4;--d6:#facc15;--hero-bg:linear-gradient(120deg,#f3ecff,#e9e3ff 55%,#e0ecff);--hero-btn:#8b3dff;--hr1:#a78bfa;--hr2:#7c3aed;--hr3:#5b21b6;--dy-bar:linear-gradient(180deg,#c084fc,#7c3aed)}
+/* ========== LOOK 7 · sky — тэнгэр цэнхэр, баннертай ========== */
+html[data-var="erp"][data-erpt="sky"]:not([data-theme="dark"]){--bg:#edf4ff;--surface:#fff;--surface-2:#f3f8ff;--line:#dce8fb;--line-2:#eaf1fd;--ink:#0f1f3d;--ink-2:#4a5a7a;--ink-3:#8b9ab8;--accent:#1d6ff2;--accent-soft:#e3eeff;--acc:#1d6ff2;--cb:#e3ecfb;--sh:0 8px 28px rgba(29,111,242,.08);--rc:20px;--sb-bg:rgba(255,255,255,.85);--sb-ink:#4a5a7a;--sb-hover:#f0f6ff;--sb-on-bg:#e3eeff;--sb-on-ink:#1d6ff2;--sb-sub-on:#1d6ff2;--sb-line:#e3ecfb;--sb-card:linear-gradient(160deg,#e3eeff,#f4f9ff);--tb-bg:transparent;--ch1:#1d6ff2;--ch2:#22c55e;--ch3:#f59e0b;--d1:#94a3b8;--d2:#1d6ff2;--d3:#8b5cf6;--d4:#f59e0b;--d5:#22c55e;--d6:#06b6d4;--hero-bg:linear-gradient(115deg,#d8e9ff 0%,#bcd8ff 50%,#a9cdff 100%);--hero-btn:#1d6ff2;--hr1:#5b9cff;--hr2:#2f7cf6;--hr3:#1b5fd0;--dy-bar:linear-gradient(180deg,#7db4ff,#1d6ff2)}
+html[data-var="erp"][data-erpt="sky"] body{background:linear-gradient(180deg,#e8f1ff 0%,#f5f9ff 60%) fixed}
+html[data-var="erp"][data-erpt="sky"] .main,html[data-var="erp"][data-erpt="sky"] .side{background:transparent!important}
+html[data-var="erp"][data-erpt="sky"] .erp-sb{margin:12px 0 12px 12px;border-radius:24px;border:1px solid var(--sb-line);box-shadow:0 10px 30px rgba(29,111,242,.08)}
+html[data-var="erp"][data-erpt="sky"] .btn,html[data-var="erp"][data-erpt="sky"] .sbc-b,html[data-var="erp"][data-erpt="sky"] .tb-search{border-radius:999px!important}
+html[data-var="erp"][data-erpt="sky"] .ds-ic{border-radius:14px;background:var(--c);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+html[data-var="erp"][data-erpt="sky"] .ds-hero{border:1px solid #cfe2ff}
+/* ========== LOOK 8 · clay — дулаан шавар, 3D ========== */
+html[data-var="erp"][data-erpt="clay"]:not([data-theme="dark"]){--bg:#efe8e2;--surface:#f8f3ef;--surface-2:#f1ebe5;--line:#e5dcd4;--line-2:#ece4dd;--ink:#2a2230;--ink-2:#6a5f6e;--ink-3:#a2969f;--accent:#7c5cf0;--accent-soft:#ece6ff;--acc:#7c5cf0;--cb:transparent;--sh:8px 8px 20px rgba(160,135,115,.22),-6px -6px 16px rgba(255,255,255,.85);--rc:22px;--sb-bg:#f4eee9;--sb-ink:#6a5f6e;--sb-hover:#ebe3dc;--sb-on-bg:linear-gradient(135deg,#8f73f5,#6d4be8);--sb-on-ink:#fff;--sb-on-sh:0 8px 18px rgba(109,75,232,.35),inset 0 1px 0 rgba(255,255,255,.35);--sb-sub-on:#6d4be8;--sb-line:transparent;--sb-card:linear-gradient(160deg,#a58cff,#7c5cf0);--sb-card-ink:#fff;--tb-bg:#efe8e2;--ch1:#7c5cf0;--ch2:#3fb984;--ch3:#f2994a;--d1:#7c5cf0;--d2:#f06d8c;--d3:#f2c94c;--d4:#3fb984;--d5:#56a6f5;--d6:#f2994a;--hero-bg:linear-gradient(120deg,#f6efe8,#efe5ff 70%,#e9dcff);--hero-btn:#7c5cf0;--hr1:#a58cff;--hr2:#7c5cf0;--hr3:#5b3fd0;--dy-bg:#efe8e2;--dy-bar:linear-gradient(180deg,#a58cff,#6d4be8)}
+html[data-var="erp"][data-erpt="clay"] .erp-sb{margin:12px 0 12px 12px;border-radius:26px;box-shadow:var(--sh)}
+html[data-var="erp"][data-erpt="clay"] .sb-card .sbc-b{background:#fff;color:#6d4be8}
+html[data-var="erp"][data-erpt="clay"] .btn,html[data-var="erp"][data-erpt="clay"] .tb-search,html[data-var="erp"][data-erpt="clay"] .tb-bb{border-radius:16px!important}
+html[data-var="erp"][data-erpt="clay"] .ds-ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.12),0 8px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+html[data-var="erp"][data-erpt="clay"] .ds-st,html[data-var="erp"][data-erpt="clay"] .ds-chip,html[data-var="erp"][data-erpt="clay"] .an-k>div{box-shadow:inset 2px 2px 5px rgba(160,135,115,.18),inset -2px -2px 5px rgba(255,255,255,.8)}
+html[data-var="erp"][data-erpt="clay"] .hr-go{box-shadow:0 8px 18px -4px rgba(109,75,232,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-var="erp"][data-erpt="clay"] .wx-card{--wx-bg:linear-gradient(160deg,#fff4e6,#f8f3ef)}
+html[data-theme="dark"] .wx-adv>div{background:rgba(251,191,36,.12);color:#fde68a}html[data-theme="dark"] .wx-adv .bad{background:rgba(251,113,133,.14);color:#fecdd3}html[data-theme="dark"] .hr-cont{background:rgba(255,255,255,.1);color:var(--ink)}html[data-theme="dark"] .hr-cn small{color:var(--ink-3)}html[data-theme="dark"] .hr-pb{background:rgba(255,255,255,.15)}
 
 </style>
 
@@ -1008,7 +1080,7 @@ html[data-theme="dark"] .an-risk>div{background:var(--surface-2)!important;color
     <div class="top-actions">
       <div class="mco"><b>Kh International</b><small>ISO 9001 · Know us, know the quality</small></div>
       <div class="seg notr" id="langSeg" role="group" aria-label="Language"><button data-lang="mn" title="Монгол">МН</button><button data-lang="en" title="English">EN</button></div>
-      <select id="skinSel" class="inp sm" aria-label="Загвар" title="Програмын загвар" style="width:auto;padding:5px 8px"><option value="lav">Загвар 1: Лаванда (цайвар, хөнгөн)</option><option value="navy">Загвар 2: Хар хөх цэс + өнгөт картууд</option><option value="glass">Загвар 3: Шилэн (glass)</option><option value="neon">Загвар 4: Харанхуй неон</option></select><select id="densSel" class="inp sm" aria-label="Нягтрал" title="Мөр, товчны хэмжээ" style="width:auto;padding:5px 8px"><option value="">Хэмжээ: Энгийн</option><option value="c">Хэмжээ: Нягт (их мэдээлэл)</option></select>
+      <select id="skinSel" class="inp sm" aria-label="Загвар" title="Програмын загвар" style="width:auto;padding:5px 8px"><option value="lav">Загвар 1: Лаванда (цайвар, хөнгөн)</option><option value="navy">Загвар 2: Хар хөх цэс + өнгөт картууд</option><option value="glass">Загвар 3: Шилэн (glass)</option><option value="neon">Загвар 4: Харанхуй неон</option><option value="value">Загвар 5: Аналитик (харанхуй)</option><option value="valuel">Загвар 6: Аналитик (цайвар)</option><option value="sky">Загвар 7: Тэнгэр (цэнхэр, баннертай)</option><option value="clay">Загвар 8: Шавар (дулаан, 3D)</option></select><select id="densSel" class="inp sm" aria-label="Нягтрал" title="Мөр, товчны хэмжээ" style="width:auto;padding:5px 8px"><option value="">Хэмжээ: Энгийн</option><option value="c">Хэмжээ: Нягт (их мэдээлэл)</option></select>
       <button class="btn sm ghost" id="btnChat" type="button" title="Оффис, үйлдвэрийн дотоод чат — ерөнхий суваг, ажил бүрийн чат">💬 Чат</button>
       <button class="btn sm ghost" id="btnLink" type="button" title="Нөөц (OneDrive), оффис ↔ үйлдвэр синк, утаснаас бүртгэх">🔗 Холболт</button>
       <button class="btn sm savebtn" type="button" title="Бүх өгөгдлийг одоо хадгалах (Ctrl+S). Програм өөрөө ч автоматаар хадгалдаг.">💾 Хадгалах</button>
@@ -5597,13 +5669,13 @@ function i18nButtons() {
 (() => {
   try { const t = localStorage.getItem(THEME_KEY); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) { }
   { /* four looks (lavender, navy sidebar, glass, dark neon) on one ERP shell with a left sidebar; density separate */
-    const V = ['lav', 'navy', 'glass', 'neon'], OLD = { kh: 'lav', odoo: 'lav', steel: 'navy', graphite: 'neon', green: 'glass' }, h = document.documentElement;
-    const apply = (k, d) => { h.setAttribute('data-skin', 'modern'); h.setAttribute('data-var', 'erp'); h.setAttribute('data-erpt', k); h.removeAttribute('data-navdark'); h.toggleAttribute('data-dens', d === 'c'); h.setAttribute('data-theme', k === 'neon' ? 'dark' : 'light'); try { localStorage.setItem(THEME_KEY, k === 'neon' ? 'dark' : 'light'); } catch (e) { } if (typeof i18nButtons === 'function') i18nButtons(); };
+    const V = ['lav', 'navy', 'glass', 'neon', 'value', 'valuel', 'sky', 'clay'], DARK = ['neon', 'value'], OLD = { kh: 'lav', odoo: 'lav', steel: 'navy', graphite: 'neon', green: 'glass' }, h = document.documentElement;
+    const apply = (k, d) => { h.setAttribute('data-skin', 'modern'); h.setAttribute('data-var', 'erp'); h.setAttribute('data-erpt', k); h.removeAttribute('data-navdark'); h.toggleAttribute('data-dens', d === 'c'); h.setAttribute('data-theme', DARK.includes(k) ? 'dark' : 'light'); try { localStorage.setItem(THEME_KEY, DARK.includes(k) ? 'dark' : 'light'); } catch (e) { } if (typeof i18nButtons === 'function') i18nButtons(); };
     let k = '', d = ''; try { k = localStorage.getItem('kh-erpt') || ''; d = localStorage.getItem('kh-dens') || ''; localStorage.removeItem('kh-skin2'); } catch (e) { }
     if (k.endsWith('-c')) { d = 'c'; k = k.slice(0, -2); } k = OLD[k] || k; if (!V.includes(k)) k = themeIsDark() ? 'neon' : 'lav'; apply(k, d);
     const sel = document.getElementById('skinSel'), ds = document.getElementById('densSel');
-    window.erpTheme = (nk, nd) => { if (nk && V.includes(nk)) { if (nk !== 'neon') try { localStorage.setItem('kh-erpt-light', nk); } catch (e) { } k = nk; } if (nd != null) d = nd; try { localStorage.setItem('kh-erpt', k); localStorage.setItem('kh-dens', d); } catch (e) { } apply(k, d); if (sel) sel.value = k; if (ds) ds.value = d; if (typeof i18nRerender === 'function') try { i18nRerender(); } catch (e) { } if (typeof sbSync === 'function') sbSync(); };
-    window.erpThemeNow = () => k;
+    window.erpTheme = (nk, nd) => { if (nk && V.includes(nk)) { if (!DARK.includes(nk)) try { localStorage.setItem('kh-erpt-light', nk); } catch (e) { } k = nk; } if (nd != null) d = nd; try { localStorage.setItem('kh-erpt', k); localStorage.setItem('kh-dens', d); } catch (e) { } apply(k, d); if (sel) sel.value = k; if (ds) ds.value = d; if (typeof i18nRerender === 'function') try { i18nRerender(); } catch (e) { } if (typeof sbSync === 'function') sbSync(); };
+    window.erpThemeNow = () => k; window.erpThemeDark = () => DARK.includes(k);
     if (sel) { sel.value = k; sel.addEventListener('change', () => erpTheme(sel.value)); } if (ds) { ds.value = d; ds.addEventListener('change', () => erpTheme(null, ds.value)); } }
   document.documentElement.lang = LANG === 'en' ? 'en' : 'mn';
   trObs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TR_ATTRS });
@@ -16989,7 +17061,7 @@ function sbBuild() {
     <div class="sb-foot"><span title="Цайвар">☀</span><button class="sb-tg" id="sbTg" role="switch" title="Цайвар / харанхуй"><i></i></button><span title="Харанхуй">☾</span><small id="sbTgL"></small></div>`;
   const app = $('#app'); app.insertBefore(sb, app.firstChild);
   sb.querySelector('.sb-min').addEventListener('click', () => { SB.min = !SB.min; sbSave(); sbSync(); });
-  sb.querySelector('#sbTg').addEventListener('click', () => { const dark = erpThemeNow() === 'neon'; let l = 'lav'; try { l = localStorage.getItem('kh-erpt-light') || 'lav'; } catch (e) { } erpTheme(dark ? l : 'neon'); });
+  sb.querySelector('#sbTg').addEventListener('click', () => { const k = erpThemeNow(); if (k === 'value') return erpTheme('valuel'); if (k === 'valuel') return erpTheme('value'); let l = 'lav'; try { l = localStorage.getItem('kh-erpt-light') || 'lav'; } catch (e) { } erpTheme(erpThemeDark() ? l : 'neon'); });
   sb.querySelector('#sbNav').addEventListener('click', e => {
     const s = e.target.closest('[data-erp]'); if (s) { erpGo(s.dataset.erp); return; }
     const a = e.target.closest('[data-sbapp]'); if (!a) return; const A = ERP_APPS.find(x => x.k === a.dataset.sbapp); if (!A) return;
@@ -17002,6 +17074,7 @@ function sbBuild() {
   top.insertBefore(srch, nav);
   const bell = document.createElement('div'); bell.className = 'tb-bell'; bell.innerHTML = `<button class="tb-bb" id="tbBell" title="Мэдэгдэл">${erpIcon('bell')}<em hidden></em></button><div class="tb-bp" id="tbBp" hidden></div>`;
   acts.insertBefore(bell, acts.querySelector('.erp-more'));
+  const net = document.createElement('span'); net.id = 'tbNet'; net.className = 'tb-net'; acts.insertBefore(net, bell); if (typeof onlDraw === 'function') onlDraw();
   tbBindSearch(); bell.querySelector('#tbBell').addEventListener('click', e => { e.stopPropagation(); const p = $('#tbBp'); p.hidden = !p.hidden; if (!p.hidden) tbBellDraw(); });
   document.addEventListener('click', e => { if (!bell.contains(e.target)) $('#tbBp').hidden = true; if (!srch.contains(e.target)) $('#tbRes').hidden = true; });
   sbSync(); setTimeout(tbBellCount, 1500); setInterval(tbBellCount, 60000);
@@ -17016,7 +17089,7 @@ function sbSync() {
   const td = typeof mineTodos === 'function' ? mineTodos('today').length : 0, late = typeof MINE !== 'undefined' ? MINE.todos.filter(t => !t.done && t.due && t.due < today()).length : 0;
   sb.querySelector('#sbCard').innerHTML = `<div class="sbc-ic">📝</div><b>Миний жагсаалт</b><p>${td ? `Өнөөдөр <b>${td}</b> зүйл${late ? `, <b class="bad">${late}</b> хэтэрсэн` : ''}` : 'Өнөөдрийн жагсаалт хоосон 🎉'}</p><button class="sbc-b">+ TODO / тэмдэглэл</button>`;
   sb.querySelector('.sbc-b').onclick = () => mineDrawer(true);
-  const dark = typeof erpThemeNow === 'function' && erpThemeNow() === 'neon'; sb.querySelector('#sbTg').classList.toggle('on', dark); sb.querySelector('#sbTgL').textContent = dark ? 'Харанхуй' : 'Цайвар';
+  const dark = typeof erpThemeDark === 'function' && erpThemeDark(); sb.querySelector('#sbTg').classList.toggle('on', dark); sb.querySelector('#sbTgL').textContent = dark ? 'Харанхуй' : 'Цайвар';
 }
 /* ---------- global search (Ctrl+K) ---------- */
 function tbFind(q) {
@@ -17104,29 +17177,29 @@ function dsKpis(D, act, late) {
 }
 /* line / area chart with hover tooltip */
 function dsTrend(D) {
-  const W = 640, H = 230, P = { l: 44, r: 12, t: 14, b: 26 }, S1 = [['won', 'Батлагдсан гэрээ', DS_C.purple], ['paid', 'Орсон төлбөр', DS_C.teal], ['exp', 'Зардал', DS_C.orange]];
+  const W = 640, H = 230, P = { l: 44, r: 12, t: 14, b: 26 }, S1 = [['won', 'Батлагдсан гэрээ', 'var(--ch1,#7c5cff)'], ['paid', 'Орсон төлбөр', 'var(--ch2,#15b79e)'], ['exp', 'Зардал', 'var(--ch3,#f79009)']];
   const mx = Math.max(1, ...S1.flatMap(([k]) => D[k])), e = Math.pow(10, Math.floor(Math.log10(mx))), nice = (mx / e <= 2 ? 2 : mx / e <= 5 ? 5 : 10) * e;
   const n = D.M.length, x = i => P.l + i * (W - P.l - P.r) / (n - 1), y = v => H - P.b - v / nice * (H - P.t - P.b);
   const sm = pts => pts.map((p, i) => { if (!i) return `M${p[0]},${p[1]}`; const q = pts[i - 1], cx = (q[0] + p[0]) / 2; return `C${cx},${q[1]} ${cx},${p[1]} ${p[0]},${p[1]}`; }).join(' ');
   let g = ''; for (let i = 0; i <= 4; i++) { const v = nice * i / 4; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${nf(v / 1e6, v / 1e6 < 10 ? 1 : 0)}</text>`; }
   D.M.forEach((m, i) => { if (i % 2 === n % 2 || i === n - 1) g += `<text x="${x(i)}" y="${H - 7}" text-anchor="middle">${m.slice(2).replace('-', '.')}</text>`; });
-  S1.forEach(([k, , c], si) => { const pts = D[k].map((v, i) => [x(i), y(v)]), p = sm(pts); if (si === 0) g += `<path d="${p} L${x(n - 1)},${H - P.b} L${x(0)},${H - P.b}Z" fill="url(#dsA)" class="ar"/>`; g += `<path d="${p}" fill="none" stroke="${c}" stroke-width="${si ? 2 : 2.6}" stroke-linecap="round" pathLength="1" class="ln" style="animation-delay:${si * 120}ms"/>`; });
+  S1.forEach(([k, , c], si) => { const pts = D[k].map((v, i) => [x(i), y(v)]), p = sm(pts); if (si === 0) g += `<path d="${p} L${x(n - 1)},${H - P.b} L${x(0)},${H - P.b}Z" fill="url(#dsA)" class="ar"/>`; g += `<path d="${p}" fill="none" style="stroke:${c}" stroke-width="${si ? 2 : 2.6}" stroke-linecap="round" pathLength="1" class="ln" style="animation-delay:${si * 120}ms"/>`; });
   const tot = D.won.reduce((a, b) => a + b, 0);
   return `<div class="ds-card ds-trend"><div class="ds-ch"><div><h3>Борлуулалтын явц</h3><div class="ds-big"><b data-count="${tot / 1e6}" data-dec="1">${nf(tot / 1e6, 1)}</b><small>сая ₮ · 12 сард батлагдсан (тэнхлэг: сая ₮)</small></div></div><span class="sp"></span><button class="ds-sel" data-go="rep:sales">12 сар ›</button></div>
-    <div class="ds-cw"><svg class="ds-chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="dsA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${DS_C.purple}" stop-opacity=".30"/><stop offset="1" stop-color="${DS_C.purple}" stop-opacity="0"/></linearGradient></defs>${g}<line class="hv" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" style="opacity:0"/>${D.M.map((m, i) => `<rect class="hz" data-i="${i}" x="${x(i) - (W - P.l - P.r) / (n - 1) / 2}" y="${P.t}" width="${(W - P.l - P.r) / (n - 1)}" height="${H - P.t - P.b}" fill="transparent"/>`).join('')}</svg><div class="ds-tip" hidden></div></div>
+    <div class="ds-cw"><svg class="ds-chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="dsA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ch1,#7c5cff)" stop-opacity=".32"/><stop offset="1" style="stop-color:var(--ch1,#7c5cff)" stop-opacity="0"/></linearGradient></defs>${g}<line class="hv" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" style="opacity:0"/>${D.M.map((m, i) => `<rect class="hz" data-i="${i}" x="${x(i) - (W - P.l - P.r) / (n - 1) / 2}" y="${P.t}" width="${(W - P.l - P.r) / (n - 1)}" height="${H - P.t - P.b}" fill="transparent"/>`).join('')}</svg><div class="ds-tip" hidden></div></div>
     <div class="ds-leg">${S1.map(([, nm, c]) => `<span><i style="background:${c}"></i>${nm}</span>`).join('')}</div></div>`;
 }
 function dsBindTrend(el, D) {
   const svg = el.querySelector('.ds-trend svg'), tip = el.querySelector('.ds-tip'), hv = el.querySelector('.ds-trend .hv'); if (!svg) return;
   svg.querySelectorAll('.hz').forEach(r => { r.addEventListener('mouseenter', () => { const i = +r.dataset.i, cx = +r.getAttribute('x') + +r.getAttribute('width') / 2; hv.setAttribute('x1', cx); hv.setAttribute('x2', cx); hv.style.opacity = 1;
-    tip.innerHTML = `<b>${D.M[i]}</b><span><i style="background:${DS_C.purple}"></i>Гэрээ <em>${money(D.won[i])}</em></span><span><i style="background:${DS_C.teal}"></i>Төлбөр <em>${money(D.paid[i])}</em></span><span><i style="background:${DS_C.orange}"></i>Зардал <em>${money(D.exp[i])}</em></span>`;
+    tip.innerHTML = `<b>${D.M[i]}</b><span><i style="background:var(--ch1,#7c5cff)"></i>Гэрээ <em>${money(D.won[i])}</em></span><span><i style="background:var(--ch2,#15b79e)"></i>Төлбөр <em>${money(D.paid[i])}</em></span><span><i style="background:var(--ch3,#f79009)"></i>Зардал <em>${money(D.exp[i])}</em></span>`;
     tip.hidden = false; const bw = svg.getBoundingClientRect().width / 640; tip.style.left = Math.min(svg.clientWidth - 170, Math.max(0, cx * bw - 80)) + 'px'; }); });
   svg.addEventListener('mouseleave', () => { tip.hidden = true; hv.style.opacity = 0; });
 }
 function dsDonut(act) {
-  const C = [DS_C.gray, DS_C.blue, DS_C.purple, DS_C.orange, DS_C.green, DS_C.teal], st = JST.slice(0, 5).map(([k, n], i) => [k, n, act.concat(topJobs().filter(j => !isQ(j) && j.status === 'done')).filter(j => j.status === k).length, C[i]]).filter(x => x[2]);
+  const C = ['var(--d1,#98a2b3)', 'var(--d2,#2e90fa)', 'var(--d3,#7c5cff)', 'var(--d4,#f79009)', 'var(--d5,#12b76a)', 'var(--d6,#15b79e)'], st = JST.slice(0, 5).map(([k, n], i) => [k, n, act.concat(topJobs().filter(j => !isQ(j) && j.status === 'done')).filter(j => j.status === k).length, C[i]]).filter(x => x[2]);
   const tot = st.reduce((a, x) => a + x[2], 0) || 1, R = 54, L = 2 * Math.PI * R; let off = 0;
-  const seg = st.map(([k, n, c, col], i) => { const len = c / tot * L, s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${Math.max(0, len - 2)} ${L}" stroke-dashoffset="${-off}" class="dn" style="animation-delay:${i * 90}ms"/>`; off += len; return s; }).join('');
+  const seg = st.map(([k, n, c, col], i) => { const len = c / tot * L, s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke-width="20" stroke-dasharray="${Math.max(0, len - 2)} ${L}" stroke-dashoffset="${-off}" class="dn" style="stroke:${col};animation-delay:${i * 90}ms"/>`; off += len; return s; }).join('');
   return `<div class="ds-card ds-don"><div class="ds-ch"><h3>Ажлын төлөв</h3><span class="sp"></span><button class="ds-sel" data-go="jobs:kanban">Kanban ›</button></div>
     <div class="ds-dw"><svg viewBox="0 0 140 140" class="ds-donut"><g transform="rotate(-90 70 70)"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--line-2)" stroke-width="20"/>${seg}</g><text x="70" y="68" text-anchor="middle" class="dv">${tot === 1 && !st.length ? 0 : tot}</text><text x="70" y="86" text-anchor="middle" class="dl">ажил</text></svg>
     <div class="ds-dl">${st.length ? st.map(([k, n, c, col]) => `<button data-go="jobs:kanban"><i style="background:${col}"></i><span>${esc(n)}</span><b>${c}</b><small>${Math.round(c / tot * 100)}%</small></button>`).join('') : '<p class="note">Идэвхтэй ажил алга</p>'}</div></div></div>`;
@@ -17158,6 +17231,135 @@ function dsAct() {
   allInvoices().forEach(({ i, job }) => (i.pays || []).forEach(p => A.push({ t: p.date || '', m: `Төлбөр орлоо: ${money(+p.amount || 0)} ₮ · ${i.no || ''}`, j: job, pay: 1 })));
   const L = A.filter(x => x.t).sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 7);
   return `<div class="ds-card ds-act"><div class="ds-ch"><h3>Сүүлийн үйл ажиллагаа</h3></div><div class="ds-al">${L.length ? L.map(x => `<button ${x.j && x.j.id ? `data-job="${x.j.id}"` : ''}><i class="${x.pay ? 'in' : ''}">${x.pay ? '↓' : '•'}</i><span><b>${esc(x.m.slice(0, 90))}</b><small>${x.j ? esc(x.j.no || '') + ' · ' : ''}${esc(String(x.t).slice(0, 16).replace('T', ' '))}</small></span></button>`).join('') : '<p class="note">—</p>'}</div></div>`;
+}
+
+/* ================= Онлайн мэдээлэл (интернэттэй үед): цаг агаар, агаарын чанар, валютын ханш + нүүр хуудасны баннер, өдрийн зорилт =================
+   Эх сурвалж: Open-Meteo (CC BY 4.0, түлхүүргүй), ExchangeRate-API open access (өдөрт 1 шинэчлэгдэнэ). Сүлжээгүй үед сүүлд татсан утгыг харуулна. */
+const ONL_LOC = [['ub', 'Улаанбаатар', 47.918, 106.80], ['ot', 'Оюу Толгой', 43.01, 106.86], ['tt', 'Таван толгой', 43.60, 105.55], ['erd', 'Эрдэнэт', 49.03, 104.08], ['dar', 'Дархан', 49.48, 105.95], ['sain', 'Сайншанд', 44.89, 110.14], ['zam', 'Замын-Үүд', 43.72, 111.90], ['hovd', 'Ховд', 48.00, 91.64]];
+const ONL = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('kh-onl') || '{}'); } catch (e) { } return Object.assign({ loc: 'ub', wx: null, aq: null, fx: null, fxPrev: null, t: 0, ok: null, err: '' }, o); })();
+const onlSave = () => { try { localStorage.setItem('kh-onl', JSON.stringify(ONL)); } catch (e) { } };
+const onlLoc = () => ONL_LOC.find(l => l[0] === ONL.loc) || ONL_LOC[0];
+const WX = c => c === 0 ? ['Цэлмэг', 'sun'] : c <= 2 ? ['Багавтар үүлтэй', 'part'] : c === 3 ? ['Үүлэрхэг', 'cloud'] : c <= 48 ? ['Манантай', 'fog'] : c <= 57 ? ['Шиврээ бороо', 'rain'] : c <= 67 ? ['Бороотой', 'rain'] : c <= 77 ? ['Цастай', 'snow'] : c <= 82 ? ['Аадар бороо', 'rain'] : c <= 86 ? ['Цасан шуурга', 'snow'] : ['Аянга цахилгаантай', 'storm'];
+const WD = ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'];
+async function onlFetch(force) {
+  if (!(window.kh && window.kh.netJson)) return; const L = onlLoc();
+  if (!force && ONL.t && Date.now() - ONL.t < 20 * 60e3 && ONL.wxLoc === L[0]) return;
+  const q = `latitude=${L[2]}&longitude=${L[3]}&timezone=Asia%2FUlaanbaatar`;
+  const [w, a, f] = await Promise.all([
+    window.kh.netJson(`https://api.open-meteo.com/v1/forecast?${q}&wind_speed_unit=ms&forecast_days=6&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,wind_speed_10m_max`),
+    window.kh.netJson(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=pm2_5,pm10,us_aqi`),
+    ONL.fx && ONL.fxDay === today() ? Promise.resolve({ ok: true, data: null }) : window.kh.netJson('https://open.er-api.com/v6/latest/USD')]);
+  ONL.ok = !!(w && w.ok); ONL.err = w && !w.ok ? w.err : '';
+  if (w && w.ok && w.data && w.data.current) { ONL.wx = w.data; ONL.wxLoc = L[0]; ONL.t = Date.now(); }
+  if (a && a.ok && a.data && a.data.current) ONL.aq = a.data.current;
+  if (f && f.ok && f.data && f.data.rates && f.data.rates.MNT) { if (ONL.fx && ONL.fxDay !== today()) ONL.fxPrev = ONL.fx; ONL.fx = { r: f.data.rates, upd: f.data.time_last_update_utc || '' }; ONL.fxDay = today(); }
+  onlSave(); onlDraw();
+}
+/* animated weather icons (own drawing) */
+function wxIcon(kind, day, sz) {
+  sz = sz || 64; const sun = `<g class="wx-sun"><circle cx="32" cy="32" r="11" fill="#fdb022"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="30.5" y="8" width="3" height="8" rx="1.5" fill="#fdb022" transform="rotate(${a} 32 32)"/>`).join('')}</g>`;
+  const moon = `<path class="wx-moon" d="M38 14a16 16 0 1 0 12 26A13 13 0 0 1 38 14z" fill="#c7d2fe"/>`, cloud = (x, y, s, c) => `<g class="wx-cloud" transform="translate(${x} ${y}) scale(${s})"><path d="M18 34h28a10 10 0 0 0 0-20 14 14 0 0 0-26-3A9 9 0 0 0 18 34z" fill="${c || '#e4e7ec'}" stroke="#98a2b3" stroke-width=".8"/></g>`;
+  const drops = [14, 26, 38].map((x, i) => `<line class="wx-drop" x1="${x + 6}" y1="44" x2="${x + 3}" y2="52" stroke="#2e90fa" stroke-width="2.5" stroke-linecap="round" style="animation-delay:${i * .25}s"/>`).join('');
+  const flakes = [14, 26, 38].map((x, i) => `<text class="wx-flake" x="${x + 4}" y="52" font-size="10" fill="#7cd4fd" style="animation-delay:${i * .4}s">❄</text>`).join('');
+  const body = kind === 'sun' ? (day === 0 ? moon : sun) : kind === 'part' ? `${day === 0 ? `<g transform="translate(-6 -6) scale(.8)">${moon}</g>` : `<g transform="translate(-8 -8) scale(.85)">${sun}</g>`}${cloud(4, 8, .95)}` : kind === 'cloud' ? `${cloud(-4, 2, .8, '#d0d5dd')}${cloud(6, 10, .95)}` : kind === 'fog' ? `${cloud(4, 0, .9)}<g class="wx-fog"><rect x="10" y="44" width="40" height="3" rx="1.5" fill="#98a2b3"/><rect x="16" y="51" width="34" height="3" rx="1.5" fill="#98a2b3"/></g>` : kind === 'rain' ? `${cloud(4, 0, .95, '#d0d5dd')}${drops}` : kind === 'snow' ? `${cloud(4, 0, .95)}${flakes}` : `${cloud(4, 0, .95, '#98a2b3')}<path class="wx-bolt" d="M32 36l-6 10h6l-3 10 10-14h-6l3-6z" fill="#fdb022"/>`;
+  return `<svg class="wx-ic" viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true">${body}</svg>`;
+}
+const aqLvl = v => v == null ? ['—', 'n'] : v <= 12 ? ['Сайн', 'g'] : v <= 35 ? ['Дунд зэрэг', 'm'] : v <= 55 ? ['Эмзэг бүлэгт хортой', 'o'] : v <= 150 ? ['Хортой', 'r'] : ['Маш хортой', 'p'];
+/* what the weather means for the shop and site work */
+function wxAdvice() {
+  const w = ONL.wx; if (!w || !w.current) return []; const c = w.current, d = w.daily || {}, A = [], t = c.temperature_2m, wind = Math.max(c.wind_speed_10m || 0, (c.wind_gusts_10m || 0) * .8), pp = (d.precipitation_probability_max || [])[0] || 0, pm = ONL.aq && ONL.aq.pm2_5;
+  if (t < 5) A.push(['warn', `Гадна будах тохиромжгүй (${nf(t, 0)}°C) — будгийн ажлыг дулаан байранд хийнэ (≥ +5°C, чийгшил < 85%).`]);
+  if (t <= -10) A.push(['warn', 'Хүйтэн: зузаан хавтан, өндөр бат бэхийн ган (Hardox, Q355+)-ыг гагнахын өмнө халаана (preheat).']);
+  if (wind >= 10) A.push(['bad', `Салхи ${nf(wind, 0)} м/с — кранаар өргөх, өндөрт ажиллахыг зогсооно.`]); else if (wind >= 7) A.push(['warn', `Салхи ${nf(wind, 0)} м/с — гадна MIG/MAG гагнуурт хамгаалалтын хаалт хэрэглэнэ, өргөлтөд анхаарна.`]);
+  if (pp >= 60) A.push(['warn', `Хур тунадасны магадлал ${pp}% — гадна будаг, ачилт, тээвэрлэлтийг төлөвлөхдөө анхаарна.`]);
+  if (pm != null && pm > 55) A.push(['warn', `Агаарын бохирдол PM2.5 ${nf(pm, 0)} мкг/м³ — гадна ажиллах ажилчдад амны хаалт өгнө.`]);
+  if (t >= 30) A.push(['warn', 'Халуун — цехэд ус, амралтын завсарлага.']);
+  return A;
+}
+function onlWxHTML(full) {
+  const w = ONL.wx, L = onlLoc();
+  if (!w || !w.current) return `<div class="wx-card wx-off"><div class="wx-h"><b>Цаг агаар</b>${onlLocSel()}</div><p class="note">${window.kh && window.kh.netJson ? (ONL.ok === false ? 'Интернэт холболтгүй — холбогдмогц автоматаар гарна.' : 'Ачаалж байна…') : 'Зөвхөн компьютерын програмд.'}</p></div>`;
+  const c = w.current, d = w.daily || {}, [txt, kind] = WX(c.weather_code), aq = ONL.aq, al = aqLvl(aq && aq.pm2_5), age = Math.round((Date.now() - ONL.t) / 60e3);
+  const days = (d.time || []).slice(1, 6).map((t, i) => { const k = WX(d.weather_code[i + 1]); return `<div class="wx-d"><span>${WD[new Date(t + 'T00:00:00').getDay()]}</span>${wxIcon(k[1], 1, 28)}<b>${Math.round(d.temperature_2m_max[i + 1])}°</b><small>${Math.round(d.temperature_2m_min[i + 1])}°</small></div>`; }).join('');
+  const adv = full ? wxAdvice() : [];
+  return `<div class="wx-card k-${kind}${c.is_day ? '' : ' night'}"><div class="wx-h"><b>Цаг агаар</b>${onlLocSel()}<button class="wx-r" title="Шинэчлэх">↻</button></div>
+    <div class="wx-now">${wxIcon(kind, c.is_day, 72)}<div><div class="wx-t"><b data-count="${Math.round(c.temperature_2m)}">${Math.round(c.temperature_2m)}</b>°C</div><div class="wx-s">${txt} · мэдрэгдэх ${Math.round(c.apparent_temperature)}°</div></div></div>
+    <div class="wx-m"><span>💨 ${nf(c.wind_speed_10m, 1)} м/с</span><span>💧 ${c.relative_humidity_2m}%</span>${aq ? `<span class="aq aq-${al[1]}" title="PM10 ${nf(aq.pm10 || 0, 0)} · US AQI ${aq.us_aqi ?? '—'}">PM2.5 ${nf(aq.pm2_5, 0)} · ${al[0]}</span>` : ''}${d.sunrise ? `<span>🌅 ${String(d.sunrise[0]).slice(11)} · 🌇 ${String(d.sunset[0]).slice(11)}</span>` : ''}</div>
+    <div class="wx-days">${days}</div>
+    ${adv.length ? `<div class="wx-adv">${adv.map(([l, t]) => `<div class="${l}">${l === 'bad' ? '⛔' : '⚠'} ${esc(t)}</div>`).join('')}</div>` : ''}
+    <div class="wx-src">${esc(L[1])} · ${age < 1 ? 'дөнгөж сая' : age < 60 ? age + ' мин өмнө' : Math.round(age / 60) + ' цагийн өмнө'}${ONL.ok === false ? ' · офлайн' : ''} · Open-Meteo</div></div>`;
+}
+const onlLocSel = () => `<select class="wx-loc" title="Байршил (цех, захиалагчийн талбай)">${ONL_LOC.map(l => `<option value="${l[0]}"${l[0] === ONL.loc ? ' selected' : ''}>${esc(l[1])}</option>`).join('')}</select>`;
+const FX_L = [['USD', '🇺🇸', 'Ам.доллар'], ['CNY', '🇨🇳', 'Юань'], ['EUR', '🇪🇺', 'Евро'], ['RUB', '🇷🇺', 'Рубль'], ['KRW', '🇰🇷', 'Вон'], ['JPY', '🇯🇵', 'Иен']];
+const fxMnt = (r, k) => r && r.MNT && r[k] ? r.MNT / r[k] : null;
+function onlFxHTML() {
+  const f = ONL.fx; if (!f) return `<div class="fx-card"><div class="wx-h"><b>Валютын ханш</b></div><p class="note">${ONL.ok === false ? 'Интернэт холболтгүй.' : 'Ачаалж байна…'}</p></div>`;
+  const p = ONL.fxPrev && ONL.fxPrev.r, cv = ONL.fxCv || { a: 1000, c: 'CNY' };
+  return `<div class="fx-card"><div class="wx-h"><b>Валютын ханш</b><small>1 нэгж = ₮</small></div>
+    <div class="fx-l">${FX_L.map(([k, fl, n]) => { const v = fxMnt(f.r, k), pv = p && fxMnt(p, k), dd = pv ? (v - pv) / pv * 100 : 0; return `<div class="fx-r"><span class="fl">${fl}</span><span class="n"><b>${k}</b><small>${n}</small></span><b class="v">${v == null ? '—' : nf(v, v < 10 ? 2 : 1)}</b><span class="dd ${dd > .05 ? 'up' : dd < -.05 ? 'dn' : ''}">${pv ? (dd >= 0 ? '▲' : '▼') + ' ' + nf(Math.abs(dd), 2) + '%' : ''}</span></div>`; }).join('')}</div>
+    <div class="fx-cv"><input type="number" id="fxA" value="${cv.a}" step="any"><select id="fxC">${FX_L.map(([k]) => `<option${k === cv.c ? ' selected' : ''}>${k}</option>`).join('')}</select><span>=</span><b id="fxR">${money((fxMnt(f.r, cv.c) || 0) * cv.a)} ₮</b></div>
+    <div class="wx-src">Rates by Exchange Rate API · ${esc(String(f.upd).slice(5, 16))} · Монголбанкны албан ханшаас бага зэрэг зөрж болно</div></div>`;
+}
+/* daily goal ring (today's TODOs) + this week's streak */
+function onlGoalHTML() {
+  const T = typeof MINE !== 'undefined' ? MINE.todos : [], td = today(), due = T.filter(t => (t.due && t.due <= td && (!t.done || (t.doneAt || '').slice(0, 10) === td)) || (t.done && (t.doneAt || '').slice(0, 10) === td)), done = due.filter(t => t.done).length, tot = Math.max(due.length, 1), p = due.length ? done / tot : 0;
+  const mon = (() => { const d = new Date(td + 'T00:00:00Z'), w = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - w); return d.toISOString().slice(0, 10); })();
+  const wk = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = addDays(mon, i), n = T.filter(t => t.done && (t.doneAt || '').slice(0, 10) === d).length; return [d, n]; }), R = 34, L = 2 * Math.PI * R;
+  return `<div class="goal-card"><div class="wx-h"><b>Өнөөдрийн зорилт</b><small>${done} / ${due.length} TODO</small></div>
+    <div class="goal-b"><svg viewBox="0 0 84 84" class="goal-r"><circle cx="42" cy="42" r="${R}" fill="none" stroke="var(--line-2)" stroke-width="8"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${L * p} ${L}" transform="rotate(-90 42 42)" class="dn"/><text x="42" y="40" text-anchor="middle" class="gv">${Math.round(p * 100)}%</text><text x="42" y="55" text-anchor="middle" class="gl">${p >= 1 && due.length ? '🔥 бүгд' : 'дууссан'}</text></svg>
+    <div class="goal-t">${p >= 1 && due.length ? '<b>Гайхалтай!</b> Өнөөдрийн бүх ажлаа дуусгалаа.' : due.length ? `<b>${due.length - done} зүйл</b> үлдлээ.` : 'Өнөөдөр хугацаатай TODO алга. Шинээр нэмээрэй.'}<div class="goal-w">${wk.map(([d, n]) => `<span class="${n ? 'on' : ''}${d === td ? ' td' : ''}" title="${d}: ${n} дууссан"><i>${n ? '✓' : ''}</i>${WD[new Date(d + 'T00:00:00').getDay()]}</span>`).join('')}</div></div></div></div>`;
+}
+function onlSideHTML() { return `<div class="onl-side">${onlGoalHTML()}${onlWxHTML(true)}${onlFxHTML()}</div>`; }
+function onlBind(el) {
+  el.querySelectorAll('.wx-loc').forEach(s => s.addEventListener('change', () => { ONL.loc = s.value; onlSave(); onlFetch(true); }));
+  el.querySelectorAll('.wx-r').forEach(b => b.addEventListener('click', () => { b.classList.add('spin'); onlFetch(true); }));
+  const a = el.querySelector('#fxA'), c = el.querySelector('#fxC'), r = el.querySelector('#fxR'), up = () => { ONL.fxCv = { a: +a.value || 0, c: c.value }; onlSave(); r.textContent = money((fxMnt(ONL.fx.r, c.value) || 0) * (+a.value || 0)) + ' ₮'; };
+  if (a && ONL.fx) { a.addEventListener('input', up); c.addEventListener('change', up); }
+}
+function onlDraw() {
+  const s = $('#onlSide'); if (s) { s.innerHTML = onlSideHTML(); onlBind(s); }
+  const h = $('#heroWx'); if (h) h.innerHTML = heroWxHTML();
+  const p = $('#tbNet'); if (p) { const on = ONL.ok !== false && navigator.onLine; p.className = 'tb-net ' + (on ? 'on' : 'off'); p.title = on ? 'Интернэттэй — цаг агаар, ханш шинэчлэгдэнэ' : `Интернэтгүй${ONL.t ? ' · сүүлд ' + new Date(ONL.t).toTimeString().slice(0, 5) : ''}`; p.innerHTML = `<i></i>${on ? 'Онлайн' : 'Офлайн'}`; }
+}
+const heroWxHTML = () => { const w = ONL.wx; if (!w || !w.current) return ''; const c = w.current, k = WX(c.weather_code); return `${wxIcon(k[1], c.is_day, 46)}<span><b>${Math.round(c.temperature_2m)}°C</b><small>${k[0]} · ${esc(onlLoc()[1])}</small></span>`; };
+/* ---------- dashboard hero banner ---------- */
+function dsHero(act, late) {
+  const h = new Date().getHours(), greet = h < 5 ? 'Шөнийн мэнд' : h < 12 ? 'Өглөөний мэнд' : h < 18 ? 'Өдрийн мэнд' : 'Оройн мэнд', me = String(pName(S.me) || '').split(' ').pop();
+  let last = null; try { last = findJob(localStorage.getItem('kh-lastjob') || ''); } catch (e) { } if (!last || isQ(last) && !last.qst) last = act.slice().sort((a, b) => String(a.due || '9').localeCompare(String(b.due || '9')))[0] || null;
+  let pc = 0; try { pc = last ? Math.round(progCalc(last).pct * 100) : 0; } catch (e) { }
+  const dueToday = act.filter(j => j.due === today()).length, td = typeof mineTodos === 'function' ? mineTodos('today').length : 0;
+  return `<div class="ds-hero"><div class="hr-t"><span class="hr-date">${['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'][new Date().getDay()]} гараг · ${today()} · <b id="hrClock">${new Date().toTimeString().slice(0, 5)}</b></span>
+      <h1>${greet}${me ? `,<br><em>${esc(me)}!</em>` : '!'} 👋</h1><p>${late.length ? `<b>${late.length}</b> ажил хугацаа хэтэрсэн, ` : ''}${dueToday ? `<b>${dueToday}</b> ажил өнөөдөр дуусах, ` : ''}<b>${td}</b> TODO өнөөдөр.</p>
+      <div class="hr-a">${last ? `<button class="hr-go" data-hrjob="${last.id}">Үргэлжлүүлэх: ${esc(last.no)} <span>→</span></button>` : ''}<button class="hr-g2" data-go="jobs:new">+ Шинэ ажил</button></div></div>
+    <div class="hr-art">${heroArt()}<div class="hr-wx" id="heroWx">${heroWxHTML()}</div></div>
+    ${last ? `<div class="hr-cont" data-hrjob="${last.id}"><span class="hr-ci">🏗</span><span class="hr-cn"><b>${esc(last.title || last.no)}</b><small>${esc(last.no)} · ${esc(last.customer || '')}${last.due ? ' · ⏱ ' + esc(last.due) : ''}</small><span class="hr-pb"><i style="width:${pc}%"></i></span></span><b class="hr-pc">${pc}%</b></div>` : ''}</div>`;
+}
+/* own illustration: workshop with turning gear, swinging crane hook and welding sparks */
+function heroArt() {
+  return `<svg class="hr-svg" viewBox="0 0 320 190" aria-hidden="true"><defs><linearGradient id="hrB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hr1,#7c8cff)"/><stop offset="1" stop-color="var(--hr2,#5a62e6)"/></linearGradient></defs>
+    <ellipse cx="170" cy="178" rx="150" ry="10" fill="rgba(0,0,0,.08)"/>
+    <path d="M70 176V92l40-24v24l40-24v24l40-24v108z" fill="url(#hrB)"/><rect x="190" y="60" width="56" height="116" rx="4" fill="var(--hr2,#5a62e6)"/><rect x="204" y="34" width="12" height="30" fill="var(--hr3,#3f46c7)"/>
+    <g class="hr-smoke"><circle cx="210" cy="26" r="7" fill="#fff" opacity=".7"/><circle cx="220" cy="16" r="9" fill="#fff" opacity=".5"/><circle cx="232" cy="6" r="10" fill="#fff" opacity=".35"/></g>
+    ${[0, 1, 2].map(i => `<rect x="${82 + i * 36}" y="120" width="22" height="16" rx="2" fill="#fff" opacity=".85"/>`).join('')}<rect x="200" y="120" width="36" height="56" rx="3" fill="#fff" opacity=".9"/>
+    <g transform="translate(118 150)"><g class="hr-gear"><circle r="16" fill="var(--hr3,#3f46c7)"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="-4" y="-21" width="8" height="8" rx="1.5" fill="var(--hr3,#3f46c7)" transform="rotate(${a})"/>`).join('')}<circle r="6" fill="#fff"/></g></g>
+    <path d="M262 176V30h6v146z" fill="#f79009"/><path d="M262 30h-120v5h120z" fill="#f79009"/><path d="M268 30l-6-10-6 10z" fill="#f79009"/>
+    <g class="hr-hook"><line x1="160" y1="35" x2="160" y2="88" stroke="#475467" stroke-width="1.5"/><path d="M155 88h10l-2 8a5 5 0 1 1-6 0z" fill="#475467"/><rect x="146" y="98" width="28" height="14" rx="2" fill="#98a2b3"/></g>
+    <g transform="translate(286 158)"><rect x="-10" y="-4" width="20" height="22" rx="3" fill="#344054"/><circle cx="0" cy="-10" r="7" fill="#fdb022"/><rect x="-7" y="-14" width="14" height="5" rx="1" fill="#1d2939"/>
+      <g class="hr-spark">${[[-22, -2], [-26, 6], [-18, 10], [-28, -6], [-16, -8]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.6 - i * .15}" fill="#fec84b" style="animation-delay:${i * .12}s"/>`).join('')}</g></g>
+  </svg>`;
+}
+/* last opened job → «Үргэлжлүүлэх» */
+{ const _rjm = renderJobMain; renderJobMain = function () { try { if (J.sel) localStorage.setItem('kh-lastjob', J.sel); } catch (e) { } return _rjm.apply(this, arguments); }; }
+setInterval(() => { const c = $('#hrClock'); if (c) c.textContent = new Date().toTimeString().slice(0, 5); }, 15000);
+window.addEventListener('online', () => { onlFetch(true); onlDraw(); }); window.addEventListener('offline', () => { ONL.ok = false; onlDraw(); });
+setTimeout(() => onlFetch(false), 2500); setInterval(() => onlFetch(false), 20 * 60e3);
+/* ---------- daily shop hours (bars) ---------- */
+function dsDaily() {
+  const D = []; for (let i = 13; i >= 0; i--) D.push(addDays(today(), -i)); const H = {}; D.forEach(d => H[d] = 0);
+  topJobs().forEach(j => ((j.prog && j.prog.exp) || []).forEach(e => { if (e.cat === 'labor' && H[e.date] != null) H[e.date] += +e.hours || 0; }));
+  const mx = Math.max(8, ...Object.values(H)), tot = Object.values(H).reduce((a, b) => a + b, 0);
+  return `<div class="ds-card ds-daily"><div class="ds-ch"><h3>Цехийн ажлын цаг</h3><small class="muted">14 хоног · нийт ${nf(tot, 0)} цаг</small></div>
+    <div class="dy-b">${D.map((d, i) => `<div class="dy-c${d === today() ? ' td' : ''}" title="${d}: ${nf(H[d], 1)} цаг"><span class="dy-v">${H[d] ? nf(H[d], 0) : ''}</span><i style="height:${Math.max(3, H[d] / mx * 100)}%;animation-delay:${i * 40}ms"></i><small>${d.slice(8)}</small></div>`).join('')}</div></div>`;
 }
 
 /* ================= Kh International — ERP shell (Odoo-style): apps & top menu, breadcrumbs, control panel,
@@ -17491,14 +17693,13 @@ function erpHome(el) {
     ...myOps.map(({ m, o }) => ({ d: '0', h: `<button data-mo="${m.id}"><span class="erp-b s-${o.st === 'run' ? 'cut' : 'sent'}">${o.st === 'run' ? 'хийгдэж буй' : 'үйлдэл'}</span><span class="t"><b class="mono">${esc(m.no)}</b> ${esc(o.name)}</span><span class="r">${esc(machName(o.mach) || '')}</span></button>` }))].sort((x, y) => x.d.localeCompare(y.d));
   const DD = dsData();
   el.innerHTML = `<div class="erp-home erp-home2">
-    <div class="eh-top"><div class="erp-hi"><h1>${greet}${me ? ', ' + esc(me.split(' ').pop()) : ''} 👋</h1><span>Kh International-д өнөөдөр юу болж байна · ${['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'][new Date().getDay()]}, ${today()}</span></div>
-      <div class="eh-pills"><span class="eh-pill"><b>${mineTodos('today').length}</b> TODO өнөөдөр</span><span class="eh-pill"><b>${ag.length}</b> надад оноогдсон</span>${late.length ? `<span class="eh-pill bad"><b>${late.length}</b> хэтэрсэн ажил</span>` : ''}</div></div>
     <div class="eh-grid"><div class="eh-main">
+    ${dsHero(act, late)}
     ${dsKpis(DD, act, late)}
     <div class="ds-row2">${dsTrend(DD)}${dsDonut(act)}</div>
     ${dsFlow(act)}
-    <div class="ds-row2 r3">${dsMach()}${dsAct()}</div>
-    ${dsInv()}
+    <div class="ds-row2 r3">${dsDaily()}${dsMach()}</div>
+    <div class="ds-row2">${dsInv()}${dsAct()}</div>
     <div class="ds-chips">${[['Нээлттэй үнийн санал', QO.length, `${erpM(QO.reduce((a, j) => a + qv(j), 0))} ₮`, 'quotes', ''], ['Хугацаа хэтэрсэн ажил', late.length, '', 'jobs:late', late.length ? 'bad' : ''], ['Авлага', `${nf(rcSum / 1e6, 1)} сая`, `${RC.length} нэхэмжлэх`, 'docs:invoices', ''], ['Хэтэрсэн авлага', `${nf(rcLate.reduce((a, r) => a + r.left, 0) / 1e6, 1)} сая`, `${rcLate.length}`, 'docs:invoices', rcLate.length ? 'bad' : ''], ['Дутуу бараа', low.length, '', 'po:need', low.length ? 'bad' : ''], ['Нээлттэй даалгавар', TK.length, '', 'team', '']].map(([k, v, s2, go, c]) => `<button class="ds-chip ${c}" data-go="${go}"><span>${k}</span><b>${v}</b>${s2 ? `<small>${s2}</small>` : ''}</button>`).join('')}</div>
     <div class="erp-panel"><h3>Миний ажил — надад оноогдсон<span class="cnt">${ag.length}</span></h3>${al(ag, x => x.h, 'Танд оноогдсон даалгавар, 7 хоногт дуусах ажил, цехийн үйлдэл алга. (Хариуцагч / гүйцэтгэгчээр таныг сонгосон зүйлс энд гарна.)')}</div>
     <div class="erp-cols">
@@ -17511,13 +17712,14 @@ function erpHome(el) {
     <details class="erp-panel" style="padding:0 16px 16px"><summary style="padding:12px 0;cursor:pointer;font-weight:600">Дэлгэрэнгүй тойм — борлуулалт, авлага, ажлын төсөв</summary><div class="erp-oldash" id="erpOldDash"></div></details>
     </div><aside class="eh-side" id="ehSide"></aside></div>
   </div>`;
-  { const side = el.querySelector('#ehSide'); const draw = () => { side.innerHTML = mineTodoHTML() + mineNotesHTML(); mineBind(side, draw); }; side._draw = draw; draw(); }
+  { const side = el.querySelector('#ehSide'); const draw = () => { side.innerHTML = `<div id="onlSide">${onlSideHTML()}</div>` + mineTodoHTML() + mineNotesHTML(); mineBind(side, draw); onlBind(side); }; side._draw = draw; draw(); }
   el.querySelectorAll('[data-task]').forEach(b => b.addEventListener('click', () => { if (typeof TM !== 'undefined') TM.sel = b.dataset.task; erpGo('team'); }));
   el.querySelectorAll('[data-mo]').forEach(b => b.addEventListener('click', () => mfGo('mo', b.dataset.mo)));
   el.querySelectorAll('[data-ncr]').forEach(b => b.addEventListener('click', () => mfGo('ncr', b.dataset.ncr)));
   el.querySelectorAll('[data-app]').forEach(b => b.addEventListener('click', () => { const a = ERP_APPS.find(x => x.k === b.dataset.app); erpGo(a.items[0][0]); }));
   dsBindTrend(el, DD);
-  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'jobs:kanban') { EV.jobs.view = 'kanban'; EV.jobs.f = ['active']; evSave(); erpGo('jobs'); return; } if (g === 'jobs:late') { EV.jobs.f = ['active', 'late']; EV.jobs.view = 'list'; evSave(); erpGo('jobs'); } else erpGo(g); }));
+  el.querySelectorAll('[data-hrjob]').forEach(b => b.addEventListener('click', () => { const j = findJob(b.dataset.hrjob); if (!j) return; erpGo(isQ(j) ? 'quotes' : 'jobs'); J.sel = j.id; J.sub = isQ(j) ? 'quote' : 'main'; renderJobs(); erpNav(); }));
+  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'jobs:new') { erpGo('jobs'); newJob(); return; } if (g === 'jobs:kanban') { EV.jobs.view = 'kanban'; EV.jobs.f = ['active']; evSave(); erpGo('jobs'); return; } if (g === 'jobs:late') { EV.jobs.f = ['active', 'late']; EV.jobs.view = 'list'; evSave(); erpGo('jobs'); } else erpGo(g); }));
   el.querySelectorAll('[data-job]').forEach(b => b.addEventListener('click', () => { const j = findJob(b.dataset.job); setModule(isQ(j) ? 'quotes' : 'jobs'); J.sel = j.id; J.sub = isQ(j) ? 'quote' : 'main'; renderJobs(); erpNav(); }));
   el.querySelectorAll('[data-inv]').forEach(b => b.addEventListener('click', () => { if (typeof openInvoice === 'function') openInvoice(b.dataset.inv); erpNav(); }));
   const od = el.querySelector('details'); od.addEventListener('toggle', () => { if (od.open && !od.dataset.done) { od.dataset.done = 1; try { renderDash(el.querySelector('#erpOldDash')); } catch (e) { } } });

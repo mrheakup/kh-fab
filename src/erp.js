@@ -329,14 +329,13 @@ function erpHome(el) {
     ...myOps.map(({ m, o }) => ({ d: '0', h: `<button data-mo="${m.id}"><span class="erp-b s-${o.st === 'run' ? 'cut' : 'sent'}">${o.st === 'run' ? 'хийгдэж буй' : 'үйлдэл'}</span><span class="t"><b class="mono">${esc(m.no)}</b> ${esc(o.name)}</span><span class="r">${esc(machName(o.mach) || '')}</span></button>` }))].sort((x, y) => x.d.localeCompare(y.d));
   const DD = dsData();
   el.innerHTML = `<div class="erp-home erp-home2">
-    <div class="eh-top"><div class="erp-hi"><h1>${greet}${me ? ', ' + esc(me.split(' ').pop()) : ''} 👋</h1><span>Kh International-д өнөөдөр юу болж байна · ${['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'][new Date().getDay()]}, ${today()}</span></div>
-      <div class="eh-pills"><span class="eh-pill"><b>${mineTodos('today').length}</b> TODO өнөөдөр</span><span class="eh-pill"><b>${ag.length}</b> надад оноогдсон</span>${late.length ? `<span class="eh-pill bad"><b>${late.length}</b> хэтэрсэн ажил</span>` : ''}</div></div>
     <div class="eh-grid"><div class="eh-main">
+    ${dsHero(act, late)}
     ${dsKpis(DD, act, late)}
     <div class="ds-row2">${dsTrend(DD)}${dsDonut(act)}</div>
     ${dsFlow(act)}
-    <div class="ds-row2 r3">${dsMach()}${dsAct()}</div>
-    ${dsInv()}
+    <div class="ds-row2 r3">${dsDaily()}${dsMach()}</div>
+    <div class="ds-row2">${dsInv()}${dsAct()}</div>
     <div class="ds-chips">${[['Нээлттэй үнийн санал', QO.length, `${erpM(QO.reduce((a, j) => a + qv(j), 0))} ₮`, 'quotes', ''], ['Хугацаа хэтэрсэн ажил', late.length, '', 'jobs:late', late.length ? 'bad' : ''], ['Авлага', `${nf(rcSum / 1e6, 1)} сая`, `${RC.length} нэхэмжлэх`, 'docs:invoices', ''], ['Хэтэрсэн авлага', `${nf(rcLate.reduce((a, r) => a + r.left, 0) / 1e6, 1)} сая`, `${rcLate.length}`, 'docs:invoices', rcLate.length ? 'bad' : ''], ['Дутуу бараа', low.length, '', 'po:need', low.length ? 'bad' : ''], ['Нээлттэй даалгавар', TK.length, '', 'team', '']].map(([k, v, s2, go, c]) => `<button class="ds-chip ${c}" data-go="${go}"><span>${k}</span><b>${v}</b>${s2 ? `<small>${s2}</small>` : ''}</button>`).join('')}</div>
     <div class="erp-panel"><h3>Миний ажил — надад оноогдсон<span class="cnt">${ag.length}</span></h3>${al(ag, x => x.h, 'Танд оноогдсон даалгавар, 7 хоногт дуусах ажил, цехийн үйлдэл алга. (Хариуцагч / гүйцэтгэгчээр таныг сонгосон зүйлс энд гарна.)')}</div>
     <div class="erp-cols">
@@ -349,13 +348,14 @@ function erpHome(el) {
     <details class="erp-panel" style="padding:0 16px 16px"><summary style="padding:12px 0;cursor:pointer;font-weight:600">Дэлгэрэнгүй тойм — борлуулалт, авлага, ажлын төсөв</summary><div class="erp-oldash" id="erpOldDash"></div></details>
     </div><aside class="eh-side" id="ehSide"></aside></div>
   </div>`;
-  { const side = el.querySelector('#ehSide'); const draw = () => { side.innerHTML = mineTodoHTML() + mineNotesHTML(); mineBind(side, draw); }; side._draw = draw; draw(); }
+  { const side = el.querySelector('#ehSide'); const draw = () => { side.innerHTML = `<div id="onlSide">${onlSideHTML()}</div>` + mineTodoHTML() + mineNotesHTML(); mineBind(side, draw); onlBind(side); }; side._draw = draw; draw(); }
   el.querySelectorAll('[data-task]').forEach(b => b.addEventListener('click', () => { if (typeof TM !== 'undefined') TM.sel = b.dataset.task; erpGo('team'); }));
   el.querySelectorAll('[data-mo]').forEach(b => b.addEventListener('click', () => mfGo('mo', b.dataset.mo)));
   el.querySelectorAll('[data-ncr]').forEach(b => b.addEventListener('click', () => mfGo('ncr', b.dataset.ncr)));
   el.querySelectorAll('[data-app]').forEach(b => b.addEventListener('click', () => { const a = ERP_APPS.find(x => x.k === b.dataset.app); erpGo(a.items[0][0]); }));
   dsBindTrend(el, DD);
-  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'jobs:kanban') { EV.jobs.view = 'kanban'; EV.jobs.f = ['active']; evSave(); erpGo('jobs'); return; } if (g === 'jobs:late') { EV.jobs.f = ['active', 'late']; EV.jobs.view = 'list'; evSave(); erpGo('jobs'); } else erpGo(g); }));
+  el.querySelectorAll('[data-hrjob]').forEach(b => b.addEventListener('click', () => { const j = findJob(b.dataset.hrjob); if (!j) return; erpGo(isQ(j) ? 'quotes' : 'jobs'); J.sel = j.id; J.sub = isQ(j) ? 'quote' : 'main'; renderJobs(); erpNav(); }));
+  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'jobs:new') { erpGo('jobs'); newJob(); return; } if (g === 'jobs:kanban') { EV.jobs.view = 'kanban'; EV.jobs.f = ['active']; evSave(); erpGo('jobs'); return; } if (g === 'jobs:late') { EV.jobs.f = ['active', 'late']; EV.jobs.view = 'list'; evSave(); erpGo('jobs'); } else erpGo(g); }));
   el.querySelectorAll('[data-job]').forEach(b => b.addEventListener('click', () => { const j = findJob(b.dataset.job); setModule(isQ(j) ? 'quotes' : 'jobs'); J.sel = j.id; J.sub = isQ(j) ? 'quote' : 'main'; renderJobs(); erpNav(); }));
   el.querySelectorAll('[data-inv]').forEach(b => b.addEventListener('click', () => { if (typeof openInvoice === 'function') openInvoice(b.dataset.inv); erpNav(); }));
   const od = el.querySelector('details'); od.addEventListener('toggle', () => { if (od.open && !od.dataset.done) { od.dataset.done = 1; try { renderDash(el.querySelector('#erpOldDash')); } catch (e) { } } });
