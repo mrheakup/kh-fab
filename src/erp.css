@@ -670,3 +670,7 @@ tr.pm-over td{background:rgba(220,38,38,.06)}tr.pm-soon td{background:rgba(245,1
 .op-bvb{position:relative;height:16px;background:var(--bg-2,#f1f4f7);border-radius:5px;overflow:hidden}.op-bvb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.op-bvb .pl{background:#cbd5e1}.op-bvb .ac{background:#16a34a;height:8px;top:4px}.op-bvb .ac.over{background:#dc2626}
 @media(max-width:800px){.op-bvr{grid-template-columns:1fr}.op-oeek{grid-template-columns:1fr 1fr}}
 .op-stack{display:grid;gap:12px;margin-top:12px}.op-oeek b{font-size:16px}
+/* ===== buy.js ===== */
+.buy-box{width:min(960px,96vw);max-height:92vh;overflow:auto}.buy-t input{width:100%}.buy-t small{display:block;font-size:11px}
+.buy-card .buy-l{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}.buy-card .buy-l small{color:var(--ink-3,#7a8591);white-space:nowrap}
+.buy-act{display:grid;gap:4px;justify-items:end}.buy-ph{margin-top:10px}

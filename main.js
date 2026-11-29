@@ -96,19 +96,30 @@ ipcMain.handle('show-in-folder', (e, p) => shell.showItemInFolder(p));
 /* data store: userData/kh-data.json (+ daily backups, 60 kept) */
 
 /* ---------- attachments (photos) kept as files, not inside the data file: shared folder if set, else this PC ---------- */
-const attDirs = () => { const c = readCfg(), L = []; if (c.syncDir) L.push(path.join(c.syncDir, 'KhFab-files')); L.push(path.join(app.getPath('userData'), 'kh-files')); return L; };
+/* all data on this computer's C: drive (C:\\KHFab): data file, daily backups, photos. Falls back to the app folder if C: is not writable. */
+let ROOT = null;
+function dataRoot() {
+  if (ROOT) return ROOT; const ud = app.getPath('userData'); let r = ud;
+  if (process.platform === 'win32') { const want = readCfg().dataRoot || 'C:\\KHFab'; try { fs.mkdirSync(want, { recursive: true }); fs.accessSync(want, fs.constants.W_OK); r = want; } catch (e) { r = ud; } }
+  if (r !== ud) { try { const a = path.join(ud, 'kh-data.json'), b = path.join(r, 'kh-data.json'); if (!fs.existsSync(b) && fs.existsSync(a)) fs.copyFileSync(a, b);
+    [['kh-files', 'Files'], ['backups', 'backups']].forEach(([x, y]) => { const s = path.join(ud, x), d = path.join(r, y); if (fs.existsSync(s) && !fs.existsSync(d)) fs.cpSync(s, d, { recursive: true }); }); } catch (e) { } }
+  ROOT = r; return r;
+}
+const attDirs = () => { const c = readCfg(), L = [path.join(dataRoot(), 'Files')]; if (c.syncDir) L.push(path.join(c.syncDir, 'KhFab-files')); L.push(path.join(app.getPath('userData'), 'kh-files')); return L; };
 const attName = n => String(n || '').replace(/[^a-zA-Z0-9._-]/g, '');
 async function attFind(n) { n = attName(n); for (const d of attDirs()) { const f = path.join(d, n); try { await fs.promises.access(f); return f; } catch (e) { } } return ''; }
 ipcMain.handle('att-put', async (e, name, dataUrl) => {
   const n = attName(name); const m = /^data:([^;]+);base64,(.*)$/.exec(String(dataUrl || '')); if (!n || !m) throw new Error('bad attachment');
-  const d = attDirs()[0]; await fs.promises.mkdir(d, { recursive: true }); await fs.promises.writeFile(path.join(d, n), Buffer.from(m[2], 'base64')); return 'khatt://f/' + n;
+  const D = attDirs(), buf = Buffer.from(m[2], 'base64'); await fs.promises.mkdir(D[0], { recursive: true }); await fs.promises.writeFile(path.join(D[0], n), buf);
+  if (D.length > 2) { try { await fs.promises.mkdir(D[1], { recursive: true }); await fs.promises.writeFile(path.join(D[1], n), buf); } catch (e) { } }   // copy into the shared folder so the other site sees it
+  return 'khatt://f/' + n;
 });
 ipcMain.handle('att-get', async (e, name) => { const f = await attFind(name); if (!f) return ''; const b = await fs.promises.readFile(f); const ext = path.extname(f).toLowerCase(); return `data:${ext === '.png' ? 'image/png' : 'image/jpeg'};base64,` + b.toString('base64'); });
 ipcMain.handle('att-dir', () => attDirs()[0]);
 app.whenReady().then(() => protocol.handle('khatt', async req => { const n = new URL(req.url).pathname.split('/').pop(); const f = await attFind(n); if (!f) return new Response('not found', { status: 404 }); return net.fetch(pathToFileURL(f).toString()); }));
-const dataFile = () => path.join(app.getPath('userData'), 'kh-data.json');
+const dataFile = () => path.join(dataRoot(), 'kh-data.json');
 const LINK = require('./link.js')({ getWin: () => win, readCfg, writeCfg, dataFile });
-const bakDir = () => path.join(app.getPath('userData'), 'backups');
+const bakDir = () => path.join(dataRoot(), 'backups');
 function writeData(txt) {
   const f = dataFile(), tmp = f + '.tmp'; fs.writeFileSync(tmp, txt, 'utf8'); fs.renameSync(tmp, f);
   try { const d = bakDir(); fs.mkdirSync(d, { recursive: true }); const b = path.join(d, `kh-data-${new Date().toISOString().slice(0, 10)}.json`); if (!fs.existsSync(b) || Date.now() - fs.statSync(b).mtimeMs > 3600e3) fs.copyFileSync(f, b);
@@ -141,7 +152,8 @@ async function writeDataAsync(txt) {
 async function pumpWrite() { if (wBusy) return; wBusy = true; while (wPend !== null) { const t = wPend, ws = wWait; wPend = null; wWait = []; let r = { ok: true }; try { await writeDataAsync(t); } catch (x) { r = { error: String(x.message || x) }; } ws.forEach(f => f(r)); } wBusy = false; LINK.backupNow(false); }
 ipcMain.handle('data-save', (e, txt) => new Promise(res => { wPend = String(txt); wWait.push(res); pumpWrite(); }));
 ipcMain.on('data-save-sync', (e, txt) => { try { wPend = null; writeData(String(txt)); e.returnValue = true; } catch (x) { e.returnValue = false; } });
-ipcMain.handle('data-dir', () => shell.openPath(app.getPath('userData')));
+ipcMain.handle('data-dir', () => shell.openPath(dataRoot()));
+ipcMain.handle('data-root', () => dataRoot());
 /* folder listing is async so a slow (OneDrive / network) folder never freezes the window */
 ipcMain.handle('list-dir', async (e, p) => {
   const out = [], root = String(p || ''), skip = /^(~\$|Thumbs\.db$|desktop\.ini$|\.)/i, fp = fs.promises;

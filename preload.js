@@ -17,6 +17,7 @@ contextBridge.exposeInMainWorld('kh', {
   attPut: (name, data) => ipcRenderer.invoke('att-put', name, data),
   attGet: name => ipcRenderer.invoke('att-get', name),
   attDir: () => ipcRenderer.invoke('att-dir'),
+  dataRoot: () => ipcRenderer.invoke('data-root'),
   backupSet: clear => ipcRenderer.invoke('backup-set', clear),
   backupNow: () => ipcRenderer.invoke('backup-now'),
   openDir: p => ipcRenderer.invoke('open-dir', p),
