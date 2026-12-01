@@ -1210,6 +1210,18 @@ tr.pm-over td{background:rgba(220,38,38,.06)}tr.pm-soon td{background:rgba(245,1
 .jsu-r input{margin-top:3px}.jsu-r b{display:block;font-size:13.5px}.jsu-r small{display:block;color:var(--ink-2);font-size:12px;margin-top:2px}
 .jsu-r.dis{opacity:.55;cursor:default}.mdw{display:block;margin-top:3px}
 .jsu-box .si-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+/* ---- quote validity renewal ---- */
+.qr-line{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:8px 0 2px;padding:7px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-size:13px}
+.qr-line.warn{background:#fffaeb;border-color:#fedf89;color:#93370d}.qr-line.bad{background:#fef3f2;border-color:#fecdca;color:#b42318}
+.qr-quick{display:flex;gap:6px;margin:6px 0 2px}
+.qr-t{margin-top:6px;font-size:12px}.qr-t td{padding:3px 6px}
+.qr-bad{color:#b42318}.qr-ok{color:#067647}
+.qr-sum{margin:8px 0;font-size:13.5px}.qr-hist{margin:6px 0;font-size:12.5px}.qr-hist summary{cursor:pointer;color:var(--ink-2)}
+.jsu-box{box-sizing:border-box;overflow-x:hidden}.jsu-box *{box-sizing:border-box}
+.jsu-box .jgrid.qr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jsu-box .inp{min-width:0;max-width:100%}.jsu-box .fld{min-width:0}.jsu-r>span{min-width:0;flex:1}.qr-t{width:100%;table-layout:auto}
+.jsu-box{grid-template-columns:minmax(0,1fr)}.jsu-box .si-hd{display:flex;align-items:center;gap:8px}.jsu-box .si-hd h3{flex:1;margin:0}
+.jsu-r .qr-t{width:100%!important;min-width:0!important}.jsu-r .qr-t td{padding:3px 6px!important;white-space:nowrap}.jsu-r .qr-t td:first-child{white-space:normal;width:100%}
 
 </style>
 
@@ -8832,7 +8844,48 @@ const I18N_EN = {
  "Шат дамжлага": "Stage gates",
  "Өөрчлөлт алга": "No changes",
  "дуусах": "due",
- "тэмдэглэл": "notes"
+ "тэмдэглэл": "notes",
+ "Үнийн саналын хугацаа шинэчлэх": "Renew quotation validity",
+ "Хугацаа шинэчлэх": "Renew validity",
+ "Шинэ огноо": "New date",
+ "Хүчинтэй хүртэл": "Valid until",
+ "Шинэ хувилбар (Rev)": "New revision (Rev)",
+ "захиалагчид илгээсэн бол хувилбар нэмэхийг зөвлөж байна": "recommended when the quotation was already sent to the customer",
+ "Материалын үнийг үнийн сангаас шинэчлэх": "Update material prices from the price library",
+ "мөрийн үнэ өөрчлөгдсөн:": "line prices changed:",
+ "Бүх үнэ одоогийн сантай ижил": "All prices match the current library",
+ "Excel-ээс оруулсан / үнэ түгжигдсэн санал — үнэ өөрчлөгдөхгүй": "Imported from Excel / locked price — prices do not change",
+ "Цагийн тариф, хувь хэмжээг одоогийн тохиргоогоор": "Hourly rate and percentages from current settings",
+ "Тохиргоотой ижил": "Same as settings",
+ "Коэффициент": "Factor",
+ "Хаягдал, %": "Scrap, %",
+ "Тоног төхөөрөмж, %": "Equipment, %",
+ "Тэмдэглэл (шалтгаан)": "Note (reason)",
+ "ж: захиалагч хугацаа сунгахыг хүссэн": "e.g. customer asked to extend the validity",
+ "Саналын дүн (НӨАТ-гүй):": "Quotation total (excl. VAT):",
+ "— өөрчлөгдөхгүй": "— unchanged",
+ "Өмнөх шинэчлэлт": "Previous renewals",
+ "хоногийн өмнө дууссан": "days ago expired",
+ "өнөөдөр дуусна": "expires today",
+ "Огноо оруулаагүй": "No date entered",
+ "удаа шинэчилсэн": "renewals",
+ "Үнийн саналын хугацаа шинэчлэгдсэн:": "Quotation validity renewed:",
+ "үнэ шинэчлэгдсэн": "prices updated",
+ "тариф шинэчлэгдсэн": "rates updated",
+ "хүртэл хүчинтэй": "valid until",
+ "Хугацаа дууссан": "Expired",
+ "Хугацаа дууссан нээлттэй санал алга": "No expired open quotations",
+ "Хугацаа дууссан нээлттэй саналуудыг өнөөдрөөс эхлэн шинэчлэх": "Renew expired open quotations starting today",
+ "үнийн саналын хугацааг өнөөдрөөс эхлэн шинэчлэх. Хүчинтэй хугацаа, хоног (хоосон бол санал бүр өөрийн хугацаагаар):": "quotations will be renewed from today. Validity in days (blank = each keeps its own):",
+ "Материалын үнийг үнийн сангаас шинэчлэх үү? (Болих = үнэ хэвээр)": "Update material prices from the price library? (Cancel = keep prices)",
+ "Бөөнөөр шинэчилсэн": "Bulk renewal",
+ "үнийн саналын хугацаа шинэчлэгдлээ": "quotations renewed",
+ "үнийн саналын хугацаа дууссан": "quotation expired",
+ "үнийн санал өнөөдөр дуусна": "quotation expires today",
+ "хоногт дуусна": "days to expiry",
+ "үнийн санал": "quotation",
+ "үнийн саналын хугацаа дууссан / дуусах гэж байна": "quotations expired / expiring",
+ "Үнийн санал → «Хугацаа дууссан» шүүлтүүр": "Quotations → «Expired» filter"
 };
 /* ================= KH Fab — language (МН / EN) and theme (Day / Night) =================
    The UI is written in Mongolian. In English mode every Mongolian fragment that reaches the
@@ -22424,6 +22477,118 @@ function mdrPdf(pages, name) {
   saveFile(safeName(tr(String(name).replace(/_/g, ' '))) + '.pdf', pdf.output('blob'), 'application/pdf');
 }
 
+/* ================= Kh International — quotation validity renewal =================
+   A quotation's validity (date + valid days) can be renewed: new date and days, optional revision number
+   (SQ-…-R1, R2…), optional price refresh from the current price library and rates. Every renewal is kept in
+   q.renew[] and the job log, and the old/new totals are shown before saving. Expired quotations are flagged in
+   the quotation info card, the ERP quotation list and the bell; several can be renewed at once. */
+const qUntil = q => q && q.date ? addDays(q.date, +q.valid || 0) : '';
+const qExpired = job => { const u = qUntil(job.quote); return !!u && u < today() && isQ(job) && ['draft', 'sent'].includes(job.qst || 'draft'); };
+const qLeft = q => { const u = qUntil(q); return u ? Math.round((Date.parse(u) - Date.parse(today())) / 864e5) : null; };
+const QR_ROWS = [['mats', 'Материал'], ['cons', 'Consumable'], ['equipRows', 'Тоног, үйлчилгээ'], ['other', 'Бусад']];
+/* price changes from the library: [{arr, i, name, old, nw}] (only rows found in the library with the same unit) */
+function qrPriceDiff(job) {
+  const q = job.quote, out = [];
+  QR_ROWS.forEach(([a]) => (q[a] || []).forEach((r, i) => {
+    if (!r || !r.name || r.auto) return;
+    const c = (r.catId && CAT().find(x => x.id === r.catId)) || catFindExact(r.name); if (!c || !(+c.price > 0)) return;
+    if (r.unit && c.unit && String(r.unit).toLowerCase() !== String(c.unit).toLowerCase()) return;
+    const nw = netPrice(c, q); if (Math.abs(nw - (+r.price || 0)) >= 1) out.push({ a, i, name: r.name, old: +r.price || 0, nw });
+  }));
+  return out;
+}
+const qrRateDiff = job => { const q = job.quote, cd = costDef(); return [['rate', 'Цагийн тариф'], ['rateK', 'Коэффициент'], ['equipPct', 'Тоног төхөөрөмж, %'], ['scrapPct', 'Хаягдал, %']].filter(([k]) => cd[k] != null && +cd[k] !== +q[k]).map(([k, n]) => ({ k, n, old: q[k], nw: cd[k] })); };
+const qrNet = job => { try { return quoteCalc(job).net; } catch (e) { return 0; } };
+const qrBase = no => String(no || '').replace(/[-\s]?R\d+$/i, '');
+/* apply one renewal (used by the dialog and the bulk action) */
+function qRenew(job, o) {
+  const q = job.quote, from = { date: q.date, valid: q.valid, until: qUntil(q), no: q.no }, net0 = qrNet(job);
+  let np = 0, nr = 0;
+  if (o.prices) qrPriceDiff(job).forEach(d => { q[d.a][d.i].price = d.nw; np++; });
+  if (o.rates) qrRateDiff(job).forEach(d => { q[d.k] = d.nw; nr++; });
+  q.date = o.date || today(); q.valid = Math.max(1, +o.valid || +q.valid || 14);
+  if (o.rev) { q.rev = (+q.rev || 0) + 1; q.no = `${qrBase(q.no || job.no)}-R${q.rev}`; }
+  const net1 = qrNet(job), by = S.me ? pName(S.me) || S.me : '';
+  (q.renew = q.renew || []).push({ t: new Date().toISOString(), by, from, to: { date: q.date, valid: q.valid, until: qUntil(q), no: q.no }, net0, net1, np, nr, note: o.note || '' });
+  jobLog(`↻ Үнийн саналын хугацаа шинэчлэгдсэн: ${from.until || '—'} → ${qUntil(q)}${o.rev ? ` · ${from.no} → ${q.no}` : ''}${np ? ` · ${np} үнэ шинэчлэгдсэн` : ''}${nr ? ' · тариф шинэчлэгдсэн' : ''}${Math.round(net1) !== Math.round(net0) ? ` · ${money(net0)} → ${money(net1)} ₮` : ''}${o.note ? ' · ' + o.note : ''}`, job);
+  return { net0, net1, np, nr };
+}
+function qRenewDlg(job) {
+  jx(job); const q = job.quote, u = qUntil(q), left = qLeft(q), PD = qrPriceDiff(job), RD = qrRateDiff(job), fixed = +q.fixedNet > 0 || q.imported;
+  const d = document.createElement('div'); d.className = 'skdlg';
+  d.innerHTML = `<div class="skbox jsu-box"><div class="si-hd"><h3>↻ Үнийн саналын хугацаа шинэчлэх — ${esc(q.no || job.no)}</h3><button class="btn ghost sm" data-x>✕</button></div>
+    <p class="muted">${esc(job.customer || '')}${job.title ? ' · ' + esc(job.title) : ''} · одоо: ${esc(q.date || '—')} + ${+q.valid || 0} хоног → <b class="${left != null && left < 0 ? 'qr-bad' : ''}">${esc(u || '—')}</b>${left != null ? (left < 0 ? ` (${-left} хоногийн өмнө дууссан)` : ` (${left} хоног үлдсэн)`) : ''}</p>
+    <div class="jgrid qr-g">
+      <label class="fld">Шинэ огноо<input type="date" id="qr_date" class="inp mono" value="${today()}"></label>
+      <label class="fld">Хүчинтэй хугацаа, хоног<input type="number" id="qr_valid" class="inp mono" min="1" value="${+q.valid || 14}"></label>
+      <label class="fld">Хүчинтэй хүртэл<input id="qr_until" class="inp mono" readonly></label></div>
+    <div class="qr-quick">${[7, 14, 30, 60].map(n => `<button class="btn sm ghost" data-qrv="${n}">${n} хоног</button>`).join('')}</div>
+    <div class="jsu-l">
+      <label class="jsu-r"><input type="checkbox" id="qr_rev"${job.qst === 'sent' ? ' checked' : ''}><span><b>Шинэ хувилбар (Rev)</b><small>${esc(q.no || job.no)} → ${esc(qrBase(q.no || job.no))}-R${(+q.rev || 0) + 1} · захиалагчид илгээсэн бол хувилбар нэмэхийг зөвлөж байна</small></span></label>
+      <label class="jsu-r${PD.length && !fixed ? '' : ' dis'}"><input type="checkbox" id="qr_pr"${PD.length && !fixed ? ' checked' : ' disabled'}><span><b>Материалын үнийг үнийн сангаас шинэчлэх</b><small>${fixed ? 'Excel-ээс оруулсан / үнэ түгжигдсэн санал — үнэ өөрчлөгдөхгүй' : PD.length ? `${PD.length} мөрийн үнэ өөрчлөгдсөн:` : 'Бүх үнэ одоогийн сантай ижил'}</small>
+        ${PD.length && !fixed ? `<table class="dt qr-t"><tbody>${PD.slice(0, 12).map(x => `<tr><td>${esc(x.name)}</td><td class="r num">${money(x.old)}</td><td>→</td><td class="r num ${x.nw > x.old ? 'qr-bad' : 'qr-ok'}">${money(x.nw)}</td><td class="r num">${x.old ? (x.nw > x.old ? '+' : '') + nf((x.nw - x.old) / x.old * 100, 1) + '%' : ''}</td></tr>`).join('')}${PD.length > 12 ? `<tr><td colspan="5" class="muted">… дахиад ${PD.length - 12}</td></tr>` : ''}</tbody></table>` : ''}</span></label>
+      <label class="jsu-r${RD.length && !fixed ? '' : ' dis'}"><input type="checkbox" id="qr_rt"${RD.length && !fixed ? '' : ' disabled'}><span><b>Цагийн тариф, хувь хэмжээг одоогийн тохиргоогоор</b><small>${RD.length ? RD.map(x => `${x.n}: ${nf(+x.old, 2)} → ${nf(+x.nw, 2)}`).join(' · ') : 'Тохиргоотой ижил'}</small></span></label>
+    </div>
+    <label class="fld">Тэмдэглэл (шалтгаан)<input id="qr_note" class="inp" placeholder="ж: захиалагч хугацаа сунгахыг хүссэн"></label>
+    <p class="qr-sum" id="qr_sum"></p>
+    ${(q.renew || []).length ? `<details class="qr-hist"><summary>Өмнөх шинэчлэлт (${q.renew.length})</summary><table class="dt"><tbody>${q.renew.slice().reverse().map(r => `<tr><td class="num">${esc(String(r.t).slice(0, 10))}</td><td>${esc(r.from.until || '—')} → ${esc(r.to.until)}</td><td>${esc(r.to.no || '')}</td><td class="r num">${money(r.net1)}</td><td>${esc(r.by || '')}${r.note ? ' · ' + esc(r.note) : ''}</td></tr>`).join('')}</tbody></table></details>` : ''}
+    <div class="si-ft"><button class="btn ghost" data-x>Болих</button><button class="btn primary" id="qr_go">↻ Шинэчлэх</button></div></div>`;
+  document.body.appendChild(d); const $d = s => d.querySelector(s), close = () => d.remove();
+  d.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', close)); d.addEventListener('click', e => { if (e.target === d) close(); });
+  const upd = () => {
+    $d('#qr_until').value = addDays($d('#qr_date').value || today(), Math.max(1, +$d('#qr_valid').value || 1));
+    const n0 = qrNet(job); let n1 = n0;
+    if (($d('#qr_pr') && $d('#qr_pr').checked) || ($d('#qr_rt') && $d('#qr_rt').checked)) { /* preview on a copy */
+      const c = JSON.parse(JSON.stringify(job)); if ($d('#qr_pr').checked) qrPriceDiff(c).forEach(x => { c.quote[x.a][x.i].price = x.nw; }); if ($d('#qr_rt').checked) qrRateDiff(c).forEach(x => { c.quote[x.k] = x.nw; }); n1 = qrNet(c); }
+    $d('#qr_sum').innerHTML = `Саналын дүн (НӨАТ-гүй): <b class="num">${money(n0)}</b>${Math.round(n1) !== Math.round(n0) ? ` → <b class="num ${n1 > n0 ? 'qr-bad' : 'qr-ok'}">${money(n1)}</b> ₮ (${n1 > n0 ? '+' : ''}${n0 ? nf((n1 - n0) / n0 * 100, 1) : 0}%)` : ' ₮ — өөрчлөгдөхгүй'}`;
+  };
+  ['#qr_date', '#qr_valid'].forEach(s => $d(s).addEventListener('input', upd)); d.querySelectorAll('#qr_pr,#qr_rt').forEach(x => x.addEventListener('change', upd));
+  d.querySelectorAll('[data-qrv]').forEach(b => b.addEventListener('click', () => { $d('#qr_valid').value = b.dataset.qrv; upd(); }));
+  upd();
+  $d('#qr_go').addEventListener('click', () => {
+    const r = qRenew(job, { date: $d('#qr_date').value, valid: $d('#qr_valid').value, rev: $d('#qr_rev').checked, prices: $d('#qr_pr').checked && !$d('#qr_pr').disabled, rates: $d('#qr_rt').checked && !$d('#qr_rt').disabled, note: $d('#qr_note').value.trim() });
+    save(); close(); toast(`↻ ${job.quote.no || job.no} — ${qUntil(job.quote)} хүртэл хүчинтэй${r.np ? ` · ${r.np} үнэ шинэчлэгдсэн` : ''}`, 4000);
+    if (typeof renderJobMain === 'function' && J.sel === job.id) renderJobMain();
+  });
+}
+/* bulk: renew all selected / all expired quotations with today's date and their own validity */
+function qRenewBulk(L) {
+  if (!L.length) { toast('Хугацаа дууссан нээлттэй санал алга'); return; }
+  const v = prompt(`${L.length} үнийн саналын хугацааг өнөөдрөөс эхлэн шинэчлэх. Хүчинтэй хугацаа, хоног (хоосон бол санал бүр өөрийн хугацаагаар):`, '');
+  if (v == null) return; const pr = confirm('Материалын үнийг үнийн сангаас шинэчлэх үү? (Болих = үнэ хэвээр)');
+  L.forEach(j => { jx(j); qRenew(j, { date: today(), valid: +v || +j.quote.valid || 14, prices: pr && !(+j.quote.fixedNet > 0 || j.quote.imported), note: 'Бөөнөөр шинэчилсэн' }); });
+  save(); toast(`↻ ${L.length} үнийн саналын хугацаа шинэчлэгдлээ`, 4000);
+}
+/* quotation info card: validity line + renew button */
+{ const _rjm = renderJobMain;
+  renderJobMain = function () {
+    const r = _rjm.apply(this, arguments);
+    try {
+      const job = findJob(J.sel), f = $('#q_valid'); if (!job || !f || $('#qrLine')) return r;
+      const q = job.quote, left = qLeft(q), ex = qExpired(job), u = qUntil(q);
+      const line = document.createElement('div'); line.id = 'qrLine'; line.className = 'qr-line' + (ex ? ' bad' : left != null && left <= 3 ? ' warn' : '');
+      line.innerHTML = `<span>${u ? `Хүчинтэй хүртэл <b class="num">${esc(u)}</b> · ${left < 0 ? `${-left} хоногийн өмнө дууссан` : left === 0 ? 'өнөөдөр дуусна' : `${left} хоног үлдсэн`}` : 'Огноо оруулаагүй'}${q.rev ? ` · хувилбар R${q.rev}` : ''}${(q.renew || []).length ? ` · ${q.renew.length} удаа шинэчилсэн` : ''}</span><button class="btn sm${ex ? ' primary' : ''}" id="qrBtn">↻ Хугацаа шинэчлэх</button>`;
+      const grid = f.closest('.jgrid'); (grid || f.closest('label')).after(line);
+      line.querySelector('#qrBtn').addEventListener('click', () => qRenewDlg(job));
+      $('#q_date') && $('#q_date').addEventListener('change', () => setTimeout(() => { const l = $('#qrLine'); if (l) { l.remove(); renderJobMain(); } }, 0));
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+/* ERP quotation list: "renew expired" button next to the import button */
+{ const _el = erpList; erpList = function (el, v) { const r = _el.apply(this, arguments); try {
+  if (v !== 'quotes') return r; const L = topJobs().filter(qExpired), imp = el.querySelector('#erpImp'); if (!L.length || !imp) return r;
+  const b = document.createElement('button'); b.className = 'btn'; b.id = 'qrBulk'; b.title = 'Хугацаа дууссан нээлттэй саналуудыг өнөөдрөөс эхлэн шинэчлэх'; b.textContent = `↻ Хугацаа дууссан ${L.length} санал`;
+  b.addEventListener('click', () => { qRenewBulk(topJobs().filter(qExpired)); erpList(el, v); }); imp.after(b);
+} catch (e) { console.error(e); } return r; }; }
+/* bell: quotations expiring within 2 days or expired in the last 3 days (more than 4 → one summary line) */
+if (typeof tbAlerts === 'function') { const _ta = tbAlerts; tbAlerts = function () { const A = _ta.apply(this, arguments); try {
+  const L = topJobs().filter(j => isQ(j) && ['draft', 'sent'].includes(j.qst || 'draft')).map(j => [j, qLeft(j.quote)]).filter(([, l]) => l != null && l <= 2 && l >= -3).sort((a, b) => a[1] - b[1]);
+  const open = j => () => { erpGo('quotes'); J.sel = j.id; J.sub = 'quote'; renderJobs(); erpNav(); setTimeout(() => qRenewDlg(j), 200); };
+  if (L.length > 4) A.push({ c: 'warn', ic: '↻', t: `${L.length} үнийн саналын хугацаа дууссан / дуусах гэж байна`, s: 'Үнийн санал → «Хугацаа дууссан» шүүлтүүр', go: () => { erpGo('quotes'); try { EV.quotes.f = ['exp']; } catch (e) { } erpNav(); renderJobs(); } });
+  else L.forEach(([j, l]) => A.push({ c: l < 0 ? 'bad' : 'warn', ic: '↻', t: `${j.quote.no || j.no} · ${l < 0 ? 'үнийн саналын хугацаа дууссан' : l === 0 ? 'үнийн санал өнөөдөр дуусна' : 'үнийн санал ' + l + ' хоногт дуусна'}`, s: `${j.customer || ''} · ${qUntil(j.quote)}`, go: open(j) }));
+} catch (e) { } return A; }; }
+
 /* ================= Миний хийх ажил ба тэмдэглэл — хувийн, зөвхөн энэ компьютерт (синк хийгдэхгүй) =================
    Хадгалалт: localStorage 'kh-mine' (Electron-ий хэрэглэгчийн фолдерт байнга хадгалагдана). Нүүр хуудас болон навбарын «Миний жагсаалт» самбарт. */
 const MINE = (() => { let m = {}; try { m = JSON.parse(localStorage.getItem('kh-mine') || '{}'); } catch (e) { } return Object.assign({ todos: [], notes: [], f: 'today', nq: '' }, m); })();
@@ -22936,7 +23101,7 @@ const EV = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem('kh-er
 const evSave = () => { try { localStorage.setItem('kh-erp-views', JSON.stringify({ jobs: Object.assign({}, EV.jobs, { q: '' }), quotes: Object.assign({}, EV.quotes, { q: '' }) })); } catch (e) { } };
 const ERP_F = {
   jobs: [['active', 'Идэвхтэй', j => !['done', 'given'].includes(j.status)], ['late', 'Хугацаа хэтэрсэн', j => !['done', 'given'].includes(j.status) && j.due && j.due < today()], ['mine', 'Миний', j => S.me && j.owner === S.me], ['done', 'Дууссан', j => ['done', 'given'].includes(j.status)]],
-  quotes: [['open', 'Нээлттэй', j => ['draft', 'sent'].includes(j.qst || 'draft') && isQ(j)], ['sent', 'Илгээсэн', j => j.qst === 'sent' && isQ(j)], ['won', 'Батлагдсан', j => j.qst === 'won'], ['lost', 'Татгалзсан', j => j.qst === 'lost'], ['mine', 'Миний', j => S.me && j.owner === S.me]]
+  quotes: [['open', 'Нээлттэй', j => ['draft', 'sent'].includes(j.qst || 'draft') && isQ(j)], ['sent', 'Илгээсэн', j => j.qst === 'sent' && isQ(j)], ['won', 'Батлагдсан', j => j.qst === 'won'], ['lost', 'Татгалзсан', j => j.qst === 'lost'], ['exp', 'Хугацаа дууссан', j => typeof qExpired === 'function' && qExpired(j)], ['mine', 'Миний', j => S.me && j.owner === S.me]]
 };
 const ERP_G = { jobs: [['', 'Бүлэглэхгүй'], ['status', 'Төлөвөөр'], ['customer', 'Захиалагчаар'], ['owner', 'Хариуцагчаар'], ['month', 'Сараар']], quotes: [['', 'Бүлэглэхгүй'], ['qst', 'Төлөвөөр'], ['customer', 'Захиалагчаар'], ['owner', 'Хариуцагчаар'], ['month', 'Сараар']] };
 function erpRecs(v) {

@@ -104,7 +104,7 @@ const EV = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem('kh-er
 const evSave = () => { try { localStorage.setItem('kh-erp-views', JSON.stringify({ jobs: Object.assign({}, EV.jobs, { q: '' }), quotes: Object.assign({}, EV.quotes, { q: '' }) })); } catch (e) { } };
 const ERP_F = {
   jobs: [['active', 'Идэвхтэй', j => !['done', 'given'].includes(j.status)], ['late', 'Хугацаа хэтэрсэн', j => !['done', 'given'].includes(j.status) && j.due && j.due < today()], ['mine', 'Миний', j => S.me && j.owner === S.me], ['done', 'Дууссан', j => ['done', 'given'].includes(j.status)]],
-  quotes: [['open', 'Нээлттэй', j => ['draft', 'sent'].includes(j.qst || 'draft') && isQ(j)], ['sent', 'Илгээсэн', j => j.qst === 'sent' && isQ(j)], ['won', 'Батлагдсан', j => j.qst === 'won'], ['lost', 'Татгалзсан', j => j.qst === 'lost'], ['mine', 'Миний', j => S.me && j.owner === S.me]]
+  quotes: [['open', 'Нээлттэй', j => ['draft', 'sent'].includes(j.qst || 'draft') && isQ(j)], ['sent', 'Илгээсэн', j => j.qst === 'sent' && isQ(j)], ['won', 'Батлагдсан', j => j.qst === 'won'], ['lost', 'Татгалзсан', j => j.qst === 'lost'], ['exp', 'Хугацаа дууссан', j => typeof qExpired === 'function' && qExpired(j)], ['mine', 'Миний', j => S.me && j.owner === S.me]]
 };
 const ERP_G = { jobs: [['', 'Бүлэглэхгүй'], ['status', 'Төлөвөөр'], ['customer', 'Захиалагчаар'], ['owner', 'Хариуцагчаар'], ['month', 'Сараар']], quotes: [['', 'Бүлэглэхгүй'], ['qst', 'Төлөвөөр'], ['customer', 'Захиалагчаар'], ['owner', 'Хариуцагчаар'], ['month', 'Сараар']] };
 function erpRecs(v) {
