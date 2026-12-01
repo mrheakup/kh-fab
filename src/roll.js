@@ -90,7 +90,7 @@ function renderRollMain() {
     <div class="summary">${[
       ['Дэлгэмэл урт', `${nf(c.flatCut, 1)}<small>мм</small>`, c.add1 + c.add2 > 0 ? `үүнээс тайрах ${nf(c.add1 + c.add2, 0)} мм` : `${nf(c.kg, 1)} кг`],
       ['Нумын урт (тэнхлэг)', `${nf(c.arcN, 1)}<small>мм</small>`, `дотор ${nf(c.arcIn, 1)} · гадна ${nf(c.arcOut, 1)}`],
-      ['K-factor', nf(c.K, 3), `тэнхлэгийн R ${nf(c.Rn, 1)}`],
+      ['K-коэффициент', nf(c.K, 3), `тэнхлэгийн R ${nf(c.Rn, 1)}`],
       ['Дээд булны суулт', c.stroke == null ? '—' : `${nf(c.stroke, 1)}<small>мм</small>`, 'хавтанд хүрсэн байрлалаас, буцалтгүй'],
       ['Хүч', `${nf(c.F, 1)}<small>т</small>`, `машин ${M.ton} т · σт ≈ ${nf(c.sy)} МПа`],
       ['Шаблон', `${nf(c.sagO, 1)}<small>мм</small>`, `хөвч ${nf(c.chord)} мм дээрх гадна хотгор`]

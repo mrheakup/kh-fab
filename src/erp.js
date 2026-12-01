@@ -30,7 +30,7 @@ const erpIcon = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="
 const ERP_APPS = [
   { k: 'home', n: 'Нүүр', ic: 'home', c: '#344054', items: [['dash', 'Хяналтын самбар']] },
   { k: 'sales', n: 'Борлуулалт', ic: 'sales', c: '#e0650f', items: [['quotes', 'Үнийн санал'], ['docs:invoices', 'Нэхэмжлэх'], ['info:org', 'Харилцагч'], ['docs:forms', 'Маягт']] },
-  { k: 'mfg', n: 'Үйлдвэрлэл', ic: 'mfg', c: '#1d4ed8', items: [['jobs', 'Ажил'], ['mfg', 'Үйлдвэрлэлийн захиалга'], ['mfg:wc', 'Ажлын байр'], ['plan', 'Төлөвлөгөө'], ['docs:scopes', 'Scope'], ['docs:dockets', 'Packing list']] },
+  { k: 'mfg', n: 'Үйлдвэрлэл', ic: 'mfg', c: '#1d4ed8', items: [['jobs', 'Ажил'], ['mfg', 'Үйлдвэрлэлийн захиалга'], ['mfg:wc', 'Ажлын байр'], ['plan', 'Төлөвлөгөө'], ['docs:scopes', 'Хамрах хүрээ'], ['docs:dockets', 'Савлагааны жагсаалт']] },
   { k: 'cut', n: 'Инженер', ic: 'cut', c: '#0e7490', items: [['eng', 'Тооцоолол'], ['eng:bolt', 'Боолт'], ['eng:dxf', 'DXF үүсгэгч'], ['eng:paint', 'Будгийн тооцоо'], ['eng:photo', 'Фото хэмжилт → DXF'], ['eng:parts', 'Стандарт эд анги'], ['eng:wps', 'WPS / PQR'], ['eng:sop', 'SOP заавар'], ['eng:rca', '5 Why · Fishbone'], ['eng:units', 'Нэгж хувиргагч'], ['nest', 'Лазер өрөлт'], ['bend', 'Нугалалт'], ['docs:kits', 'Иж бүрдэл']] },
   { k: 'stock', n: 'Агуулах', ic: 'stock', c: '#15803d', items: [['stock', 'Агуулах'], ['docs:certs', 'Материалын гэрчилгээ']] },
   { k: 'buy', n: 'Худалдан авалт', ic: 'buy', c: '#b45309', items: [['po', 'Худалдан авалтын захиалга'], ['po:need', 'Хэрэгцээ (MRP)'], ['po:sup', 'Нийлүүлэгчийн үнэлгээ']] },
@@ -144,7 +144,7 @@ function erpList(el, v) {
       <div class="erp-filters">${ERP_F[v].map(([k, n]) => `<button class="erp-chip${st.f.includes(k) ? ' on' : ''}" data-f="${k}">${esc(n)}</button>`).join('')}</div>
       <select class="inp erp-gsel" id="erpG" title="Бүлэглэх">${ERP_G[v].map(([k, n]) => `<option value="${k}"${st.g === k ? ' selected' : ''}>${k ? n : 'Бүлэглэх…'}</option>`).join('')}</select>
       ${pagerH}
-      <span class="erp-views"><button data-view="list" class="${st.view === 'list' ? 'on' : ''}" title="Жагсаалт">${erpIcon('list')}</button><button data-view="kanban" class="${st.view === 'kanban' ? 'on' : ''}" title="Kanban">${erpIcon('kanban')}</button></span>` }) +
+      <span class="erp-views"><button data-view="list" class="${st.view === 'list' ? 'on' : ''}" title="Жагсаалт">${erpIcon('list')}</button><button data-view="kanban" class="${st.view === 'kanban' ? 'on' : ''}" title="Канбан">${erpIcon('kanban')}</button></span>` }) +
     `<div class="erp-view">${!R.length ? `<div class="erp-empty"><b>${isJ ? 'Ажил олдсонгүй' : 'Үнийн санал олдсонгүй'}</b>${st.q || st.f.length ? 'Шүүлтүүрээ өөрчилж үзнэ үү, эсвэл ' : ''}<b style="display:inline">+ ${isJ ? 'Шинэ ажил' : 'Шинэ үнийн санал'}</b> товчоор эхэлнэ.</div>` : st.view === 'kanban' ? erpKanban(R, v) : erpTable(R, v, RP)}</div>`;
   /* bindings */
   const go = j => { J.sel = j.id; J.sub = isQ(j) ? 'quote' : 'main'; if (!isQ(j) && v === 'quotes') { setModule('jobs'); J.sel = j.id; } renderJobs(); const m = $('#jobsMain'); if (m) m.scrollTop = 0; erpNav(); };
@@ -169,8 +169,8 @@ function erpList(el, v) {
   ERP.order = R.map(r => r.j.id); ERP.orderV = v;
 }
 const ERP_COLS = {
-  jobs: [['no', 'Дугаар'], ['title', 'Ажлын нэр'], ['customer', 'Захиалагч'], ['owner', 'Хариуцагч'], ['due', 'Хугацаа'], ['pct', 'Явц', 'r'], ['amount', 'Гэрээ, ₮', 'r'], ['inv', 'Нэхэмжилсэн, ₮', 'r'], ['st', 'Төлөв']],
-  quotes: [['no', 'Санал №'], ['date', 'Огноо'], ['customer', 'Захиалагч'], ['title', 'Ажлын нэр'], ['owner', 'Хариуцагч'], ['until', 'Хүчинтэй'], ['amount', 'Дүн (НӨАТ-гүй), ₮', 'r'], ['margin', 'Margin', 'r'], ['st', 'Төлөв']]
+  jobs: [['no', 'Дугаар'], ['title', 'Ажлын нэр'], ['customer', 'Захиалагч'], ['owner', 'Хариуцагч'], ['due', 'Хугацаа'], ['pct', 'Явц', 'r'], ['gate', 'Шат'], ['amount', 'Гэрээ, ₮', 'r'], ['inv', 'Нэхэмжилсэн, ₮', 'r'], ['st', 'Төлөв']],
+  quotes: [['no', 'Санал №'], ['date', 'Огноо'], ['customer', 'Захиалагч'], ['title', 'Ажлын нэр'], ['owner', 'Хариуцагч'], ['until', 'Хүчинтэй'], ['amount', 'Дүн (НӨАТ-гүй), ₮', 'r'], ['margin', 'Ашгийн %', 'r'], ['st', 'Төлөв']]
 };
 function erpGroupKey(r, g) { if (g === 'status' || g === 'qst') return r.stn; if (g === 'customer') return r.customer || '— захиалагчгүй —'; if (g === 'owner') return r.owner || '— хариуцагчгүй —'; if (g === 'month') return String(r.date || '').slice(0, 7) || '— огноогүй —'; return ''; }
 function erpTable(R, v, RP) {
@@ -183,6 +183,7 @@ function erpTable(R, v, RP) {
     if (k === 'due') { const lt = r.due && r.due < today() && !['done', 'given'].includes(r.st); return `<td class="num${lt ? ' late' : ''}">${esc(r.due || '')}</td>`; }
     if (k === 'until') { const lt = r.until && r.until < today() && ['draft', 'sent'].includes(r.st); return `<td class="num${lt ? ' late' : ''}">${esc(r.until || '')}</td>`; }
     if (k === 'pct') return `<td class="r"><div class="erp-prog"><i><b style="width:${Math.round(r.pct)}%"></b></i><span>${Math.round(r.pct)}%</span></div></td>`;
+    if (k === 'gate') { if (typeof jgOf !== 'function' || !r.j) return '<td></td>'; jgSync(r.j); const G = jgOf(r.j), c = JG.find(([g]) => !jgPassed(G[g])), late = JG.some(([g]) => !jgPassed(G[g]) && G[g].due && G[g].due < today()); return `<td><span class="jg-pill${late ? ' late' : ''}">${JG.filter(([g]) => jgPassed(G[g])).length}/${JG.length}</span> <span class="sub">${c ? esc(c[1]) : '✓'}</span></td>`; }
     if (k === 'amount') return `<td class="r num">${r.amount ? erpM(r.amount) : ''}</td>`;
     if (k === 'inv') return `<td class="r num">${r.inv ? erpM(r.inv) : ''}${r.inv ? `<div class="sub">${r.paid >= r.inv ? 'төлсөн' : `төлсөн ${erpM(r.paid)}`}</div>` : ''}</td>`;
     if (k === 'margin') return `<td class="r num">${r.margin == null ? '' : nf(r.margin, 1) + '%'}</td>`;
@@ -257,11 +258,11 @@ function erpDecorate(el, job, v) {
       add('quote', 'quote', c ? nf(c.net / 1e6, 1) + 'М' : '—', 'Үнийн санал', c ? `${erpM(c.net)} ₮ НӨАТ-гүй` : '');
       add('scope', 'cal', Math.round(pg) + '%', 'Хуваарь, явц');
       add('inv', 'inv', inv.length ? `${inv.length}` : '0', invT ? `Нэхэмжлэх · ${invT ? Math.round(paid / invT * 100) : 0}% төлсөн` : 'Нэхэмжлэх', invT ? `${erpM(invT)} ₮ нэхэмжилсэн, ${erpM(paid)} ₮ төлсөн` : '');
-      add('acc', 'truck', job.dock && job.dock.issued ? '✓' : '—', 'Packing list');
+      add('acc', 'truck', job.dock && job.dock.issued ? '✓' : '—', 'Савлагааны жагсаалт');
       const tk = (typeof tasks === 'function' ? tasks() : []).filter(t => t.jobId === job.id), tko = tk.filter(t => t.status !== 'done').length; add('tasks', 'task', `${tko}/${tk.length}`, 'Даалгавар');
       const mv = (typeof stkMoves === 'function' ? stkMoves() : []).filter(m => m.job === job.id).length; add('stock', 'box', `${mv}`, 'Агуулахаас');
       if (typeof mos === 'function') { const MO = mos().filter(m => m.job === job.id), NC = ncrs().filter(n => n.job === job.id && n.st !== 'closed'); add('mo', 'mfg', `${MO.length}`, MO.length ? 'Үйлдвэрлэлийн захиалга' : '+ Үйлдвэрлэлийн захиалга'); add('qc', 'qual', `${qcs().filter(q => q.job === job.id).length}`, NC.length ? `Шалгалт · ${NC.length} NCR` : 'Чанарын шалгалт'); }
-    } else { add('scope', 'cal', (job.scope && job.scope.stages || []).filter(s => s.name).length + '', 'Scope, үе шат'); if (kids) add('kids', 'calc', `${kids}`, 'Мөрийн тооцоо'); }
+    } else { add('scope', 'cal', (job.scope && job.scope.stages || []).filter(s => s.name).length + '', 'Хамрах хүрээ, үе шат'); if (kids) add('kids', 'calc', `${kids}`, 'Мөрийн тооцоо'); }
     add('files', 'file', `${files}`, 'Хавсралт');
   }
   add('chat', 'chat', `${msgs}`, 'Чат');
@@ -377,7 +378,7 @@ function erpBuild() {
   const h2 = document.createElement('div'); h2.className = 'ddh'; h2.textContent = 'Өгөгдөл, төсөл'; dd.appendChild(h2);
   ['#btnDataDir', '#jobName', '#btnOpenProj', '#btnSaveProj'].forEach(s => { const n = $(s); if (n) dd.appendChild(n); });
   const iso = document.createElement('button'); iso.className = 'btn ghost'; iso.textContent = 'ISO маягтын код, операторууд, лого'; iso.addEventListener('click', erpIsoDlg); dd.appendChild(iso);
-  { const ch = $('#btnChat'), mb = document.createElement('button'); mb.className = 'btn sm ghost'; mb.id = 'btnMine'; mb.type = 'button'; mb.title = 'Миний TODO ба тэмдэглэл (Ctrl+Shift+T)'; mb.innerHTML = '📝 Миний жагсаалт<span class="cnt" hidden></span>'; mb.addEventListener('click', () => mineDrawer()); if (ch && ch.parentNode) ch.parentNode.insertBefore(mb, ch); else acts.insertBefore(mb, acts.firstChild); if (typeof mineBadge === 'function') mineBadge(); }
+  { const ch = $('#btnChat'), mb = document.createElement('button'); mb.className = 'btn sm ghost'; mb.id = 'btnMine'; mb.type = 'button'; mb.title = 'Миний хийх ажил ба тэмдэглэл (Ctrl+Shift+T)'; mb.innerHTML = '📝 Миний жагсаалт<span class="cnt" hidden></span>'; mb.addEventListener('click', () => mineDrawer()); if (ch && ch.parentNode) ch.parentNode.insertBefore(mb, ch); else acts.insertBefore(mb, acts.firstChild); if (typeof mineBadge === 'function') mineBadge(); }
   acts.appendChild(more);
   const user = document.createElement('button'); user.className = 'erp-user'; user.id = 'erpUser'; acts.appendChild(user);
   const upUser = () => { const n = pName(S.me); user.textContent = erpInit2(n || 'KH'); user.title = n ? `${n} — солих` : 'Би хэн бэ? — Баг хэсгээс нэрээ сонгоно'; user.style.background = n ? erpAvColor(n) : ''; };

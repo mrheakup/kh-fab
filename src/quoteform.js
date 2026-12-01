@@ -46,7 +46,7 @@ const QF_CL = {
   mdrDim: ['- Dimensional inspection report', '- Хэмжээсийн шалгалтын тайлан'],
   mdrItp: ['- Inspection test plan (ITP)', '- Хяналт сорилын төлөвлөгөө (ITP)'],
   mdrPnt: ['- Painting report', '- Будгийн тайлан'],
-  mdrPack: ['- Packing list', '- Packing list'],
+  mdrPack: ['- Packing list', '- Савлагааны жагсаалт'],
   cons: ['All consumables included', 'Туслах материал үнэд багтсан'],
   pack: ['Packing (wooden pallet, film)', 'Савлагаа (модон тавиур, хальс)'],
   deliv: ["Delivery to customer's warehouse in UB", 'УБ дахь захиалагчийн агуулах хүртэл хүргэлт'],
@@ -317,7 +317,7 @@ function qfCardHTML(job) {
           <div class="addrow"><button class="btn sm" id="bdAdd" type="button">+ Мөр</button><button class="btn sm ghost" id="bdFill" type="button" ${auto.length ? '' : 'disabled'}>Тооцооноос бөглөх</button>${R.length ? '<button class="btn sm ghost" id="bdClr" type="button">Цэвэрлэх (автомат руу)</button>' : ''}<span class="note ${Math.abs(sub - tot) > 1 && sub ? 'late' : ''}">Задаргааны нийлбэр ${n0(sub)} ₮ · саналын дүн ${n0(tot)} ₮</span></div>
           <datalist id="dl-bd">${['Engineering drawing', 'Finite Element Analysis (FEA)', 'Drawing and FEA', 'Material', 'Consumable', 'Labour cost', 'Machining cost', 'Linebore', '3rd Party NDT', 'Freight', 'QA/QC', 'Painting', 'Sandblasting'].map(t => `<option value="${t}">`).join('')}</datalist></div>`; })() : ''}</div>` : ''}
     <div class="qfsec"><div class="qfsec-t">Агуулга</div>${fldIn('qf_note', 'Special note', f.note, { area: 1, rows: 2 })}
-    <div class="addrow" style="margin:4px 0 6px;gap:8px"><button class="btn sm" id="qfClStd" type="button" title="Ажлын төрөл, Scope-ийн үе шат, тооцооны мөрөөс стандарт заалтуудыг сонгоно">⚡ Стандартаар бөглөх</button><label class="check"><input type="checkbox" id="qf_clAuto"${f.clAuto ? ' checked' : ''}><span>Автомат — ажил өөрчлөгдөхөд дагаж шинэчлэгдэнэ</span></label></div>
+    <div class="addrow" style="margin:4px 0 6px;gap:8px"><button class="btn sm" id="qfClStd" type="button" title="Ажлын төрөл, Хамрах хүрээний үе шат, тооцооны мөрөөс стандарт заалтуудыг сонгоно">⚡ Стандартаар бөглөх</button><label class="check"><input type="checkbox" id="qf_clAuto"${f.clAuto ? ' checked' : ''}><span>Автомат — ажил өөрчлөгдөхөд дагаж шинэчлэгдэнэ</span></label></div>
     <div class="jgrid qfcl"><div class="fld"><span class="flab">Quote included — үнэд багтсан</span><div class="clbox" data-ck="incl"></div></div><div class="fld"><span class="flab">Quote excluded — үнэд ороогүй</span><div class="clbox" data-ck="excl"></div></div></div></div>
     <div class="qfsec"><div class="qfsec-t">Зураг — санал дээр харуулах (4 хүртэл)</div><div class="qfph">${(f.photos || []).map((p, i) => `<figure><img src="${p.src}" alt=""><input class="inp" data-qpc="${i}" value="${esc(p.cap || '')}" placeholder="Тайлбар (заавал биш)"><button class="x" data-qpx="${i}" aria-label="Устгах">×</button></figure>`).join('')}
       ${(f.photos || []).length < 4 ? `<button class="btn sm" id="qfPhAdd" type="button">+ Зураг нэмэх</button>${!job._nest && (job.files || []).some(x => jfIsImg(x)) ? '<button class="btn sm ghost" id="qfPhFiles" type="button">Хавсралтаас</button>' : ''}` : ''}</div>

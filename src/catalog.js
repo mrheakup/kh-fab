@@ -102,7 +102,7 @@ function renderCatMain(el) {
       <label class="fld">Ангилал<select id="cv_cat">${[['', 'Бүгд'], ['mat', 'Материал'], ['cons', 'Consumable'], ['equip', 'Тоног, үйлчилгээ'], ['other', 'Бусад']].map(([k, n]) => `<option value="${k}"${k === CV.cat ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="fld">Нийлүүлэгч<select id="cv_sup"><option value="">Бүгд</option>${sups.map(g => `<option${g === CV.sup ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select></label>
     </div>
-    <div class="exports"><button class="btn" id="cvImport">Excel / CSV үнийн хуудас импортлох</button><button class="btn ghost" id="cvTT">Түмэн Төмөрт 2026-05 дахин ачаалах</button><button class="btn ghost" id="cvKH">Kh consumable сан (M01–M07) сэргээх</button><input type="file" id="cvFile" accept=".xlsx,.xls,.csv,.txt" hidden><span class="note">${list.length} / ${C.length} бараа${list.length > shown.length ? ` · эхний ${shown.length}-г харуулж байна` : ''}. Үнийн саналд шинээр шивсэн материал энд автоматаар нэмэгдэнэ.</span></div>
+    <div class="exports"><button class="btn" id="cvImport">Excel / CSV үнийн хуудас импортлох</button><button class="btn ghost" id="cvTT">Түмэн Төмөрт 2026-05 дахин ачаалах</button><button class="btn ghost" id="cvKH">Kh туслах материалын сан (M01–M07) сэргээх</button><input type="file" id="cvFile" accept=".xlsx,.xls,.csv,.txt" hidden><span class="note">${list.length} / ${C.length} бараа${list.length > shown.length ? ` · эхний ${shown.length}-г харуулж байна` : ''}. Үнийн саналд шинээр шивсэн материал энд автоматаар нэмэгдэнэ.</span></div>
     <div class="jcard"><div class="jbody">${edTable('cv', CAT_COLS, shown)}${list.length > shown.length ? '<button class="btn sm" id="cvMore">Цааш харуулах</button>' : ''}</div></div>
     <p class="note">Excel/CSV багана: нэр, нэгж, үнэ, кг/нэгж, нийлүүлэгч, шаардлага (эхний мөр гарчиг). Ижил нэртэй бараа байвал үнэ нь шинэчлэгдэнэ. Түмэн Төмөрт Группийн үнэд НӨАТ орсон; үнийн саналд НӨАТ-гүй үнээр орно.</p>`;
   const re = () => renderCatMain(el);
@@ -110,7 +110,7 @@ function renderCatMain(el) {
   bindEd(el, { cv: { arr: () => { const o = { length: shown.length, splice: i => { const k = C.indexOf(shown[i]); if (k >= 0) C.splice(k, 1); }, push: v => C.unshift(v) }; shown.forEach((r, i) => o[i] = r); return o; }, cols: CAT_COLS, blank: () => ({ id: uid(), name: 'Шинэ бараа', grp: CV.grp || 'Миний оруулсан', cat: CV.cat || 'mat', unit: 'ш', price: 0, kgu: 0, sup: CV.sup || '', spec: '', vat: false, date: today(), src: 'user' }) } }, re);
   const mo = el.querySelector('#cvMore'); if (mo) mo.addEventListener('click', () => { CV.lim += 300; re(); });
   el.querySelector('#cvTT').addEventListener('click', () => { S.catalogTT = 0; CAT(); re(); toast('Түмэн Төмөрт Группийн үнэ шинэчлэгдлээ'); });
-  el.querySelector('#cvKH').addEventListener('click', () => { S.catalogKH = 0; CAT(); CV.cat = 'cons'; re(); toast('Kh consumable сан нэмэгдлээ (байсан барааны үнэ хэвээр)'); });
+  el.querySelector('#cvKH').addEventListener('click', () => { S.catalogKH = 0; CAT(); CV.cat = 'cons'; re(); toast('Kh туслах материалын сан нэмэгдлээ (байсан барааны үнэ хэвээр)'); });
   el.querySelector('#cvImport').addEventListener('click', () => el.querySelector('#cvFile').click());
   el.querySelector('#cvFile').addEventListener('change', async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;

@@ -6,10 +6,10 @@ const PRINT_K = 12, PREV_K = 3;
 /* ---------- form library: every printable form, with its own style (text size, logo place/size, title, footer) ---------- */
 const DOC_KINDS = [
   { k: 'quote', n: 'Үнийн санал — Kh загвар (захиалагчид)' },
-  { k: 'docket', n: 'Delivery Docket / Packing list' },
+  { k: 'docket', n: 'Хүргэлтийн баримт / Савлагааны жагсаалт' },
   { k: 'invoice', n: 'Нэхэмжлэх (INVOICE)' },
   { k: 'qdetail', n: 'Үнийн санал — дэлгэрэнгүй задаргаа', title: 'ҮНИЙН САНАЛ' },
-  { k: 'scope', n: 'Ажлын scope, хуваарь', title: 'АЖЛЫН SCOPE — МЭДЭЭЛЭЛ & ХУВААРЬ' },
+  { k: 'scope', n: 'Ажлын хамрах хүрээ, хуваарь', title: 'АЖЛЫН SCOPE — МЭДЭЭЛЭЛ & ХУВААРЬ' },
   { k: 'cost', n: 'Зардал, ажиллах хүчний тооцоо', title: 'ЗАРДАЛ & АЖИЛЛАХ ХҮЧНИЙ ТООЦООЛОЛ' },
   { k: 'prog', n: 'Ажлын явц, зардлын тайлан', title: 'АЖЛЫН ЯВЦ & ЗАРДЛЫН ТАЙЛАН' },
   { k: 'acc', n: 'Хүлээн авалтын акт', title: 'ХҮЛЭЭН АВАЛТЫН АКТ & ӨӨРЧЛӨЛТИЙН БҮРТГЭЛ' },

@@ -39,7 +39,7 @@ function sbSync() {
     return `<div class="sb-g${on ? ' on' : ''}${open ? ' open' : ''}"><button class="sb-i" data-sbapp="${a.k}" title="${esc(a.n)}${cnt[a.k] ? ' — ' + esc(cnt[a.k]) : ''}" style="--ac:${a.c}"><i>${erpIcon(a.ic)}</i><span>${esc(a.n)}</span>${badge[a.k] ? `<em>${badge[a.k]}</em>` : ''}${a.items.length > 1 ? sbChev : ''}</button>
       ${a.items.length > 1 ? `<div class="sb-sub"><div>${a.items.map(([k, n]) => `<button data-erp="${k}" class="${k === r ? 'on' : ''}">${esc(n)}</button>`).join('')}</div></div>` : ''}</div>`; }).join('');
   const td = typeof mineTodos === 'function' ? mineTodos('today').length : 0, late = typeof MINE !== 'undefined' ? MINE.todos.filter(t => !t.done && t.due && t.due < today()).length : 0;
-  sb.querySelector('#sbCard').innerHTML = `<div class="sbc-ic">📝</div><b>Миний жагсаалт</b><p>${td ? `Өнөөдөр <b>${td}</b> зүйл${late ? `, <b class="bad">${late}</b> хэтэрсэн` : ''}` : 'Өнөөдрийн жагсаалт хоосон 🎉'}</p><button class="sbc-b">+ TODO / тэмдэглэл</button>`;
+  sb.querySelector('#sbCard').innerHTML = `<div class="sbc-ic">📝</div><b>Миний жагсаалт</b><p>${td ? `Өнөөдөр <b>${td}</b> зүйл${late ? `, <b class="bad">${late}</b> хэтэрсэн` : ''}` : 'Өнөөдрийн жагсаалт хоосон 🎉'}</p><button class="sbc-b">+ Хийх ажил / тэмдэглэл</button>`;
   sb.querySelector('.sbc-b').onclick = () => mineDrawer(true);
   const dark = typeof erpThemeDark === 'function' && erpThemeDark(); sb.querySelector('#sbTg').classList.toggle('on', dark); sb.querySelector('#sbTgL').textContent = dark ? 'Харанхуй' : 'Цайвар';
 }
@@ -76,7 +76,7 @@ function tbAlerts() {
   (typeof ncrs === 'function' ? ncrs() : []).filter(n => n.st !== 'closed').forEach(n => A.push({ c: n.caDue && n.caDue < today() ? 'bad' : 'warn', ic: '⚠', t: `${n.no} нээлттэй`, s: String(n.desc || '').slice(0, 60), go: () => mfGo('ncr', n.id) }));
   (typeof gauges === 'function' ? gauges() : []).filter(g => gSt(g)[0] === 'over').forEach(g => A.push({ c: 'bad', ic: '📏', t: `${g.code || ''} ${g.name} тохируулга хэтэрсэн`, s: gNext(g), go: () => mfGo('gauge') }));
   stk().filter(it => it.min > 0 && +it.qty <= +it.min).slice(0, 10).forEach(it => A.push({ c: 'warn', ic: '📦', t: `${stkName(it)} дутуу`, s: `үлд. ${nf(+it.qty || 0, 2)} / доод ${it.min}`, go: () => poGo('need') }));
-  if (typeof MINE !== 'undefined') MINE.todos.filter(t => !t.done && t.due && t.due <= today()).forEach(t => A.push({ c: t.due < today() ? 'bad' : 'warn', ic: '📝', t: t.t, s: t.due < today() ? `TODO хэтэрсэн · ${t.due}` : 'TODO өнөөдөр', go: () => mineDrawer(true) }));
+  if (typeof MINE !== 'undefined') MINE.todos.filter(t => !t.done && t.due && t.due <= today()).forEach(t => A.push({ c: t.due < today() ? 'bad' : 'warn', ic: '📝', t: t.t, s: t.due < today() ? `Хийх ажил хэтэрсэн · ${t.due}` : 'Хийх ажил өнөөдөр', go: () => mineDrawer(true) }));
   return A;
 }
 function tbBellCount() { const e = $('#tbBell em'); if (!e) return; let n = 0; try { n = tbAlerts().length; } catch (x) { } e.textContent = n > 99 ? '99+' : n; e.hidden = !n; }
@@ -152,7 +152,7 @@ function dsDonut(act) {
   const C = ['var(--d1,#98a2b3)', 'var(--d2,#2e90fa)', 'var(--d3,#7c5cff)', 'var(--d4,#f79009)', 'var(--d5,#12b76a)', 'var(--d6,#15b79e)'], st = JST.slice(0, 5).map(([k, n], i) => [k, n, act.concat(topJobs().filter(j => !isQ(j) && j.status === 'done')).filter(j => j.status === k).length, C[i]]).filter(x => x[2]);
   const tot = st.reduce((a, x) => a + x[2], 0) || 1, R = 54, L = 2 * Math.PI * R; let off = 0;
   const seg = st.map(([k, n, c, col], i) => { const len = c / tot * L, s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke-width="20" stroke-dasharray="${Math.max(0, len - 2)} ${L}" stroke-dashoffset="${-off}" class="dn" style="stroke:${col};animation-delay:${i * 90}ms"/>`; off += len; return s; }).join('');
-  return `<div class="ds-card ds-don"><div class="ds-ch"><h3>Ажлын төлөв</h3><span class="sp"></span><button class="ds-sel" data-go="jobs:kanban">Kanban ›</button></div>
+  return `<div class="ds-card ds-don"><div class="ds-ch"><h3>Ажлын төлөв</h3><span class="sp"></span><button class="ds-sel" data-go="jobs:kanban">Канбан ›</button></div>
     <div class="ds-dw"><svg viewBox="0 0 140 140" class="ds-donut"><g transform="rotate(-90 70 70)"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--line-2)" stroke-width="20"/>${seg}</g><text x="70" y="68" text-anchor="middle" class="dv">${tot === 1 && !st.length ? 0 : tot}</text><text x="70" y="86" text-anchor="middle" class="dl">ажил</text></svg>
     <div class="ds-dl">${st.length ? st.map(([k, n, c, col]) => `<button data-go="jobs:kanban"><i style="background:${col}"></i><span>${esc(n)}</span><b>${c}</b><small>${Math.round(c / tot * 100)}%</small></button>`).join('') : '<p class="note">Идэвхтэй ажил алга</p>'}</div></div></div>`;
 }

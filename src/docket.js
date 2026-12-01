@@ -120,13 +120,13 @@ async function dockOut(job, what, mode) {
   try {
     const D = dockDefaults(job), imgs = what === 'tag' ? await tagImgs(job) : await docketImgs(job), name = what === 'tag' ? `${job.no} - Tags - DD${D.no}` : `DD${D.no} - ${D.to || 'Customer'} - Delivery Docket`;
     if (mode === 'print') printImgs(imgs, false, 'a4', name); else { pdfImgs(imgs, false, name, 'a4'); jobLog(what === 'tag' ? `Шошго (${D.no}) PDF гаргасан` : `Delivery Docket ${D.no} PDF гаргасан`, job); }
-    if (what !== 'tag' && !D.issued) { D.issued = today(); if (job && !job._std) jobAdvance(job, 'Packing list ' + D.no); save(); }
+    if (what !== 'tag' && !D.issued) { D.issued = today(); if (job && !job._std) jobAdvance(job, 'Савлагааны жагсаалт ' + D.no); save(); }
   } catch (e) { console.error(e); toast('Алдаа: ' + e.message); }
 }
 const DOCK_COLS = [{ k: 'desc', t: 'Description' }, { k: 'ordered', t: 'Ordered', num: 1, w: 80 }, { k: 'shipped', t: 'Shipped', num: 1, w: 80 }, { k: 'back', t: 'Backorder', calc: r => n0d(dockBack(r)) }, { k: 'pk', t: 'Багц (tag)', num: 1, w: 80 }, { k: 'kg', t: 'Жин, кг', num: 1, w: 80 }];
 function dockCardHTML(job) {
   const D = dockDefaults(job), ntag = D.items.filter(r => r.desc && +r.shipped > 0).reduce((a, r) => a + Math.max(1, Math.round(+r.pk || 1)), 0);
-  return `<div class="jcard"><div class="bcard-h">A. Delivery Docket — Packing list <span class="pill">№ ${esc(D.no)}</span>${D.issued ? `<span class="pill st-done">гаргасан ${esc(D.issued)}</span>` : ''}<span class="sp"></span><span class="outb"><button class="btn primary" data-dk="doc:pdf">Docket PDF</button><button class="btn ghost" data-dk="doc:print">🖨 Хэвлэх</button></span></div><div class="jbody qfwrap"><div class="qfprevbox" title="Урьдчилан харах — дарж томруулна"><img class="qfprev dkprev" alt="Delivery docket"></div><div class="qffields dkfields">
+  return `<div class="jcard"><div class="bcard-h">A. Хүргэлтийн баримт — Савлагааны жагсаалт <span class="pill">№ ${esc(D.no)}</span>${D.issued ? `<span class="pill st-done">гаргасан ${esc(D.issued)}</span>` : ''}<span class="sp"></span><span class="outb"><button class="btn primary" data-dk="doc:pdf">Docket PDF</button><button class="btn ghost" data-dk="doc:print">🖨 Хэвлэх</button></span></div><div class="jbody qfwrap"><div class="qfprevbox" title="Урьдчилан харах — дарж томруулна"><img class="qfprev dkprev" alt="Delivery docket"></div><div class="qffields dkfields">
     <div class="jgrid">${fldIn('dk_no', 'Docket No', D.no)}${fldIn('dk_date', 'Date', D.date, { type: 'date' })}${fldIn('dk_to', 'Delivery to', D.to, { list: 'dl-org' })}${fldIn('dk_supplied', 'Supplied by', D.supplied)}
       ${fldIn('dk_po', 'Customer PO#', D.po)}${fldIn('dk_orderDate', 'Order Date', D.orderDate, { type: 'date' })}${fldIn('dk_delDate', 'Delivery Date', D.delDate, { type: 'date' })}${fldIn('dk_phone', 'Phone No', D.phone)}
       ${fldIn('dk_contact', 'Хүлээн авах хүн', D.contact, { list: 'dl-person' })}${fldIn('dk_address', 'Хүргэх хаяг', D.address)}${fldIn('dk_delivered', 'Хүлээлгэсэн (нэр)', D.delivered)}${fldIn('dk_received', 'Хүлээн авсан (нэр)', D.received)}</div>
@@ -171,7 +171,7 @@ function newStdDock() {
 function renderDockSide() {
   const el = $('#dkList'); if (!el) return; const q = ($('#dkSearch').value || '').toLowerCase();
   const L = allDocks().filter(o => !q || [o.D.no, o.D.to, o.D.po, o.D.contact, o.job && o.job.no, o.job && o.job.title, ...(o.D.items || []).map(i => i.desc)].join(' ').toLowerCase().includes(q));
-  el.innerHTML = L.length ? L.map(o => `<div class="jitem${J.dsel === o.src.id ? ' on' : ''}" data-dk="${o.src.id}"><span class="no">DD ${esc(o.D.no)}</span><span class="pill ${o.D.issued ? 'st-done' : 'st-new'}">${o.D.issued ? 'гаргасан' : 'ноорог'}</span><span class="t">${esc(o.D.to || '—')}${o.D.po ? ' · PO ' + esc(o.D.po) : ''} · ${o.std ? 'бие даасан' : esc(o.job.no)} · ${esc(o.D.date || '')}</span></div>`).join('') : '<div class="emptyp">Packing list алга.</div>';
+  el.innerHTML = L.length ? L.map(o => `<div class="jitem${J.dsel === o.src.id ? ' on' : ''}" data-dk="${o.src.id}"><span class="no">DD ${esc(o.D.no)}</span><span class="pill ${o.D.issued ? 'st-done' : 'st-new'}">${o.D.issued ? 'гаргасан' : 'ноорог'}</span><span class="t">${esc(o.D.to || '—')}${o.D.po ? ' · PO ' + esc(o.D.po) : ''} · ${o.std ? 'бие даасан' : esc(o.job.no)} · ${esc(o.D.date || '')}</span></div>`).join('') : '<div class="emptyp">Савлагааны жагсаалт алга.</div>';
 }
 (() => {
   const n = $('#dkNew'); if (n) n.addEventListener('click', () => { const x = newStdDock(); J.dsel = x.id; renderDockSide(); renderJobMain(); setTimeout(() => { const i = $('#dk_to'); if (i) i.focus(); }, 60); });
@@ -182,15 +182,15 @@ function renderDocketMain(el) {
   const x = stdDocks().find(o => o.id === J.dsel);
   if (!x) {
     const L = allDocks();
-    el.innerHTML = `<div class="dhead"><div><h2>Packing list архив</h2><p class="muted">${L.length} баримт · ${L.filter(o => o.D.issued).length} гаргасан</p></div><span class="sp" style="flex:1"></span><button class="btn primary" id="dkNew2">+ Шинэ Packing list</button></div>
-      <div class="jcard"><div class="tblwrap" style="border:0"><table class="dt"><thead><tr><th>Docket №</th><th>Огноо</th><th>Хүлээн авагч</th><th>PO</th><th>Бараа</th><th class="r">Тоо</th><th>Ажил</th><th>Төлөв</th></tr></thead><tbody>
-      ${L.map(o => `<tr class="jrow" data-dk="${o.src.id}" style="cursor:pointer"><td class="num"><b>${esc(o.D.no)}</b></td><td class="num">${esc(o.D.date || '')}</td><td>${esc(o.D.to || '—')}</td><td class="num">${esc(o.D.po || '')}</td><td>${esc(((o.D.items || [])[0] || {}).desc || '')}${(o.D.items || []).length > 1 ? ` <span class="muted">+${o.D.items.length - 1}</span>` : ''}</td><td class="r num">${(o.D.items || []).reduce((a, i) => a + (+i.shipped || 0), 0)}</td><td class="num">${o.std ? '<span class="muted">бие даасан</span>' : esc(o.job.no)}</td><td><span class="pill ${o.D.issued ? 'st-done' : 'st-new'}">${o.D.issued ? 'гаргасан ' + esc(o.D.issued) : 'ноорог'}</span></td></tr>`).join('') || '<tr><td colspan="8" class="muted">Packing list алга. Ажил бүртгэлгүй бол «+ Шинэ Packing list»-ээр шууд гаргана.</td></tr>'}
+    el.innerHTML = `<div class="dhead"><div><h2>Савлагааны жагсаалтын архив</h2><p class="muted">${L.length} баримт · ${L.filter(o => o.D.issued).length} гаргасан</p></div><span class="sp" style="flex:1"></span><button class="btn primary" id="dkNew2">+ Шинэ савлагааны жагсаалт</button></div>
+      <div class="jcard"><div class="tblwrap" style="border:0"><table class="dt"><thead><tr><th>Баримт №</th><th>Огноо</th><th>Хүлээн авагч</th><th>PO</th><th>Бараа</th><th class="r">Тоо</th><th>Ажил</th><th>Төлөв</th></tr></thead><tbody>
+      ${L.map(o => `<tr class="jrow" data-dk="${o.src.id}" style="cursor:pointer"><td class="num"><b>${esc(o.D.no)}</b></td><td class="num">${esc(o.D.date || '')}</td><td>${esc(o.D.to || '—')}</td><td class="num">${esc(o.D.po || '')}</td><td>${esc(((o.D.items || [])[0] || {}).desc || '')}${(o.D.items || []).length > 1 ? ` <span class="muted">+${o.D.items.length - 1}</span>` : ''}</td><td class="r num">${(o.D.items || []).reduce((a, i) => a + (+i.shipped || 0), 0)}</td><td class="num">${o.std ? '<span class="muted">бие даасан</span>' : esc(o.job.no)}</td><td><span class="pill ${o.D.issued ? 'st-done' : 'st-new'}">${o.D.issued ? 'гаргасан ' + esc(o.D.issued) : 'ноорог'}</span></td></tr>`).join('') || '<tr><td colspan="8" class="muted">Савлагааны жагсаалт алга. Ажил бүртгэлгүй бол «+ Шинэ савлагааны жагсаалт»-ээр шууд гаргана.</td></tr>'}
       </tbody></table></div></div>`;
     el.querySelector('#dkNew2').addEventListener('click', () => $('#dkNew').click());
     el.querySelectorAll('[data-dk]').forEach(r => r.addEventListener('click', () => { const j = findJob(r.dataset.dk); if (j) { setModule('jobs'); J.sel = j.id; J.sub = 'acc'; renderJobs(); return; } J.dsel = r.dataset.dk; renderDockSide(); renderJobMain(); }));
     return;
   }
-  el.innerHTML = `<div class="dhead"><div><h2>Packing list · DD ${esc(x.dock.no)}</h2><p class="muted">Ажилд бүртгэгдээгүй — бие даасан баримт</p></div><span class="sp" style="flex:1"></span><button class="btn ghost" id="dkBack">← Жагсаалт</button><button class="btn ghost" id="dkDel">Устгах</button></div>${dockCardHTML(x)}`;
+  el.innerHTML = `<div class="dhead"><div><h2>Савлагааны жагсаалт · DD ${esc(x.dock.no)}</h2><p class="muted">Ажилд бүртгэгдээгүй — бие даасан баримт</p></div><span class="sp" style="flex:1"></span><button class="btn ghost" id="dkBack">← Жагсаалт</button><button class="btn ghost" id="dkDel">Устгах</button></div>${dockCardHTML(x)}`;
   const DK = bindDockCard(el, x); DK.refresh();
   bindEd(el, DK.edMap, () => { save(); renderDockSide(); renderJobMain(); });
   el.querySelector('#dkBack').addEventListener('click', () => { J.dsel = null; renderDockSide(); renderJobMain(); });

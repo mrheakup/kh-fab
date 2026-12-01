@@ -2,7 +2,7 @@
    Built on the company's «Ажлын scope» workbook: 1. Мэдээлэл & хуваарь, 2. Зардал & хүчин, 3. Эрсдэл & тоног, 4. Акт & өөрчлөлт. */
 const COST_DEF = { rate: 22000, rateK: 1.2, equipPct: 5, scrapPct: 5, vat: 10, margin: 15 };
 const DEF_STAGES = [['Бэлтгэл ажил', 1, 3, 2, 8], ['Таслалт / Лазер зүсэлт', 2, 4, 1, 8], ['Угсралтын ажил', 3, 8, 3, 8], ['Гагнуурын ажил', 7, 6, 2, 8], ['Чанарын шалгалт (QC/NDT)', 11, 2, 1, 4], ['Цэвэрлэгээ будаг & Хүлээлгэж өгөлт', 13, 2, 2, 8]];
-const DEF_RISKS = [['Материал дутагдах', 'Нийлүүлэгч хоцрох', 2, 2, 'Нөөц материал урьдчилан захиалах', 'Менежер'], ['Гагнуурын гэмтэл', 'Чанаргүй гагнуур', 2, 3, 'NDT шалгалт, мэргэшсэн гагнуурч', 'QC'], ['Лазер машины эвдрэл', 'Техник доголдол', 2, 3, 'Урьдчилан засвар, нөөц lens', 'Техникч'], ['Ажилчдын осол', 'Аюулгүй байдлын зөрчил', 1, 3, 'PPE хэрэглэх, briefing', 'Хяналтын ахлах'], ['Хуваарийн хоцрогдол', 'Нэмэлт ажил', 2, 2, 'Буфер хоног нэмэх', 'Менежер'], ['Scope өөрчлөгдөх', 'Захиалагч хүсэлт', 2, 2, 'Change order бичих', 'Менежер'], ['Хүчдэл тасрах', 'ЦДАШ доголдол', 1, 2, 'UPS / backup эх үүсвэр', 'Техникч']];
+const DEF_RISKS = [['Материал дутагдах', 'Нийлүүлэгч хоцрох', 2, 2, 'Нөөц материал урьдчилан захиалах', 'Менежер'], ['Гагнуурын гэмтэл', 'Чанаргүй гагнуур', 2, 3, 'NDT шалгалт, мэргэшсэн гагнуурч', 'QC'], ['Лазер машины эвдрэл', 'Техник доголдол', 2, 3, 'Урьдчилан засвар, нөөц lens', 'Техникч'], ['Ажилчдын осол', 'Аюулгүй байдлын зөрчил', 1, 3, 'PPE хэрэглэх, briefing', 'Хяналтын ахлах'], ['Хуваарийн хоцрогдол', 'Нэмэлт ажил', 2, 2, 'Буфер хоног нэмэх', 'Менежер'], ['Хамрах хүрээ өөрчлөгдөх', 'Захиалагч хүсэлт', 2, 2, 'Change order бичих', 'Менежер'], ['Хүчдэл тасрах', 'ЦДАШ доголдол', 1, 2, 'UPS / backup эх үүсвэр', 'Техникч']];
 const DEF_EQUIP = [['Fiber Laser 15kW', 'Үндсэн', 1, 'ш', 'Цех', 'Ажиллагаатай', 'Таслалт'], ['MIG/MAG гагнуурын аппарат', 'Үндсэн', 2, 'ш', 'Цех', 'Ажиллагаатай', 'Гагнуур'], ['Angle grinder 125mm', 'Багаж', 4, 'ш', 'Цех', 'Ажиллагаатай', 'Гагнуур / угсралт'], ['Гүүрэн кран 16 тн', 'Туслах', 1, 'ш', 'Цех', 'Ажиллагаатай', 'Угсралт'], ['Forklift', 'Туслах', 1, 'ш', 'Цех', 'Ажиллагаатай', 'Бэлтгэл / угсралт'], ['NDT / Ultrasonic төхөөрөмж', 'Хяналт', 1, 'ш', 'QC', 'Ажиллагаатай', 'Чанарын шалгалт'], ['Хэмжих хэрэгсэл (штангенциркуль…)', 'Багаж', 1, 'иж', 'Цех', 'Ажиллагаатай', 'Бүх үе шат'], ['PPE (дуулга, нүдний хамгаалалт)', 'Хамгаалалт', 1, 'иж', 'Агуулах', 'Бэлэн', 'Бүх үе шат']];
 const DEF_CHECKS = [['Хэмжээс зурагтай тохирч байгаа эсэх', 'Зураг дээрхтэй тохирно'], ['Гагнуурын чанар (визуал)', 'Crack, porosity байхгүй'], ['NDT / Ultrasonic шалгалт', 'Тайлан бэлэн байна'], ['Гадаргуугийн чанар (будаг)', 'Spec-д нийцсэн'], ['Материалын үлдэгдэл буцаасан', 'Бүрэн буцаасан'], ['Ажлын талбай цэвэрлэсэн', 'Цэвэрхэн болсон'], ['Баримт бичгүүд бүрдсэн', 'Зураг, тайлан бэлэн']];
 const XCATS = [['mat', 'Материал'], ['cons', 'Consumable'], ['labor', 'Ажиллах хүч'], ['equip', 'Тоног, үйлчилгээ'], ['trans', 'Тээвэр'], ['other', 'Бусад']];
@@ -17,7 +17,7 @@ function jobStepDone(job, k) {
   if (k === 'prog') return !!(sc && sc.stages.length && sc.stages.every(s => +s.pct >= 100));
   if (k === 'acc') return !!((a && a.done) || (job.dock && job.dock.issued));
 }
-const JSTEP = [['main', 'Мэдээлэл', 'Захиалагч, хариуцагч, даалгавар, хавсралт'], ['quote', 'Үнийн санал', 'Материал, хүч, тоног, ашиг → захиалагчид'], ['make', 'Үйлдвэрлэл', 'Хуваарь · парт, зүсэлт · явц, зардал'], ['acc', 'Хүлээлгэх', 'Packing list, шошго, хүлээн авалтын акт']];
+const JSTEP = [['main', 'Мэдээлэл', 'Захиалагч, хариуцагч, даалгавар, хавсралт'], ['quote', 'Үнийн санал', 'Материал, хүч, тоног, ашиг → захиалагчид'], ['make', 'Үйлдвэрлэл', 'Хуваарь · парт, зүсэлт · явц, зардал'], ['acc', 'Хүлээлгэх', 'Савлагааны жагсаалт, шошго, хүлээн авалтын акт']];
 const MAKE = [['scope', 'Хуваарь, scope'], ['prod', 'Парт, зүсэлт'], ['prog', 'Явц, зардал']];
 const stepOf = sub => ['scope', 'prod', 'prog'].includes(sub) ? 'make' : (sub || 'main');
 /* one-line status per step, instead of ambiguous ✓ marks */
@@ -42,7 +42,7 @@ function jobNeeds(job) {
   if (ops.includes('buy') && st === 'new') N.push(['Материал, сэлбэг худалдан авах', null]);
   if (ops.includes('ndt') && ['cut', 'weld'].includes(st)) N.push(['NDT / шалгалтын тайлан', null]);
   if (!T.length && ['new', 'nest', 'cut'].includes(st) && job.owner) N.push(['Ажлыг даалгавар болгон хуваарилах (хэн юу хийх)', null]);
-  if (st === 'done' && !(job.dock && job.dock.issued)) N.push(['Packing list гаргах', 'acc']);
+  if (st === 'done' && !(job.dock && job.dock.issued)) N.push(['Савлагааны жагсаалт гаргах', 'acc']);
   if (st === 'given' && !(job.acc && job.acc.done)) N.push(['Хүлээн авалтын акт', 'acc']);
   const dl = daysLeft(job.due); if (dl != null && dl < 0 && !['done', 'given'].includes(st)) N.unshift([`Хугацаа ${-dl} хоног хэтэрсэн!`, null, 'bad']);
   return { N, T };
@@ -201,7 +201,7 @@ function bindFields(root, obj, keys, after) {
 /* ---------- sub-tab bar ---------- */
 function jobSubBar(job) {
   if (job.kind === 'quote') return `<nav class="rtabs jsub stepper qbar"><span class="pill qst-${job.qst || 'draft'}" style="align-self:center">ҮНИЙН САНАЛ</span><label class="mono" style="align-self:center;display:flex;gap:6px;align-items:center">№<input id="qb_no" class="inp mono" value="${esc(job.quote.no || job.no)}" placeholder="SQ1756" title="Үнийн саналын дугаар — өөрөө оруулна" style="width:120px"></label>
-    <span class="seg qtabs" style="align-self:center"><button data-jsub="quote" class="${J.sub !== 'scope' ? 'on' : ''}">Үнийн санал</button><button data-jsub="scope" class="${J.sub === 'scope' ? 'on' : ''}" title="Ажлын scope, хуваарь, Gantt — ажил болгохоос өмнө ч гаргаж болно">Scope</button></span>
+    <span class="seg qtabs" style="align-self:center"><button data-jsub="quote" class="${J.sub !== 'scope' ? 'on' : ''}">Үнийн санал</button><button data-jsub="scope" class="${J.sub === 'scope' ? 'on' : ''}" title="Ажлын хамрах хүрээ, хуваарь, Гант — ажил болгохоос өмнө ч гаргаж болно">Хамрах хүрээ</button></span>
     <input id="qb_cust" class="inp" list="dl-org" placeholder="Захиалагч (байгууллага)" value="${esc(job.customer)}" style="flex:1 1 200px;min-width:0">
     <input id="qb_title" class="inp" placeholder="Ажлын нэр" value="${esc(job.title)}" style="flex:1 1 200px;min-width:0">
     <select id="qb_owner" class="inp" style="width:auto;max-width:200px" title="Үнийн санал хариуцагч">${peopleOpts(job.owner, '— хариуцагч —')}</select>
@@ -241,7 +241,7 @@ const docNm = l => (window.__docEn || LANG === 'en') && l.en ? l.en : l.name;
 async function jobDocOut(job, id, mode) {
   const en = ['quote', 'cost'].includes(id) && qDocLang() === 'en';
   if (en) { const EB = { quote: [quoteDoc, 'Quotation breakdown'], cost: [costDoc, 'Internal costing'] }[id]; window.__docEn = true; try { await docOut(mode, () => EB[0](job), `${job.no} ${EB[1]}`); } finally { window.__docEn = false; } if (mode === 'pdf') jobLog(`${EB[1]} PDF (EN) гаргасан`, job); return; }
-  const B = { scope: [scopeDoc, 'Scope_хуваарь'], quote: [quoteDoc, 'Үнийн_санал'], cost: [costDoc, 'Зардлын_тооцоо'], prog: [progDoc, 'Явцын_тайлан'], acc: [accDoc, 'Хүлээн_авалтын_акт'] }[id];
+  const B = { scope: [scopeDoc, 'Хамрах_хүрээ_хуваарь'], quote: [quoteDoc, 'Үнийн_санал'], cost: [costDoc, 'Зардлын_тооцоо'], prog: [progDoc, 'Явцын_тайлан'], acc: [accDoc, 'Хүлээн_авалтын_акт'] }[id];
   if (!B) return; docOut(mode, () => B[0](job), `${job.no}_${B[1]}`); if (mode === 'pdf') jobLog(`${B[1].replace(/_/g, ' ')} PDF гаргасан`, job);
 }
 
@@ -259,7 +259,7 @@ function renderScope(el, job) {
   if (!job.parent && stagesBlank(job.scope) && (job.ops || []).length) { stagesAuto(job); toast('⚡ Үе шатууд ажлын төрлөөс автоматаар бөглөгдлөө', 4000); }
   const sc = job.scope, P = progCalc(job);
   el.innerHTML = `${job._sc ? scStdBar(job) : jobSubBar(job)}
-    <div class="exports">${outBtns('scope', 'Scope')}<span class="outb"><button class="btn" data-gantt="pdf">📊 Gantt PDF</button><button class="btn ghost" data-gantt="print" title="Gantt хуваарийг хэвтээ хуудсанд хэвлэх">🖨 Gantt</button></span></div>
+    <div class="exports">${outBtns('scope', 'Хамрах хүрээ')}<span class="outb"><button class="btn" data-gantt="pdf">📊 Гант PDF</button><button class="btn ghost" data-gantt="print" title="Гант хуваарийг хэвтээ хуудсанд хэвлэх">🖨 Гант</button></span></div>
     <div class="jcard"><div class="bcard-h">Мэдээлэл</div><div class="jbody"><div class="jgrid">
       <label class="fld">Төслийн нэр<input id="sc_title" value="${esc(job.title)}"></label>
       <label class="fld">Захиалагч<input id="sc_customer" value="${esc(job.customer)}"></label>
@@ -268,7 +268,7 @@ function renderScope(el, job) {
     </div></div></div>
     <div class="jcard"><div class="bcard-h">Хамрах хүрээ</div><div class="jbody">
       ${fldIn('sc_desc', 'Ажлын тайлбар', sc.desc, { area: 1, rows: 3 })}
-      <div class="jgrid">${fldIn('sc_incl', 'Scope-д орох', sc.incl, { area: 1, rows: 3 })}${fldIn('sc_excl', 'Scope-д ОРОХГҮЙ', sc.excl, { area: 1, rows: 3 })}</div>
+      <div class="jgrid">${fldIn('sc_incl', 'Хамрах хүрээнд орох', sc.incl, { area: 1, rows: 3 })}${fldIn('sc_excl', 'Хамрах хүрээнд ОРОХГҮЙ', sc.excl, { area: 1, rows: 3 })}</div>
     </div></div>
     <div class="jcard"><div class="bcard-h">Үе шат — хуваарь <span class="sp"></span><span class="muted" style="font-weight:400;font-size:12px">Хүн × цаг нь үнийн саналын ажиллах хүчний зардал болно</span></div><div class="jbody">
       ${stagePickHTML(job)}${edTable('st', stageCols(), sc.stages)}
@@ -342,8 +342,8 @@ function renderJQuote(el, job) {
     </div></div>
     <div class="jcard"><div class="bcard-h">E. Бусад зардал</div><div class="jbody">${edTable('qo', LINE_COLS, q.other, { foot: sumRow('Бусад зардлын дүн', c.other) })}</div></div>
     <div class="jcard"><div class="bcard-h">Нийт зардлын дүгнэлт <span class="sp"></span>${job.parent ? (c.locked ? `<span class="pill st-done" title="Үндсэн саналын мөрийн үнэ түгжигдсэн">🔒 нэгж үнэ ${money(c.net)} ₮</span>` : '') : `<label class="check" style="font-weight:500;font-size:13px" title="Захиалагчид өгсөн дүн хэвээр үлдэнэ; материал, consumable, хүч нэмэхэд зөвхөн ашиг өөрчлөгдөнө"><input type="checkbox" id="q_lock"${q.lock ? ' checked' : ''}><span>🔒 Саналын дүнг түгжих</span></label>`}</div><div class="jbody">
-      ${c.locked ? `<div class="lockbar"><div><small>Саналын дүн (түгжсэн)</small><b>${money(c.net)} ₮</b></div><div><small>Өртөг (оруулсан зардал)</small><b>${money(c.cost)} ₮</b></div><div><small>Ашиг</small><b class="${c.profit < 0 ? 'late' : ''}">${money(c.profit)} ₮</b></div><div><small>Margin</small><b class="${c.profit < 0 ? 'late' : ''}">${c.cost ? nf(c.marginPct, 1) + '%' : '—'}</b></div></div><p class="note">Зардал нэмэх, хасахад дээрх саналын дүн өөрчлөгдөхгүй — ашиг, margin, задаргааны мөр бүрийн үнэ (ашиг шингэсэн) өөрчлөгдөнө.${c.cost ? '' : ' Одоогоор зардал оруулаагүй тул ашиг = 100%.'}</p>` : ''}
-      <div class="jgrid">${c.locked ? '<div class="fld">Margin<div class="note" style="padding:6px 0">🔒 түгжсэн дүнгээс автоматаар бодогдоно</div></div>' : ''}${c.locked ? '' : fldIn('q_mall', 'Бүх ангилалд нэг margin, %', (() => { const v = MCATS.map(([k]) => +(q.mc || {})[k] || 0); return v.every(x => Math.abs(x - v[0]) < 1e-9) ? +v[0].toFixed(2) : ''; })(), { num: 1, ph: 'ангилал бүрт өөр' })}${fldIn('q_fixed', c.linesSum > 0 ? 'Шууд дүн — мөрүүдийн үнэ орсон тул ашиглагдахгүй' : 'Эсвэл саналын дүнг шууд оруулах (НӨАТ-гүй), ₮', c.linesSum > 0 ? '' : q.fixedNet || '', { num: 1, ph: c.linesSum > 0 ? 'мөрүүдийн нийлбэр ' + money(c.linesSum) : '0 = margin-аар' })}${fldIn('q_vat', 'НӨАТ, %', q.vat, { num: 1 })}
+      ${c.locked ? `<div class="lockbar"><div><small>Саналын дүн (түгжсэн)</small><b>${money(c.net)} ₮</b></div><div><small>Өртөг (оруулсан зардал)</small><b>${money(c.cost)} ₮</b></div><div><small>Ашиг</small><b class="${c.profit < 0 ? 'late' : ''}">${money(c.profit)} ₮</b></div><div><small>Ашгийн %</small><b class="${c.profit < 0 ? 'late' : ''}">${c.cost ? nf(c.marginPct, 1) + '%' : '—'}</b></div></div><p class="note">Зардал нэмэх, хасахад дээрх саналын дүн өөрчлөгдөхгүй — ашиг, margin, задаргааны мөр бүрийн үнэ (ашиг шингэсэн) өөрчлөгдөнө.${c.cost ? '' : ' Одоогоор зардал оруулаагүй тул ашиг = 100%.'}</p>` : ''}
+      <div class="jgrid">${c.locked ? '<div class="fld">Ашгийн %<div class="note" style="padding:6px 0">🔒 түгжсэн дүнгээс автоматаар бодогдоно</div></div>' : ''}${c.locked ? '' : fldIn('q_mall', 'Бүх ангилалд нэг margin, %', (() => { const v = MCATS.map(([k]) => +(q.mc || {})[k] || 0); return v.every(x => Math.abs(x - v[0]) < 1e-9) ? +v[0].toFixed(2) : ''; })(), { num: 1, ph: 'ангилал бүрт өөр' })}${fldIn('q_fixed', c.linesSum > 0 ? 'Шууд дүн — мөрүүдийн үнэ орсон тул ашиглагдахгүй' : 'Эсвэл саналын дүнг шууд оруулах (НӨАТ-гүй), ₮', c.linesSum > 0 ? '' : q.fixedNet || '', { num: 1, ph: c.linesSum > 0 ? 'мөрүүдийн нийлбэр ' + money(c.linesSum) : '0 = margin-аар' })}${fldIn('q_vat', 'НӨАТ, %', q.vat, { num: 1 })}
       <label class="check" style="align-self:end"><input type="checkbox" id="q_spread"${q.spread ? ' checked' : ''}><span>Ашгийг мөр бүрийн үнэд шингээх (захиалагчид өртөг харагдахгүй)</span></label></div>
       <p class="note">Margin = ашиг ÷ үнийн санал. 20% тавибал саналын 20% нь ашиг болно (өртөг ÷ 0.8).</p>
       <div class="tblwrap"><table class="dt mtab"><thead><tr><th>Зардлын ангилал</th><th class="r">Өртөг, ₮</th><th class="r">Margin, %</th><th class="r">Үнэ (НӨАТ-гүй), ₮</th><th class="r">Ашиг, ₮</th></tr></thead><tbody>
@@ -479,12 +479,12 @@ async function scopeDoc(job) {
   D.kv(docHeadKV(job).concat([['Ажлын байршил', sc.location || '—'], ['Хугацаа', job.due || '—']]), 2);
   D.h2('Хамрах хүрээ');
   if (sc.desc) D.para(sc.desc);
-  D.table([{ t: 'Scope-д орох', w: 0 }, { t: 'Scope-д ОРОХГҮЙ', w: 0 }], [[sc.incl || '—', sc.excl || '—']], { zebra: false });
+  D.table([{ t: 'Хамрах хүрээнд орох', w: 0 }, { t: 'Хамрах хүрээнд ОРОХГҮЙ', w: 0 }], [[sc.incl || '—', sc.excl || '—']], { zebra: false });
   D.h2('Үе шат — хуваарь');
   D.table([{ t: '№', w: 8, m: 1 }, { t: 'Үе шатны нэр' }, { t: 'Эхлэх', w: 24, m: 1 }, { t: 'Дуусах', w: 24, m: 1 }, { t: 'Хоног', w: 14, a: 'r', m: 1 }, { t: 'Хүн', w: 12, a: 'r', m: 1 }, { t: 'Нийт цаг', w: 18, a: 'r', m: 1 }],
     sc.stages.map((s, i) => [i + 1, s.name, sc.start ? addDays(sc.start, (+s.start || 1) - 1) : `${s.start}-р хоног`, sc.start ? addDays(sc.start, (+s.start || 1) + (+s.dur || 1) - 2) : '', s.dur, s.people, nf(c.labor[i].h, 0)]));
   ganttDoc(D, job, null);
-  { const Wr = jobWeldRows(job); if (Wr.rows.length) { D.h2('Гагнуур · урьдчилан халаалт', WELD_PROC.find(p => p[0] === Wr.W.proc)[1]); D.table([{ t: 'Материал' }, { t: 'Ангилал', w: 34 }, { t: 'Зузаан, мм', w: 18, a: 'r', m: 1 }, { t: 'Халаалт min', w: 22, a: 'r', m: 1 }, { t: 'Interpass max', w: 22, a: 'r', m: 1 }, { t: 'Эх үүсвэр', w: 34 }], Wr.rows.map(r => ({ cells: [r.mat, r.grade, r.t, phTxt(r), r.max ? r.max + ' °C' : '—', r.std], fill: r.min ? '#fff1e6' : null }))); D.para(Wr.max ? `Урьдчилан халаалт ${Wr.max} °C-аас багагүй; гагнуурын тэнхлэгээс хоёр тийш зузаанаас багагүй, 75 мм-ээс багагүй зайд. Батлагдсан WPS-ийг мөрдөнө.` : 'Урьдчилан халаалт шаардлагагүй (металл 0 °C-аас хүйтэн бол 20 °C хүртэл халаана).', { size: 2.7, color: DC.ink2 }); } }
+  { const Wr = jobWeldRows(job); if (Wr.rows.length) { D.h2('Гагнуур · урьдчилан халаалт', WELD_PROC.find(p => p[0] === Wr.W.proc)[1]); D.table([{ t: 'Материал' }, { t: 'Ангилал', w: 34 }, { t: 'Зузаан, мм', w: 18, a: 'r', m: 1 }, { t: 'Халаалт min', w: 22, a: 'r', m: 1 }, { t: 'Давхарга хоорондын max', w: 22, a: 'r', m: 1 }, { t: 'Эх үүсвэр', w: 34 }], Wr.rows.map(r => ({ cells: [r.mat, r.grade, r.t, phTxt(r), r.max ? r.max + ' °C' : '—', r.std], fill: r.min ? '#fff1e6' : null }))); D.para(Wr.max ? `Урьдчилан халаалт ${Wr.max} °C-аас багагүй; гагнуурын тэнхлэгээс хоёр тийш зузаанаас багагүй, 75 мм-ээс багагүй зайд. Батлагдсан WPS-ийг мөрдөнө.` : 'Урьдчилан халаалт шаардлагагүй (металл 0 °C-аас хүйтэн бол 20 °C хүртэл халаана).', { size: 2.7, color: DC.ink2 }); } }
   D.h2('Эрсдэлийн бүртгэл', '1 = бага · 2 = дунд · 3 = өндөр');
   D.table([{ t: '№', w: 8, m: 1 }, { t: 'Эрсдэл' }, { t: 'Шалтгаан' }, { t: 'Магадлал', w: 16, a: 'c', m: 1 }, { t: 'Нөлөө', w: 14, a: 'c', m: 1 }, { t: 'Оноо', w: 12, a: 'c', m: 1 }, { t: 'Урьдчилан сэргийлэх' }, { t: 'Хариуцах', w: 26 }],
     sc.risks.filter(r => r.d).map((r, i) => { const s = (+r.p || 0) * (+r.i || 0); return { cells: [i + 1, r.d, r.cause, r.p, r.i, s, r.prev, r.owner], fill: s >= 6 ? '#fde7e7' : null }; }));

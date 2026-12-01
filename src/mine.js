@@ -1,7 +1,7 @@
-/* ================= Миний TODO ба тэмдэглэл — хувийн, зөвхөн энэ компьютерт (синк хийгдэхгүй) =================
+/* ================= Миний хийх ажил ба тэмдэглэл — хувийн, зөвхөн энэ компьютерт (синк хийгдэхгүй) =================
    Хадгалалт: localStorage 'kh-mine' (Electron-ий хэрэглэгчийн фолдерт байнга хадгалагдана). Нүүр хуудас болон навбарын «Миний жагсаалт» самбарт. */
 const MINE = (() => { let m = {}; try { m = JSON.parse(localStorage.getItem('kh-mine') || '{}'); } catch (e) { } return Object.assign({ todos: [], notes: [], f: 'today', nq: '' }, m); })();
-const mineSave = () => { try { localStorage.setItem('kh-mine', JSON.stringify(MINE)); } catch (e) { toast('⚠ TODO хадгалж чадсангүй'); } mineBadge(); };
+const mineSave = () => { try { localStorage.setItem('kh-mine', JSON.stringify(MINE)); } catch (e) { toast('⚠ Хийх ажлыг хадгалж чадсангүй'); } mineBadge(); };
 const NOTE_C = [['#fff7d6', 'Шар'], ['#e3f2ff', 'Цэнхэр'], ['#e6f6ec', 'Ногоон'], ['#fde8ec', 'Ягаан'], ['#f1eaf0', 'Нил'], ['#ffffff', 'Цагаан']];
 const tdState = t => t.done ? 'done' : t.due && t.due < today() ? 'late' : t.due === today() ? 'today' : t.due && t.due <= addDays(today(), 7) ? 'week' : 'later';
 const tdSort = (a, b) => (a.done - b.done) || ((b.star ? 1 : 0) - (a.star ? 1 : 0)) || String(a.due || '9999').localeCompare(String(b.due || '9999')) || (a.ord || 0) - (b.ord || 0);
@@ -36,7 +36,7 @@ function mineTodoHTML(opt = {}) {
       <button class="td-del" data-tdx="del" title="Устгах">×</button></div>`; };
   const tabs = [['today', 'Өнөөдөр', mineTodos('today').length], ['week', '7 хоног', mineTodos('week').length], ['all', 'Бүгд', open.length], ['done', 'Дууссан', all.length - open.length]];
   return `<div class="mine-todo">
-    <div class="td-head"><h3>Миний TODO</h3><span class="td-stat">${open.length} нээлттэй${late ? ` · <b class="bad">${late} хэтэрсэн</b>` : ''} · 7 хоногт ${doneWk} дууссан</span></div>
+    <div class="td-head"><h3>Миний хийх ажил</h3><span class="td-stat">${open.length} нээлттэй${late ? ` · <b class="bad">${late} хэтэрсэн</b>` : ''} · 7 хоногт ${doneWk} дууссан</span></div>
     <div class="td-prog"><i style="width:${all.length ? Math.round((all.length - open.length) / all.length * 100) : 0}%"></i></div>
     <form class="td-add" data-tdadd="1"><input name="t" placeholder="Шинэ ажил… (Enter) — «!» чухал, «маргааш», «+3»" autocomplete="off"><input name="d" type="date" title="Хугацаа"><select name="j" title="Ажилтай холбох"><option value="">Ажилгүй</option>${jobOpts.map(j => `<option value="${j.id}">${esc(j.no)} · ${esc(String(j.title || '').slice(0, 28))}</option>`).join('')}</select><button class="btn primary sm">+</button></form>
     <div class="td-tabs">${tabs.map(([k, n, c]) => `<button data-tdf="${k}" class="${f === k ? 'on' : ''}">${n}<span>${c}</span></button>`).join('')}</div>
@@ -48,7 +48,7 @@ function mineNotesHTML() {
   const q = lc(MINE.nq || ''), N = MINE.notes.filter(n => !q || lc(n.txt).includes(q)).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || String(b.upd || '').localeCompare(String(a.upd || '')));
   return `<div class="mine-notes"><div class="td-head"><h3>Тэмдэглэл</h3><span class="td-stat">${MINE.notes.length}</span><span class="sp"></span><input class="nt-q" placeholder="Хайх…" value="${esc(MINE.nq || '')}"><button class="btn sm" data-ntadd="1">+ Тэмдэглэл</button></div>
     <div class="nt-grid">${N.length ? N.map(n => `<div class="nt-card${n.pin ? ' pin' : ''}" data-nt="${n.id}" style="--nc:${n.c || '#fff7d6'}"><textarea data-ntx="txt" placeholder="Бичих…" rows="3">${esc(n.txt)}</textarea>
-      <div class="nt-ft"><span class="nt-c">${NOTE_C.map(([c, nm]) => `<button data-ntx="c" data-c="${c}" title="${nm}" style="background:${c}"${(n.c || '#fff7d6') === c ? ' class="on"' : ''}></button>`).join('')}</span><span class="sp"></span><span class="nt-d">${esc(String(n.upd || '').slice(5, 16).replace('T', ' '))}</span><button data-ntx="todo" title="TODO болгох">☐→</button><button data-ntx="pin" title="Дээр бэхлэх" class="${n.pin ? 'on' : ''}">📌</button><button data-ntx="del" title="Устгах">×</button></div></div>`).join('') : '<div class="td-empty">Санаа, утасны дугаар, хэмжээ… юу ч хамаагүй бичээд хадгал.</div>'}</div></div>`;
+      <div class="nt-ft"><span class="nt-c">${NOTE_C.map(([c, nm]) => `<button data-ntx="c" data-c="${c}" title="${nm}" style="background:${c}"${(n.c || '#fff7d6') === c ? ' class="on"' : ''}></button>`).join('')}</span><span class="sp"></span><span class="nt-d">${esc(String(n.upd || '').slice(5, 16).replace('T', ' '))}</span><button data-ntx="todo" title="Хийх ажил болгох">☐→</button><button data-ntx="pin" title="Дээр бэхлэх" class="${n.pin ? 'on' : ''}">📌</button><button data-ntx="del" title="Устгах">×</button></div></div>`).join('') : '<div class="td-empty">Санаа, утасны дугаар, хэмжээ… юу ч хамаагүй бичээд хадгал.</div>'}</div></div>`;
 }
 const autoH = ta => { ta.style.height = 'auto'; ta.style.height = Math.min(320, ta.scrollHeight + 2) + 'px'; };
 function mineBind(el, rerender) {
@@ -74,7 +74,7 @@ function mineBind(el, rerender) {
     c.querySelectorAll('button[data-ntx]').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
     c.querySelectorAll('button[data-ntx]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.ntx;
       if (k === 'c') n.c = b.dataset.c; else if (k === 'pin') n.pin = !n.pin; else if (k === 'del') { if (n.txt.trim() && !confirm('Тэмдэглэлийг устгах уу?')) return; MINE.notes = MINE.notes.filter(x => x !== n); }
-      else if (k === 'todo') { const lines = n.txt.split('\n').map(s => s.replace(/^\s*[-*•☐\d.)]+\s*/, '').trim()).filter(Boolean); if (!lines.length) return; lines.reverse().forEach(s => mineAdd(s)); toast(`${lines.length} мөр TODO болов`); }
+      else if (k === 'todo') { const lines = n.txt.split('\n').map(s => s.replace(/^\s*[-*•☐\d.)]+\s*/, '').trim()).filter(Boolean); if (!lines.length) return; lines.reverse().forEach(s => mineAdd(s)); toast(`${lines.length} мөр хийх ажил болов`); }
       mineSave(); rerender(); })); });
 }
 /* ---------- drawer reachable from every page (navbar button) ---------- */
@@ -86,4 +86,4 @@ function mineDrawer(open) {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#mineDrawer') && !e.target.closest('.td-edit')) mineDrawer(false); if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'T' || e.key === 't')) { e.preventDefault(); mineDrawer(); } });
 /* startup reminder — once a day */
-setTimeout(() => { try { const k = 'kh-mine-rem'; if (localStorage.getItem(k) === today()) return; const l = MINE.todos.filter(t => !t.done && t.due && t.due < today()).length, d = MINE.todos.filter(t => !t.done && t.due === today()).length; if (l || d) { toast(`📝 Өнөөдөр ${d} TODO${l ? `, ${l} хугацаа хэтэрсэн` : ''} — Ctrl+Shift+T`, 7000); localStorage.setItem(k, today()); } } catch (e) { } }, 4000);
+setTimeout(() => { try { const k = 'kh-mine-rem'; if (localStorage.getItem(k) === today()) return; const l = MINE.todos.filter(t => !t.done && t.due && t.due < today()).length, d = MINE.todos.filter(t => !t.done && t.due === today()).length; if (l || d) { toast(`📝 Өнөөдөр ${d} хийх ажил${l ? `, ${l} хугацаа хэтэрсэн` : ''} — Ctrl+Shift+T`, 7000); localStorage.setItem(k, today()); } } catch (e) { } }, 4000);

@@ -9,16 +9,16 @@ function newStdScope() {
   jx(x); x.scope.start = today(); stdScopes().unshift(x); save(); return x;
 }
 function scStdBar(job) {
-  return `<div class="dhead"><div><h2>Scope · ${esc(job.no)}</h2><p class="muted">Үнийн саналгүй, бие даасан scope${job.customer ? ' · ' + esc(job.customer) : ''}</p></div><span class="sp" style="flex:1"></span>
+  return `<div class="dhead"><div><h2>Хамрах хүрээ · ${esc(job.no)}</h2><p class="muted">Үнийн саналгүй, бие даасан scope${job.customer ? ' · ' + esc(job.customer) : ''}</p></div><span class="sp" style="flex:1"></span>
     <button class="btn ghost" id="scBack">← Жагсаалт</button><button class="btn ghost" id="scDup">⧉ Хуулбар</button><button class="btn" id="scToJob" title="Энэ scope-оор шинэ ажил үүсгэнэ (KH дугаартай) — scope бүхэлдээ шилжинэ">✓ Ажил болгох</button><button class="btn ghost" id="scDel">Устгах</button></div>`;
 }
 function renderScopeSide() {
   const box = $('#scList'); if (!box) return; const q = lc(($('#scSearch') || {}).value || '');
   const own = stdScopes().filter(x => !q || lc([x.no, x.title, x.customer].join(' ')).includes(q));
   const jobsW = (S.jobs || []).filter(j => !j.parent && j.scope && (j.scope.desc || j.scope.contract) && (!q || lc([j.no, j.title, j.customer].join(' ')).includes(q)));
-  box.innerHTML = (own.length ? '<div class="fmorg">Бие даасан scope</div>' : '') + own.map(x => `<div class="bitem fmi${SCV.sel === x.id && J.tab === 'scopes' ? ' on' : ''}" data-sc="${x.id}"><div style="min-width:0"><div class="t"><span class="mono">${esc(x.no)}</span> ${esc(x.title || '—')}</div><div class="m">${esc(x.customer || '')} · ${esc(x.created)}</div></div></div>`).join('')
+  box.innerHTML = (own.length ? '<div class="fmorg">Бие даасан хамрах хүрээ</div>' : '') + own.map(x => `<div class="bitem fmi${SCV.sel === x.id && J.tab === 'scopes' ? ' on' : ''}" data-sc="${x.id}"><div style="min-width:0"><div class="t"><span class="mono">${esc(x.no)}</span> ${esc(x.title || '—')}</div><div class="m">${esc(x.customer || '')} · ${esc(x.created)}</div></div></div>`).join('')
     + (jobsW.length ? '<div class="fmorg">Ажлын scope</div>' : '') + jobsW.map(j => `<div class="bitem fmi" data-scj="${j.id}"><div style="min-width:0"><div class="t"><span class="mono">${esc(j.no)}</span> ${esc(j.title || '—')}</div><div class="m">${esc(j.customer || '')}${isQ(j) ? ' · үнийн санал' : ''}</div></div></div>`).join('')
-    || '<p class="note">Scope алга. «+ Шинэ Scope» дарж үнийн саналгүйгээр шууд бичнэ.</p>';
+    || '<p class="note">Хамрах хүрээ алга. «+ Шинэ хамрах хүрээ» дарж үнийн саналгүйгээр шууд бичнэ.</p>';
 }
 (() => {
   const n = $('#scNew'); if (n) n.addEventListener('click', () => { const x = newStdScope(); SCV.sel = x.id; renderScopeSide(); renderJobMain(); setTimeout(() => { const i = $('#sc_title'); if (i) i.focus(); }, 60); });
@@ -33,9 +33,9 @@ function renderScopeTab(el) {
   const x = stdScopes().find(o => o.id === SCV.sel);
   if (!x) {
     const L = stdScopes();
-    el.innerHTML = `<div class="dhead"><div><h2>Scope — ажлын хамрах хүрээ</h2><p class="muted">Үнийн саналгүйгээр шууд scope, хуваарь, Gantt гаргана. Дараа нь «Ажил болгох» боломжтой.</p></div><span class="sp" style="flex:1"></span><button class="btn primary" id="scNew2">+ Шинэ Scope</button></div>
+    el.innerHTML = `<div class="dhead"><div><h2>Ажлын хамрах хүрээ</h2><p class="muted">Үнийн саналгүйгээр шууд хамрах хүрээ, хуваарь, Гант гаргана. Дараа нь «Ажил болгох» боломжтой.</p></div><span class="sp" style="flex:1"></span><button class="btn primary" id="scNew2">+ Шинэ хамрах хүрээ</button></div>
       <div class="jcard"><div class="tblwrap" style="border:0"><table class="dt"><thead><tr><th>№</th><th>Төсөл</th><th>Захиалагч</th><th>Эхлэх</th><th class="r">Үе шат</th><th>Үүсгэсэн</th></tr></thead><tbody>
-      ${L.map(o => `<tr class="jrow" data-sc="${o.id}" style="cursor:pointer"><td class="num"><b>${esc(o.no)}</b></td><td>${esc(o.title || '—')}</td><td>${esc(o.customer || '')}</td><td class="num">${esc(o.scope.start || '')}</td><td class="r num">${o.scope.stages.length}</td><td class="num">${esc(o.created)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Бие даасан scope алга</td></tr>'}
+      ${L.map(o => `<tr class="jrow" data-sc="${o.id}" style="cursor:pointer"><td class="num"><b>${esc(o.no)}</b></td><td>${esc(o.title || '—')}</td><td>${esc(o.customer || '')}</td><td class="num">${esc(o.scope.start || '')}</td><td class="r num">${o.scope.stages.length}</td><td class="num">${esc(o.created)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Бие даасан хамрах хүрээ алга</td></tr>'}
       </tbody></table></div></div>`;
     el.querySelector('#scNew2').addEventListener('click', () => $('#scNew').click());
     el.querySelectorAll('[data-sc]').forEach(r => r.addEventListener('click', () => { SCV.sel = r.dataset.sc; renderScopeSide(); renderJobMain(); }));
@@ -47,10 +47,10 @@ function renderScopeTab(el) {
   el.querySelector('#scDel').addEventListener('click', () => { if (!confirm(`${x.no}-г устгах уу?`)) return; S.scopes = stdScopes().filter(o => o !== x); SCV.sel = null; save(); renderScopeSide(); renderJobMain(); });
   el.querySelector('#scDup').addEventListener('click', () => { const c = JSON.parse(JSON.stringify(x)); S.scopeSeq = (+S.scopeSeq || 0) + 1; Object.assign(c, { id: uid(), no: 'SC-' + String(S.scopeSeq).padStart(4, '0'), created: today(), log: [] }); c.scope.stages.forEach(s => s.pct = 0); stdScopes().unshift(c); SCV.sel = c.id; save(); renderScopeSide(); renderJobMain(); toast('⧉ ' + c.no + ' үүслээ'); });
   el.querySelector('#scToJob').addEventListener('click', () => {
-    if (!confirm(`${x.no}-оор шинэ ажил үүсгэх үү? Scope бүхэлдээ ажилд шилжинэ.`)) return;
+    if (!confirm(`${x.no}-оор шинэ ажил үүсгэх үү? Хамрах хүрээ бүхэлдээ ажилд шилжинэ.`)) return;
     const { no: jno, short } = nextJobNo();
     const j = JSON.parse(JSON.stringify(x)); delete j._std; delete j._sc; Object.assign(j, { id: uid(), no: jno, short, owner: S.me || '', created: today() });
-    S.jobs.unshift(j); jobLog(`Scope ${x.no}-оос ажил үүсгэсэн`, j); S.scopes = stdScopes().filter(o => o !== x); SCV.sel = null; save();
+    S.jobs.unshift(j); jobLog(`Хамрах хүрээ ${x.no}-оос ажил үүсгэсэн`, j); S.scopes = stdScopes().filter(o => o !== x); SCV.sel = null; save();
     setModule('jobs'); J.sel = j.id; J.sub = 'scope'; J.mk = 'scope'; renderJobs(); toast('Ажил боллоо: ' + j.no);
   });
 }

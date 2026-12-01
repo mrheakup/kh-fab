@@ -63,16 +63,16 @@ function onlFxHTML() {
   return `<div class="fx-card"><div class="wx-h"><b>Валютын ханш</b><small>1 нэгж = ₮</small></div>
     <div class="fx-l">${FX_L.map(([k, fl, n]) => { const v = fxMnt(f.r, k), pv = p && fxMnt(p, k), dd = pv ? (v - pv) / pv * 100 : 0; return `<div class="fx-r"><span class="fl">${fl}</span><span class="n"><b>${k}</b><small>${n}</small></span><b class="v">${v == null ? '—' : nf(v, v < 10 ? 2 : 1)}</b><span class="dd ${dd > .05 ? 'up' : dd < -.05 ? 'dn' : ''}">${pv ? (dd >= 0 ? '▲' : '▼') + ' ' + nf(Math.abs(dd), 2) + '%' : ''}</span></div>`; }).join('')}</div>
     <div class="fx-cv"><input type="number" id="fxA" value="${cv.a}" step="any"><select id="fxC">${FX_L.map(([k]) => `<option${k === cv.c ? ' selected' : ''}>${k}</option>`).join('')}</select><span>=</span><b id="fxR">${money((fxMnt(f.r, cv.c) || 0) * cv.a)} ₮</b></div>
-    <div class="wx-src">Rates by Exchange Rate API · ${esc(String(f.upd).slice(5, 16))} · Монголбанкны албан ханшаас бага зэрэг зөрж болно</div></div>`;
+    <div class="wx-src">Ханш: Exchange Rate API · ${esc(String(f.upd).slice(5, 16))} · Монголбанкны албан ханшаас бага зэрэг зөрж болно</div></div>`;
 }
 /* daily goal ring (today's TODOs) + this week's streak */
 function onlGoalHTML() {
   const T = typeof MINE !== 'undefined' ? MINE.todos : [], td = today(), due = T.filter(t => (t.due && t.due <= td && (!t.done || (t.doneAt || '').slice(0, 10) === td)) || (t.done && (t.doneAt || '').slice(0, 10) === td)), done = due.filter(t => t.done).length, tot = Math.max(due.length, 1), p = due.length ? done / tot : 0;
   const mon = (() => { const d = new Date(td + 'T00:00:00Z'), w = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - w); return d.toISOString().slice(0, 10); })();
   const wk = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = addDays(mon, i), n = T.filter(t => t.done && (t.doneAt || '').slice(0, 10) === d).length; return [d, n]; }), R = 34, L = 2 * Math.PI * R;
-  return `<div class="goal-card"><div class="wx-h"><b>Өнөөдрийн зорилт</b><small>${done} / ${due.length} TODO</small></div>
+  return `<div class="goal-card"><div class="wx-h"><b>Өнөөдрийн зорилт</b><small>${done} / ${due.length} хийх ажил</small></div>
     <div class="goal-b"><svg viewBox="0 0 84 84" class="goal-r"><circle cx="42" cy="42" r="${R}" fill="none" stroke="var(--line-2)" stroke-width="8"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${L * p} ${L}" transform="rotate(-90 42 42)" class="dn"/><text x="42" y="40" text-anchor="middle" class="gv">${Math.round(p * 100)}%</text><text x="42" y="55" text-anchor="middle" class="gl">${p >= 1 && due.length ? '🔥 бүгд' : 'дууссан'}</text></svg>
-    <div class="goal-t">${p >= 1 && due.length ? '<b>Гайхалтай!</b> Өнөөдрийн бүх ажлаа дуусгалаа.' : due.length ? `<b>${due.length - done} зүйл</b> үлдлээ.` : 'Өнөөдөр хугацаатай TODO алга. Шинээр нэмээрэй.'}<div class="goal-w">${wk.map(([d, n]) => `<span class="${n ? 'on' : ''}${d === td ? ' td' : ''}" title="${d}: ${n} дууссан"><i>${n ? '✓' : ''}</i>${WD[new Date(d + 'T00:00:00').getDay()]}</span>`).join('')}</div></div></div></div>`;
+    <div class="goal-t">${p >= 1 && due.length ? '<b>Гайхалтай!</b> Өнөөдрийн бүх ажлаа дуусгалаа.' : due.length ? `<b>${due.length - done} зүйл</b> үлдлээ.` : 'Өнөөдөр хугацаатай хийх ажил алга. Шинээр нэмээрэй.'}<div class="goal-w">${wk.map(([d, n]) => `<span class="${n ? 'on' : ''}${d === td ? ' td' : ''}" title="${d}: ${n} дууссан"><i>${n ? '✓' : ''}</i>${WD[new Date(d + 'T00:00:00').getDay()]}</span>`).join('')}</div></div></div></div>`;
 }
 function onlSideHTML() { return `<div class="onl-side">${onlGoalHTML()}${onlWxHTML(true)}${onlFxHTML()}</div>`; }
 function onlBind(el) {
@@ -94,7 +94,7 @@ function dsHero(act, late) {
   let pc = 0; try { pc = last ? Math.round(progCalc(last).pct * 100) : 0; } catch (e) { }
   const dueToday = act.filter(j => j.due === today()).length, td = typeof mineTodos === 'function' ? mineTodos('today').length : 0;
   return `<div class="ds-hero"><div class="hr-t"><span class="hr-date">${['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'][new Date().getDay()]} гараг · ${today()} · <b id="hrClock">${new Date().toTimeString().slice(0, 5)}</b></span>
-      <h1>${greet}${me ? `,<br><em>${esc(me)}!</em>` : '!'} 👋</h1><p>${late.length ? `<b>${late.length}</b> ажил хугацаа хэтэрсэн, ` : ''}${dueToday ? `<b>${dueToday}</b> ажил өнөөдөр дуусах, ` : ''}<b>${td}</b> TODO өнөөдөр.</p>
+      <h1>${greet}${me ? `,<br><em>${esc(me)}!</em>` : '!'} 👋</h1><p>${late.length ? `<b>${late.length}</b> ажил хугацаа хэтэрсэн, ` : ''}${dueToday ? `<b>${dueToday}</b> ажил өнөөдөр дуусах, ` : ''}<b>${td}</b> хийх ажил өнөөдөр.</p>
       <div class="hr-a">${last ? `<button class="hr-go" data-hrjob="${last.id}">Үргэлжлүүлэх: ${esc(last.no)} <span>→</span></button>` : ''}<button class="hr-g2" data-go="jobs:new">+ Шинэ ажил</button></div></div>
     <div class="hr-art">${heroArt()}<div class="hr-wx" id="heroWx">${heroWxHTML()}</div></div>
     ${last ? `<div class="hr-cont" data-hrjob="${last.id}"><span class="hr-ci">🏗</span><span class="hr-cn"><b>${esc(last.title || last.no)}</b><small>${esc(last.no)} · ${esc(last.customer || '')}${last.due ? ' · ⏱ ' + esc(last.due) : ''}</small><span class="hr-pb"><i style="width:${pc}%"></i></span></span><b class="hr-pc">${pc}%</b></div>` : ''}</div>`;

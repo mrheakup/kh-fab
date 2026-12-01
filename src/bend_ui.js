@@ -10,7 +10,7 @@ function bpal(print) {
 }
 /* module switch */
 const MOD_ALIAS = { dash: 'jobs', quotes: 'jobs', jobs: 'jobs', docs: 'jobs' };
-const JVIEW_T = { dash: ['Хяналтын самбар', 'Үнийн санал → ажил → ашиг'], quotes: ['Үнийн санал', 'Бэлдэх, илгээх, ажил болгох'], jobs: ['Ажил', 'Scope, үйлдвэрлэл, явц, хүлээлгэх'], docs: ['Баримт бичиг', 'Packing list, маягт, иж бүрдэл, гэрчилгээ'] };
+const JVIEW_T = { dash: ['Хяналтын самбар', 'Үнийн санал → ажил → ашиг'], quotes: ['Үнийн санал', 'Бэлдэх, илгээх, ажил болгох'], jobs: ['Ажил', 'Хамрах хүрээ, үйлдвэрлэл, явц, хүлээлгэх'], docs: ['Баримт бичиг', 'Савлагааны жагсаалт, маягт, иж бүрдэл, гэрчилгээ'] };
 function setModule(v) {
   const m = MOD_ALIAS[v] || v;
   $$('.modtabs button').forEach(b => b.classList.toggle('on', b.dataset.mod === v));
@@ -99,12 +99,12 @@ function renderBEditor() {
   drawProfile($('#bProf'), p, c, pal); drawFlat($('#bFlat'), p, c, pal);
   $('#bFlatDim').textContent = `${nf(c.flat, 2)} × ${nf(p.len)} мм`;
   const bdTxt = c.bends.length ? `BD ${nf(c.bends[0].BD, 2)} · BA ${nf(c.bends[0].BA, 2)}` : '';
-  const stats = [['Дэлгэмэл', `${nf(c.flat, 2)}<small>мм</small>`, `× ${nf(p.len)} мм, ${nf(c.kg, 2)} кг`], ['Матриц', c.die ? `V${c.V}` : '—', `зөвлөмж ≈ V${Math.round(c.rec)}`], ['Дотор R', `${nf(c.R, 2)}<small>мм</small>`, p.r > 0 ? 'гараар' : '≈ 0.16·V'], ['K-factor', nf(c.K, 3), p.k > 0 ? 'гараар' : 'DIN 6935'], ['Нугалах хасалт', c.bends.length ? `${nf(c.bends[0].BD, 2)}<small>мм</small>` : '—', bdTxt], ['Хүч', `${nf(c.tonMax, 1)}<small>т</small>`, `машин ${S.bend.machine.ton} т`], ['Мөрийн доод', `${nf(c.minFl, 1)}<small>мм</small>`, `0.71·V${c.V}`]];
+  const stats = [['Дэлгэмэл', `${nf(c.flat, 2)}<small>мм</small>`, `× ${nf(p.len)} мм, ${nf(c.kg, 2)} кг`], ['Матриц', c.die ? `V${c.V}` : '—', `зөвлөмж ≈ V${Math.round(c.rec)}`], ['Дотор R', `${nf(c.R, 2)}<small>мм</small>`, p.r > 0 ? 'гараар' : '≈ 0.16·V'], ['K-коэффициент', nf(c.K, 3), p.k > 0 ? 'гараар' : 'DIN 6935'], ['Нугалах хасалт', c.bends.length ? `${nf(c.bends[0].BD, 2)}<small>мм</small>` : '—', bdTxt], ['Хүч', `${nf(c.tonMax, 1)}<small>т</small>`, `машин ${S.bend.machine.ton} т`], ['Мөрийн доод', `${nf(c.minFl, 1)}<small>мм</small>`, `0.71·V${c.V}`]];
   $('#bSum').innerHTML = stats.map(s => `<div class="stat"><div class="k">${s[0]}</div><div class="v">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('');
   const warns = c.warn.concat(plan.ok ? [] : ['Зарим алхамд мөргөлдөх эрсдэл байна — пуансоноо (хүзүүт) эсвэл дарааллаа өөрчилнө үү']);
   $('#bWarn').innerHTML = warns.length ? `<div class="warnbox">${warns.map(esc).join('<br>')}</div>` : '';
   $('#bSeqNote').textContent = plan.steps.length ? `${plan.flips} удаа урвуулна, ${plan.turns} удаа урд/хойд солино` : '';
-  $('#bSeq').innerHTML = plan.steps.length ? `<table class="dt" style="min-width:520px"><thead><tr><th>Алхам</th><th>Нугалаа</th><th class="r">Өнцөг</th><th>Барих</th><th class="r">Back-gauge X</th><th class="r">Хүч, т</th><th>Тэмдэглэл</th></tr></thead><tbody>${plan.steps.map((s, i) => `<tr${i === BST.step ? ' style="background:var(--accent-soft)"' : ''}><td class="num">${i + 1}</td><td>№${s.bi + 1}</td><td class="r num">${p.bends[s.bi].ang}°</td><td>${[s.flip ? 'урвуулах' : '', s.turn ? 'урд/хойд солих' : ''].filter(Boolean).join(', ') || '—'}</td><td class="r num">${s.X > 0 ? nf(s.X, 1) : '—'}</td><td class="r num">${nf(s.ton, 1)}</td><td>${s.hits.length ? `<span class="pill bad">${esc(s.hits.join(', '))}</span>` : '<span class="pill ok">OK</span>'}</td></tr>`).join('')}</tbody></table>` : '<p class="note" style="padding:10px">Нугалаа алга.</p>';
+  $('#bSeq').innerHTML = plan.steps.length ? `<table class="dt" style="min-width:520px"><thead><tr><th>Алхам</th><th>Нугалаа</th><th class="r">Өнцөг</th><th>Барих</th><th class="r">Арын зогсоол X</th><th class="r">Хүч, т</th><th>Тэмдэглэл</th></tr></thead><tbody>${plan.steps.map((s, i) => `<tr${i === BST.step ? ' style="background:var(--accent-soft)"' : ''}><td class="num">${i + 1}</td><td>№${s.bi + 1}</td><td class="r num">${p.bends[s.bi].ang}°</td><td>${[s.flip ? 'урвуулах' : '', s.turn ? 'урд/хойд солих' : ''].filter(Boolean).join(', ') || '—'}</td><td class="r num">${s.X > 0 ? nf(s.X, 1) : '—'}</td><td class="r num">${nf(s.ton, 1)}</td><td>${s.hits.length ? `<span class="pill bad">${esc(s.hits.join(', '))}</span>` : '<span class="pill ok">OK</span>'}</td></tr>`).join('')}</tbody></table>` : '<p class="note" style="padding:10px">Нугалаа алга.</p>';
   $('#bStLbl').textContent = plan.steps.length ? ` ${BST.step + 1}/${plan.steps.length} ` : '';
   drawSim($('#bSim'), p, c, plan, BST.step, pal);
 }
@@ -193,7 +193,7 @@ async function bendPdf() {
   draw((ctx) => drawProfile(ctx, p, c, { ...pal, font: F, fs: 3, lw: 0.25 }), 15, yy, 88, 70); draw((ctx) => drawFlat(ctx, p, c, { ...pal, font: F, fs: 2.8, lw: 0.25 }), 107, yy, 88, 70);
   yy += 78;
   x.fillStyle = '#10161c'; x.font = `600 3.8px ${F}`; x.textAlign = 'left'; x.fillText('Нугалах дараалал', 15, yy); yy += 3;
-  const cols = [['Алхам', 13], ['Нугалаа', 17], ['Өнцөг', 14], ['Чиглэл', 15], ['Барих', 34], ['Back-gauge X', 25], ['Хүч, т', 14], ['Шалгалт', 48]];
+  const cols = [['Алхам', 13], ['Нугалаа', 17], ['Өнцөг', 14], ['Чиглэл', 15], ['Барих', 34], ['Арын зогсоол X', 25], ['Хүч, т', 14], ['Шалгалт', 48]];
   let cx = 15; x.font = `600 2.8px ${F}`; x.fillStyle = '#6a7684'; cols.forEach(([t, w]) => { x.fillText(t, cx + 1, yy + 4); cx += w; }); yy += 6;
   plan.steps.forEach((s, i) => { cx = 15; const row = [i + 1, '№' + (s.bi + 1), p.bends[s.bi].ang + '°', p.bends[s.bi].dir === 'up' ? 'дээш' : 'доош', [s.flip ? 'урвуулах' : '', s.turn ? 'урд/хойд' : ''].filter(Boolean).join(', ') || '—', s.X > 0 ? nf(s.X, 1) : '—', nf(s.ton, 1), s.hits.length ? 'мөргөлдөх: ' + s.hits.join(', ') : 'OK']; x.font = `400 3px ${FM}`; x.fillStyle = s.hits.length ? '#c43131' : '#141b23'; cols.forEach(([, w], j) => { x.fillText(String(row[j]), cx + 1, yy + 4); cx += w; }); x.strokeStyle = '#e3e8ee'; x.beginPath(); x.moveTo(15, yy + 6); x.lineTo(PW - 15, yy + 6); x.stroke(); yy += 6; });
   yy += 6;
