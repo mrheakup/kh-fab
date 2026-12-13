@@ -29,15 +29,15 @@ const erpIcon = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="
 /* apps and their menus: a route is a module, or module:tab */
 const ERP_APPS = [
   { k: 'home', n: 'Нүүр', ic: 'home', c: '#344054', items: [['dash', 'Хяналтын самбар']] },
-  { k: 'sales', n: 'Борлуулалт', ic: 'sales', c: '#e0650f', items: [['quotes', 'Үнийн санал'], ['docs:invoices', 'Нэхэмжлэх'], ['info:org', 'Харилцагч'], ['docs:forms', 'Маягт']] },
-  { k: 'mfg', n: 'Үйлдвэрлэл', ic: 'mfg', c: '#1d4ed8', items: [['jobs', 'Ажил'], ['mfg', 'Үйлдвэрлэлийн захиалга'], ['mfg:wc', 'Ажлын байр'], ['plan', 'Төлөвлөгөө'], ['docs:scopes', 'Хамрах хүрээ'], ['docs:dockets', 'Савлагааны жагсаалт']] },
-  { k: 'cut', n: 'Инженер', ic: 'cut', c: '#0e7490', items: [['eng', 'Тооцоолол'], ['eng:bolt', 'Боолт'], ['eng:dxf', 'DXF үүсгэгч'], ['eng:paint', 'Будгийн тооцоо'], ['eng:photo', 'Фото хэмжилт → DXF'], ['eng:parts', 'Стандарт эд анги'], ['eng:wps', 'WPS / PQR'], ['eng:sop', 'SOP заавар'], ['eng:rca', '5 Why · Fishbone'], ['eng:units', 'Нэгж хувиргагч'], ['nest', 'Лазер өрөлт'], ['bend', 'Нугалалт'], ['docs:kits', 'Иж бүрдэл']] },
+  { k: 'sales', n: 'Борлуулалт', ic: 'sales', c: '#e0650f', items: [['quotes', 'Үнийн санал'], ['docs:invoices', 'Нэхэмжлэх'], ['info:org', 'Харилцагч']] },
+  { k: 'mfg', n: 'Үйлдвэрлэл', ic: 'mfg', c: '#1d4ed8', items: [['jobs', 'Ажил', 'Ажил'], ['plan', 'Төлөвлөгөө', 'Ажил'], ['docs:scopes', 'Хамрах хүрээ', 'Ажил'], ['nest', 'Лазер өрөлт', 'Цех'], ['bend', 'Нугалалт', 'Цех'], ['mfg', 'Үйлдвэрлэлийн захиалга', 'Цех'], ['mfg:wc', 'Ажлын байр', 'Цех'], ['docs:kits', 'Иж бүрдэл', 'Хүргэлт'], ['docs:dockets', 'Савлагааны жагсаалт', 'Хүргэлт']] },
+  { k: 'cut', n: 'Инженер', ic: 'cut', c: '#0e7490', items: [['eng', 'Даац, бат бэх', 'Тооцоо'], ['eng:bolt', 'Боолт', 'Тооцоо'], ['eng:paint', 'Будгийн тооцоо', 'Тооцоо'], ['eng:units', 'Нэгж хувиргагч', 'Тооцоо'], ['eng:dxf', 'DXF үүсгэгч', 'Зураг, DXF'], ['eng:photo', 'Фото хэмжилт → DXF', 'Зураг, DXF'], ['eng:parts', 'Стандарт эд анги', 'Зураг, DXF'], ['eng:wps', 'WPS / PQR', 'Гагнуур, заавар'], ['eng:sop', 'SOP заавар', 'Гагнуур, заавар']] },
   { k: 'stock', n: 'Агуулах', ic: 'stock', c: '#15803d', items: [['stock', 'Агуулах'], ['docs:certs', 'Материалын гэрчилгээ']] },
   { k: 'buy', n: 'Худалдан авалт', ic: 'buy', c: '#b45309', items: [['po', 'Худалдан авалтын захиалга'], ['po:need', 'Хэрэгцээ (MRP)'], ['po:sup', 'Нийлүүлэгчийн үнэлгээ']] },
+  { k: 'qual', n: 'Чанар', ic: 'qual', c: '#be123c', items: [['mfg:qc', 'Шалгалт'], ['mfg:ncr', 'NCR'], ['eng:rca', '5 Why · Fishbone'], ['mfg:trace', 'Мөшгөлт'], ['mfg:gauge', 'Хэмжих багаж']] },
+  { k: 'team', n: 'Баг', ic: 'team', c: '#7c3aed', items: [['team', 'Даалгавар'], ['insp', 'Үзлэг · ХАБ'], ['ideas', 'Санаа, сайжруулалт']] },
   { k: 'rep', n: 'Тайлан', ic: 'rep', c: '#4338ca', items: [['rep', 'Ажлын ашиг'], ['rep:sales', 'Борлуулалт'], ['rep:cust', 'Захиалагчаар'], ['rep:mach', 'Машины ашиглалт']] },
-  { k: 'qual', n: 'Чанар', ic: 'qual', c: '#be123c', items: [['mfg:qc', 'Шалгалт'], ['mfg:ncr', 'NCR'], ['mfg:trace', 'Мөшгөлт'], ['mfg:gauge', 'Хэмжих багаж']] },
-  { k: 'team', n: 'Баг', ic: 'team', c: '#7c3aed', items: [['team', 'Даалгавар'], ['ideas', 'Санаа, сайжруулалт'], ['insp', 'Үзлэг · ХАБ']] },
-  { k: 'lib', n: 'Сан', ic: 'lib', c: '#b45309', items: [['info:cat', 'Үнийн сан'], ['info:std', 'Стандарт'], ['info:tpl', 'Загвар'], ['info:mach', 'Техник']] }
+  { k: 'lib', n: 'Сан, тохиргоо', ic: 'lib', c: '#b45309', items: [['info:cat', 'Үнийн сан'], ['info:std', 'Стандарт'], ['info:tpl', 'Загвар'], ['info:mach', 'Техник'], ['docs:forms', 'Маягт']] }
 ];
 const ERP = { route: 'dash', launch: false };
 const erpAppOf = r => ERP_APPS.find(a => a.items.some(i => i[0] === r)) || ERP_APPS.find(a => a.items.some(i => i[0].split(':')[0] === String(r).split(':')[0])) || ERP_APPS[0];

@@ -1223,6 +1223,24 @@ tr.pm-over td{background:rgba(220,38,38,.06)}tr.pm-soon td{background:rgba(245,1
 .jsu-box .inp{min-width:0;max-width:100%}.jsu-box .fld{min-width:0}.jsu-r>span{min-width:0;flex:1}.qr-t{width:100%;table-layout:auto}
 .jsu-box{grid-template-columns:minmax(0,1fr)}.jsu-box .si-hd{display:flex;align-items:center;gap:8px}.jsu-box .si-hd h3{flex:1;margin:0}
 .jsu-r .qr-t{width:100%!important;min-width:0!important}.jsu-r .qr-t td{padding:3px 6px!important;white-space:nowrap}.jsu-r .qr-t td:first-child{white-space:normal;width:100%}
+/* ---- organize: quick area, groups, stars, menu editor, foldable job cards ---- */
+.sb-quick{padding:4px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.sb-new{width:100%;padding:8px 10px;border-radius:9px;border:0;background:var(--acc,#e0650f);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin-bottom:6px}.sb-new:hover{filter:brightness(1.07)}
+.sbq-h{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-3,#98a2b3);margin:8px 4px 3px}
+.sb-quick [data-erp]{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:13px;color:var(--ink-2);padding:5px 8px;border-radius:7px;cursor:pointer}.sb-quick [data-erp]:hover{background:var(--surface-2)}.sb-quick [data-erp].on{color:var(--ink);font-weight:600;background:var(--surface-2)}
+.sbq-dot{width:7px;height:7px;border-radius:50%;background:var(--ac);flex:none}
+.sb-gh{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-3,#98a2b3);padding:8px 10px 2px 30px}
+.sb-sub [data-erp]{position:relative}.sb-star{font-style:normal;position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#cfd4dc;opacity:0;font-size:12px;cursor:pointer;transition:opacity .15s}.sb-sub [data-erp]:hover .sb-star,.sb-star.on{opacity:1}.sb-star.on{color:#f5b301}
+.sb-edit{display:block;margin:10px 12px 4px;border:0;background:none;color:var(--ink-3,#98a2b3);font:inherit;font-size:12px;cursor:pointer}.sb-edit:hover{color:var(--ink)}
+.org-newm{position:fixed;z-index:9999;background:var(--surface,#fff);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(16,24,40,.18);padding:6px;min-width:230px}
+.org-newm button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;font-size:13px;padding:7px 10px;border-radius:7px;cursor:pointer;color:var(--ink)}.org-newm button:hover{background:var(--surface-2)}.org-newm svg{width:16px;height:16px;opacity:.7}
+.org-box{width:min(820px,96vw)}.org-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.org-app{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.org-app>b{display:block;margin-bottom:4px}
+.org-it{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12.5px;cursor:pointer;position:relative}.org-it span{flex:1}.org-it .sb-star{position:static;transform:none;opacity:1;font-size:14px}
+.org-view{display:flex;align-items:center;gap:6px;margin:0 0 10px}.org-view .seg{margin-right:auto}
+.org-fold>.bcard-h{cursor:pointer;user-select:none}.org-fold>.bcard-h::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink-3,#98a2b3);border-bottom:2px solid var(--ink-3,#98a2b3);transform:rotate(45deg);margin-left:10px;transition:transform .15s;flex:none}
+.org-fold.org-shut>.bcard-h::after{transform:rotate(-45deg)}.org-fold.org-shut>:not(.bcard-h){display:none!important}.org-fold.org-shut{padding-bottom:0}
+.org-more{border:1px dashed var(--line);background:none;border-radius:8px;color:var(--ink-2);font:inherit;cursor:pointer;min-width:48px}
+.qd-mode{margin-left:6px}
 
 </style>
 
@@ -8919,7 +8937,38 @@ const I18N_EN = {
  "шошгонд текст багтахгүй тул жижгэрүүлэв (хамгийн бага": "tags: text reduced to fit (smallest",
  "Текст хэт жижиг (<4 мм) — лазерээр цэвэр зүсэгдэхгүй байж магадгүй": "Text too small (<4 mm) — may not cut cleanly",
  "жижиг хэсэг унана (үсгийн дотор) — stencil фонт эсвэл гүүр хэрэглэнэ үү": "small pieces will drop out (letter counters) — use a stencil font or bridges",
- "фонтод байхгүй": "missing in font"
+ "фонтод байхгүй": "missing in font",
+ "Зураг, DXF": "Drawings, DXF",
+ "Гагнуур, заавар": "Welding, instructions",
+ "Даац, бат бэх": "Load, strength",
+ "Сан, тохиргоо": "Library, settings",
+ "Дуртай": "Favourites",
+ "Цэс тохируулах": "Customise menu",
+ "Дуртайд нэмэх": "Add to favourites",
+ "Дуртайгаас хасах": "Remove from favourites",
+ "Хэрэглэдэггүй хэсгийн чагтыг авбал цэснээс нуугдана (энэ компьютер дээр). ★ дарж дуртайд нэмнэ — цэсний дээд талд гарна. Өгөгдөл устахгүй.": "Untick sections you don't use to hide them from the menu (on this computer). Click ★ to add a favourite — it appears at the top of the menu. No data is deleted.",
+ "Анхны байдалд": "Reset",
+ "Болсон": "Done",
+ "Худалдан авалтын захиалга (PO)": "Purchase order (PO)",
+ "NCR — үл тохирол": "NCR — non-conformance",
+ "Хийх ажил / тэмдэглэл": "To-do / note",
+ "Бүрэн": "Full",
+ "Бүгдийг хураах": "Collapse all",
+ "Бүгдийг дэлгэх": "Expand all",
+ "Өдөр бүр хэрэглэдэг хэсгүүд л нээлттэй": "Only everyday sections open",
+ "Бүх хэсэг нээлттэй": "All sections open",
+ "Хоосон товчнуудыг харуулах": "Show empty buttons",
+ "ҮНИЙН САНАЛ — ДЭЛГЭРЭНГҮЙ ЗАДАРГАА": "QUOTATION — DETAILED BREAKDOWN",
+ "ҮНИЙН САНАЛ — ДОТООД ЗАДАРГАА": "QUOTATION — INTERNAL BREAKDOWN",
+ "Материал, худалдан авалт": "Materials, purchasing",
+ "Туслах материалын дүн": "Consumables total",
+ "НИЙТ ӨРТӨГ": "TOTAL COST",
+ "MARGIN (ашиг)": "MARGIN",
+ "НИЙТ ТӨЛӨХ ДҮН": "TOTAL PAYABLE",
+ "Дотоод баримт — захиалагчид өгөхгүй.": "Internal document — not for the customer.",
+ "Захиалагчид": "For customer",
+ "Дотоод · margin": "Internal · margin",
+ "Дэлгэрэнгүй задаргаа: захиалагчид өгөх эсвэл дотоод (өртөг, margin-тай)": "Detailed breakdown: for the customer or internal (with cost and margin)"
 };
 /* ================= KH Fab — language (МН / EN) and theme (Day / Night) =================
    The UI is written in Mongolian. In English mode every Mongolian fragment that reaches the
@@ -12235,7 +12284,7 @@ async function kdoc(opt) {
       const rh = Math.max(o.minRh || 0, Math.max(1, ...ls.map(l => l.length)) * lh + 2 * pad);
       if (D.y + rh > PH - 14) { D.page(); head(); }
       const x = D.x; x.fillStyle = fill || (ri % 2 && o.zebra !== false ? DC.zebra : '#fff'); x.fillRect(X0, D.y, W, rh);
-      let cx = X0; x.textBaseline = 'middle'; x.fillStyle = DC.ink;
+      let cx = X0; x.textBaseline = 'middle'; x.fillStyle = (!Array.isArray(r) && r.color) || DC.ink;
       cols.forEach((c, j) => { x.font = fonts[j]; x.textAlign = c.a === 'r' ? 'right' : c.a === 'c' ? 'center' : 'left'; ls[j].forEach((l, k) => x.fillText(l, c.a === 'r' ? cx + ws[j] - pad : c.a === 'c' ? cx + ws[j] / 2 : cx + pad, D.y + pad + lh * (k + 0.5))); cx += ws[j]; });
       x.strokeStyle = DC.line; x.lineWidth = 0.2; cx = X0; x.beginPath(); cols.forEach((c, j) => { x.moveTo(cx, D.y); x.lineTo(cx, D.y + rh); cx += ws[j]; }); x.moveTo(cx, D.y); x.lineTo(cx, D.y + rh); x.moveTo(X0, D.y + rh); x.lineTo(X0 + W, D.y + rh); x.stroke();
       D.y += rh;
@@ -13181,6 +13230,7 @@ function renderJobSub(el, job) {
   if (J.sub === 'scope') renderScope(el, job); else if (J.sub === 'quote') renderJQuote(el, job); else if (J.sub === 'prog') renderProg(el, job); else renderAcc(el, job);
   bindSubBar(el);
   el.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', () => jobDocOut(job, b.dataset.doc, b.dataset.out)));
+  el.querySelectorAll('[data-qd]').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('kh-qdmode', b.dataset.qd); } catch (e) { } el.querySelectorAll('[data-qd]').forEach(x => x.classList.toggle('on', x === b)); }));
   el.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => { costDef().docLang = b.dataset.dl; save(); el.querySelectorAll('[data-dl]').forEach(x => x.classList.toggle('on', x === b)); toast(b.dataset.dl === 'en' ? 'Задаргаа, дотоод тооцоо англиар гарна' : 'Задаргаа, дотоод тооцоо монголоор гарна'); }));
 }
 /* the detailed quotation and the internal costing can be made in English while the program stays in Mongolian */
@@ -13260,7 +13310,7 @@ function renderJQuote(el, job) {
   const q = job.quote, c = quoteCalc(job), sc = job.scope;
   const sumRow = (label, v, ex = 0) => `<tr class="tot"><td></td><td colspan="${4 + ex}">${label}</td><td class="r num">${money(v)}</td><td colspan="2"></td></tr>`;
   el.innerHTML = `${jobSubBar(job)}${srcFolderHTML(job)}
-    <div class="exports">${outBtns('quote', 'Дэлгэрэнгүй задаргаа')}${outBtns('cost', 'Дотоод тооцоо')}<span class="seg notr" id="qDocLang" title="Дэлгэрэнгүй задаргаа, дотоод тооцооны PDF-ийн хэл"><button type="button" data-dl="en"${qDocLang() === 'en' ? ' class="on"' : ''}>EN</button><button type="button" data-dl="mn"${qDocLang() === 'mn' ? ' class="on"' : ''}>МН</button></span><span class="sp" style="flex:1"></span><button class="btn" id="qFromNest"${job.est ? '' : ' disabled title="Ажлыг өрөлтөд ачаалж өрнө үү"'}>Өрөлтөөс материал, зүсэлт</button></div>
+    <div class="exports">${outBtns('quote', 'Дэлгэрэнгүй задаргаа')}<span class="seg qd-mode" id="qdMode" title="Дэлгэрэнгүй задаргаа: захиалагчид өгөх эсвэл дотоод (өртөг, margin-тай)"><button data-qd="cust" class="${qdMode() === 'cust' ? 'on' : ''}">Захиалагчид</button><button data-qd="int" class="${qdMode() === 'int' ? 'on' : ''}">Дотоод · margin</button></span>${outBtns('cost', 'Дотоод тооцоо')}<span class="seg notr" id="qDocLang" title="Дэлгэрэнгүй задаргаа, дотоод тооцооны PDF-ийн хэл"><button type="button" data-dl="en"${qDocLang() === 'en' ? ' class="on"' : ''}>EN</button><button type="button" data-dl="mn"${qDocLang() === 'mn' ? ' class="on"' : ''}>МН</button></span><span class="sp" style="flex:1"></span><button class="btn" id="qFromNest"${job.est ? '' : ' disabled title="Ажлыг өрөлтөд ачаалж өрнө үү"'}>Өрөлтөөс материал, зүсэлт</button></div>
     ${job.parent ? '' : `<div class="unitsbar"><label for="q_units"><b>Хийх тоо</b></label><input id="q_units" class="inp mono" type="number" min="1" step="1" value="${c.units}"><span>ш</span><span class="note">Доорх материал, consumable, ажиллах хүч, тоног төхөөрөмжийг <b>1 ширхэгт</b> оруулна — бүгд автоматаар × ${c.units}${+q.trans ? ' (тээвэр нийтдээ)' : ''}.</span>${c.units > 1 ? `<span class="unitsum">1 ш: өртөг <b>${money(c.unitCost)}</b> · санал <b>${money(c.unitNet)}</b> ₮</span>` : ''}</div>`}
     <div class="summary">${[['Материал', money(c.matTotal - c.cons)], ['Consumable', money(c.cons)], ['Ажиллах хүч', money(c.laborTotal), `${nf(c.laborH, 0)} цаг × ${money(c.rate)}`], ['Тоног, үйлчилгээ', money(c.equip)], ['Өртөг', money(c.cost)], (q.noCost && !c.cost ? ['Ашиг', '—', 'Excel-ээс оруулсан — өртөг оруулаагүй'] : ['Ашиг', money(c.profit), c.net ? nf(c.profit / c.net * 100, 1) + '%' : '']), ['Санал (НӨАТ-гүй)', money(c.net)], ['Нийт (НӨАТ-тай)', money(c.total)]].map(s => `<div class="stat"><div class="k">${s[0]}</div><div class="v">${s[1]}<small>₮</small></div><div class="s">${s[2] || ''}</div></div>`).join('')}</div>
     ${job.parent ? qChildCardHTML(job) : qfCardHTML(job)}
@@ -13443,39 +13493,44 @@ async function scopeDoc(job) {
   return D;
 }
 /* customer quotation — detailed: materials, consumables, labour, equipment */
-async function quoteDoc(job) {
-  jx(job); const q = job.quote, c = quoteCalc(job), N = c.units || 1, sc = job.scope, K = cat => q.spread ? c.kc[cat] : 1, P = progCalc(job); let k = K('mat');
-  const D = await kdoc({ title: 'ҮНИЙН САНАЛ', sub: `№ ${q.no || job.no} · ${q.date || today()}`, code: S.iso.formQuote || '' });
+/* quotation detailed breakdown — Excel style: coloured category rows, sub-totals, then cost → margin (green) → price.
+   Two versions: «Захиалагчид» (no cost/margin; with «spread» the lines already include the margin) and «Дотоод» (raw cost + margin). */
+const qdMode = () => { try { return localStorage.getItem('kh-qdmode') || 'cust'; } catch (e) { return 'cust'; } };
+const QDX = { cat: '#2f5597', sub: '#d9e1f2', mg: '#c6efce', mgT: '#006100', net: '#fff2cc', big: '#f4b183' };
+async function quoteDoc(job, mode) {
+  jx(job); mode = mode || qdMode(); const intl = mode === 'int';
+  const q = job.quote, c = quoteCalc(job), N = c.units || 1, sc = job.scope, K = cat => !intl && q.spread ? c.kc[cat] : 1; let k = 1;
+  const D = await kdoc({ title: intl ? 'ҮНИЙН САНАЛ — ДОТООД ЗАДАРГАА' : 'ҮНИЙН САНАЛ — ДЭЛГЭРЭНГҮЙ ЗАДАРГАА', sub: `№ ${q.no || job.no} · ${q.date || today()}`, code: S.iso.formQuote || '' });
   const until = q.date ? addDays(q.date, +q.valid || 0) : '';
-  D.kv([['Захиалагч', job.customer || '—'], ['Саналын дугаар', q.no || job.no], ['Ажлын нэр', job.title || '—'], ...(N > 1 ? [['Тоо ширхэг', `${N} ш`]] : []), ['Огноо', q.date || today()], ['Гүйцэтгэгч', 'Kh International · ISO 9001'], ['Хүчинтэй', until ? `${until} хүртэл (${q.valid} хоног)` : '—'], ['Хийж дуусгах хугацаа', q.delivery || `${P.end} хоног`], ['Холбоо барих', q.contact || '—']], 2, { kw: 34 });
+  D.kv([['Захиалагч', job.customer || '—'], ['Саналын дугаар', q.no || job.no], ['Ажлын нэр', job.title || '—'], ...(N > 1 ? [['Тоо ширхэг', `${N} ш`]] : []), ['Огноо', q.date || today()], ['Гүйцэтгэгч', 'Kh International · ISO 9001'], ['Хүчинтэй', until ? `${until} хүртэл (${q.valid} хоног)` : '—'], ['Хийж дуусгах хугацаа', q.delivery || `${progCalc(job).end} хоног`], ['Холбоо барих', q.contact || '—']], 2, { kw: 34 });
   if (sc.desc) { D.h2('Ажлын тайлбар'); D.para(sc.desc); }
-  const lineCols = [{ t: '№', w: 8, m: 1 }, { t: 'Нэр' }, { t: 'Тоо', w: 18, a: 'r', m: 1 }, { t: 'Нэгж', w: 14 }, { t: 'Нэгж үнэ, ₮', w: 26, a: 'r', m: 1 }, { t: 'Нийт, ₮', w: 28, a: 'r', m: 1 }];
-  const lineRows = (arr, extra = []) => arr.filter(r => r.name || +r.price).map((r, i) => [i + 1, r.name, nf(+r.qty || 0, 2).replace(/[.,]00$/, ''), r.unit, money((+r.price || 0) * k), money((+r.qty || 0) * N * (+r.price || 0) * k)]).concat(extra);
-  const tot = (label, v) => ({ bold: 1, fill: DC.soft, cells: ['', label, '', '', '', money(v * k)] });
-  let n = 0; const sec = t => `${String.fromCharCode(65 + n++)}. ${t}`;
-  const mrows = lineRows(q.mats); if (c.scrap) mrows.push(['', `Хаягдал нөөц (${q.scrapPct}%)`, '', '', '', money(c.scrap * k)]); if (c.trans) mrows.push(['', 'Тээвэр / хүргэлт', '', '', '', money(c.trans * k)]);
-  if (mrows.length) {
-    D.h2(sec('Материал & худалдан авалт'), c.matKg ? `нийт ${nf(c.matKg, 1)} кг` : '');
-    if (c.matKg) { const mc = [{ t: '№', w: 8, m: 1 }, { t: 'Нэр' }, { t: 'Тоо', w: 16, a: 'r', m: 1 }, { t: 'Нэгж', w: 12 }, { t: 'Жин, кг', w: 18, a: 'r', m: 1 }, { t: 'Нэгж үнэ, ₮', w: 24, a: 'r', m: 1 }, { t: 'Нийт, ₮', w: 26, a: 'r', m: 1 }];
-      const rr2 = q.mats.filter(r => r.name || +r.price).map((r, i) => [i + 1, r.name, nf(+r.qty || 0, 2).replace(/[.,]00$/, ''), r.unit, r.kgu ? nf((+r.qty || 0) * N * r.kgu, 1) : '', money((+r.price || 0) * k), money((+r.qty || 0) * N * (+r.price || 0) * k)]);
-      if (c.scrap) rr2.push(['', `Хаягдал нөөц (${q.scrapPct}%)`, '', '', '', '', money(c.scrap * k)]); if (c.trans) rr2.push(['', 'Тээвэр / хүргэлт', '', '', '', '', money(c.trans * k)]);
-      D.table(mc, rr2.concat([{ bold: 1, fill: DC.soft, cells: ['', 'Материалын дүн', '', '', nf(c.matKg, 1), '', money((c.mat + c.scrap + c.trans) * k)] }])); }
-    else D.table(lineCols, mrows.concat([tot('Материалын дүн', c.mat + c.scrap + c.trans)]));
+  const cols = [{ t: '№', w: 9, a: 'c', m: 1 }, { t: 'Нэр' }, { t: 'Тоо', w: 18, a: 'r', m: 1 }, { t: 'Нэгж', w: 13 }, { t: 'Нэгж үнэ, ₮', w: 25, a: 'r', m: 1 }, { t: 'Дүн, ₮', w: 29, a: 'r', m: 1 }];
+  const R = [], qty = v => nf(+v || 0, 2).replace(/[.,]00$/, '');
+  const cat = (L, t) => R.push({ bold: 1, fill: QDX.cat, color: '#fff', cells: [L, t, '', '', '', ''] });
+  const sub = (t, v) => R.push({ bold: 1, fill: QDX.sub, cells: ['', t, '', '', '', money(v)] });
+  const line = (i, r) => R.push([String(i), r.name, qty(r.qty * N), r.unit || '', money((+r.price || 0) * k), money((+r.qty || 0) * N * (+r.price || 0) * k)]);
+  const extra = (t, v) => R.push(['', t, '', '', '', money(v * k)]);
+  let n = 0; const L = () => String.fromCharCode(65 + n++); const sums = [];
+  k = K('mat'); const M = q.mats.filter(r => r.name || +r.price);
+  if (M.length || c.scrap || c.trans) { const l = L(); cat(l, 'Материал, худалдан авалт' + (c.matKg ? ` · ${nf(c.matKg, 1)} кг` : '')); M.forEach((r, i) => line(i + 1, r)); if (c.scrap) extra(`Хаягдал нөөц (${q.scrapPct}%)`, c.scrap); if (c.trans) extra('Тээвэр / хүргэлт', c.trans); const v = (c.mat + c.scrap + c.trans) * k; sub(`${l}. Материалын дүн`, v); sums.push(v); }
+  k = K('cons'); const C = q.cons.filter(r => r.name || +r.price);
+  if (C.length) { const l = L(); cat(l, 'Туслах материал (consumable)'); C.forEach((r, i) => line(i + 1, r)); sub(`${l}. Туслах материалын дүн`, c.cons * k); sums.push(c.cons * k); }
+  k = K('labor');
+  if (c.laborTotal) { const l = L(); cat(l, 'Ажиллах хүч'); c.labor.filter(x => x.cost).forEach((x, i) => R.push([String(i + 1), docNm(x) + (x.people > 1 ? ` (${x.people} хүн)` : ''), nf(x.h, 1), 'цаг', money(x.rate * k), money(x.cost * k)])); sub(`${l}. Ажиллах хүчний дүн · ${nf(c.laborH, 1)} цаг`, c.laborTotal * k); sums.push(c.laborTotal * k); }
+  k = K('equip'); const E = q.equipRows.filter(r => r.name || +r.price);
+  if (E.length || c.equipPctV) { const l = L(); cat(l, 'Тоног төхөөрөмж, үйлчилгээ'); E.forEach((r, i) => line(i + 1, r)); if (c.equipPctV) extra(`Тоног төхөөрөмжийн элэгдэл (${q.equipPct}%)`, c.equipPctV); sub(`${l}. Тоног, үйлчилгээний дүн`, c.equip * k); sums.push(c.equip * k); }
+  k = K('other'); const O = q.other.filter(r => r.name || +r.price);
+  if (O.length) { const l = L(); cat(l, 'Бусад, гадны ажил'); O.forEach((r, i) => line(i + 1, r)); sub(`${l}. Бусад дүн`, c.other * k); sums.push(c.other * k); }
+  const big = (t, v, fill, color) => R.push({ bold: 1, fill, color, cells: ['', t, '', '', '', v] });
+  if (intl) {
+    big('НИЙТ ӨРТӨГ', money(c.cost), QDX.sub);
+    big(`MARGIN (ашиг) ${nf(c.marginPct || 0, 1)}%`, money(c.net - c.cost), c.net >= c.cost ? QDX.mg : '#ffc7ce', c.net >= c.cost ? QDX.mgT : '#9c0006');
   }
-  k = K('cons'); if (q.cons.length) { D.h2(sec('Consumable')); D.table(lineCols, lineRows(q.cons).concat([tot('Consumable дүн', c.cons)])); }
-  k = K('labor'); if (c.laborTotal) {
-    D.h2(sec('Ажиллах хүч'));
-    D.table([{ t: '№', w: 8, m: 1 }, { t: 'Үе шат' }, { t: 'Хүн', w: 14, a: 'r', m: 1 }, { t: 'Нийт цаг', w: 20, a: 'r', m: 1 }, { t: 'Ц/х, ₮', w: 24, a: 'r', m: 1 }, { t: 'Дүн, ₮', w: 28, a: 'r', m: 1 }],
-      c.labor.filter(l => l.cost).map((l, i) => [i + 1, docNm(l), l.people, nf(l.h, 1), money(l.rate * k), money(l.cost * k)]).concat([{ bold: 1, fill: DC.soft, cells: ['', 'Ажиллах хүчний дүн', '', nf(c.laborH, 1), '', money(c.laborTotal * k)] }]));
-  }
-  k = K('equip'); const erows = lineRows(q.equipRows); if (c.equipPctV) erows.push(['', `Тоног төхөөрөмжийн элэгдэл (${q.equipPct}%)`, '', '', '', money(c.equipPctV * k)]);
-  if (erows.length) { D.h2(sec('Тоног төхөөрөмж, үйлчилгээ')); D.table(lineCols, erows.concat([tot('Тоног, үйлчилгээний дүн', c.equip)])); }
-  k = K('other'); if (q.other.length) { D.h2(sec('Бусад')); D.table(lineCols, lineRows(q.other).concat([tot('Бусад дүн', c.other)])); }
-  D.h2('Нийт дүн');
-  const lines = [];
-  if (!q.spread) { lines.push(['Өртөг', money(c.cost)]); lines.push(['Удирдлага, ашиг', money(c.profit)]); }
-  lines.push(['Үнийн санал (НӨАТ-гүй)', money(c.net), true], [`НӨАТ ${q.vat}%`, money(c.vat)], ['НИЙТ ТӨЛӨХ ДҮН', money(c.total) + ' ₮', true, '#f9d9c2']);
-  D.totals(lines, { w: 100 });
+  big('ҮНИЙН САНАЛ (НӨАТ-гүй)', money(c.net), QDX.net);
+  R.push(['', `НӨАТ ${q.vat}%`, '', '', '', money(c.vat)]);
+  big('НИЙТ ТӨЛӨХ ДҮН', money(c.total) + ' ₮', QDX.big);
+  D.table(cols, R, { fs: 2.75, zebra: false, headFill: '#1f3864' });
+  if (intl) D.para(`Дотоод баримт — захиалагчид өгөхгүй. Өртөг ${money(c.cost)} ₮, ашиг ${money(c.net - c.cost)} ₮ (margin ${nf(c.marginPct || 0, 1)}%).`);
   const cond = [sc.incl ? 'Үнэд орсон: ' + sc.incl : '', sc.excl ? 'Үнэд ороогүй: ' + sc.excl : '', q.pay ? 'Төлбөрийн нөхцөл: ' + q.pay : '', `Санал ${until ? until + ' хүртэл' : q.valid + ' хоног'} хүчинтэй.`, q.note].filter(Boolean);
   D.box('НӨХЦӨЛ', cond);
   return D;
@@ -23161,15 +23216,15 @@ const erpIcon = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="
 /* apps and their menus: a route is a module, or module:tab */
 const ERP_APPS = [
   { k: 'home', n: 'Нүүр', ic: 'home', c: '#344054', items: [['dash', 'Хяналтын самбар']] },
-  { k: 'sales', n: 'Борлуулалт', ic: 'sales', c: '#e0650f', items: [['quotes', 'Үнийн санал'], ['docs:invoices', 'Нэхэмжлэх'], ['info:org', 'Харилцагч'], ['docs:forms', 'Маягт']] },
-  { k: 'mfg', n: 'Үйлдвэрлэл', ic: 'mfg', c: '#1d4ed8', items: [['jobs', 'Ажил'], ['mfg', 'Үйлдвэрлэлийн захиалга'], ['mfg:wc', 'Ажлын байр'], ['plan', 'Төлөвлөгөө'], ['docs:scopes', 'Хамрах хүрээ'], ['docs:dockets', 'Савлагааны жагсаалт']] },
-  { k: 'cut', n: 'Инженер', ic: 'cut', c: '#0e7490', items: [['eng', 'Тооцоолол'], ['eng:bolt', 'Боолт'], ['eng:dxf', 'DXF үүсгэгч'], ['eng:paint', 'Будгийн тооцоо'], ['eng:photo', 'Фото хэмжилт → DXF'], ['eng:parts', 'Стандарт эд анги'], ['eng:wps', 'WPS / PQR'], ['eng:sop', 'SOP заавар'], ['eng:rca', '5 Why · Fishbone'], ['eng:units', 'Нэгж хувиргагч'], ['nest', 'Лазер өрөлт'], ['bend', 'Нугалалт'], ['docs:kits', 'Иж бүрдэл']] },
+  { k: 'sales', n: 'Борлуулалт', ic: 'sales', c: '#e0650f', items: [['quotes', 'Үнийн санал'], ['docs:invoices', 'Нэхэмжлэх'], ['info:org', 'Харилцагч']] },
+  { k: 'mfg', n: 'Үйлдвэрлэл', ic: 'mfg', c: '#1d4ed8', items: [['jobs', 'Ажил', 'Ажил'], ['plan', 'Төлөвлөгөө', 'Ажил'], ['docs:scopes', 'Хамрах хүрээ', 'Ажил'], ['nest', 'Лазер өрөлт', 'Цех'], ['bend', 'Нугалалт', 'Цех'], ['mfg', 'Үйлдвэрлэлийн захиалга', 'Цех'], ['mfg:wc', 'Ажлын байр', 'Цех'], ['docs:kits', 'Иж бүрдэл', 'Хүргэлт'], ['docs:dockets', 'Савлагааны жагсаалт', 'Хүргэлт']] },
+  { k: 'cut', n: 'Инженер', ic: 'cut', c: '#0e7490', items: [['eng', 'Даац, бат бэх', 'Тооцоо'], ['eng:bolt', 'Боолт', 'Тооцоо'], ['eng:paint', 'Будгийн тооцоо', 'Тооцоо'], ['eng:units', 'Нэгж хувиргагч', 'Тооцоо'], ['eng:dxf', 'DXF үүсгэгч', 'Зураг, DXF'], ['eng:photo', 'Фото хэмжилт → DXF', 'Зураг, DXF'], ['eng:parts', 'Стандарт эд анги', 'Зураг, DXF'], ['eng:wps', 'WPS / PQR', 'Гагнуур, заавар'], ['eng:sop', 'SOP заавар', 'Гагнуур, заавар']] },
   { k: 'stock', n: 'Агуулах', ic: 'stock', c: '#15803d', items: [['stock', 'Агуулах'], ['docs:certs', 'Материалын гэрчилгээ']] },
   { k: 'buy', n: 'Худалдан авалт', ic: 'buy', c: '#b45309', items: [['po', 'Худалдан авалтын захиалга'], ['po:need', 'Хэрэгцээ (MRP)'], ['po:sup', 'Нийлүүлэгчийн үнэлгээ']] },
+  { k: 'qual', n: 'Чанар', ic: 'qual', c: '#be123c', items: [['mfg:qc', 'Шалгалт'], ['mfg:ncr', 'NCR'], ['eng:rca', '5 Why · Fishbone'], ['mfg:trace', 'Мөшгөлт'], ['mfg:gauge', 'Хэмжих багаж']] },
+  { k: 'team', n: 'Баг', ic: 'team', c: '#7c3aed', items: [['team', 'Даалгавар'], ['insp', 'Үзлэг · ХАБ'], ['ideas', 'Санаа, сайжруулалт']] },
   { k: 'rep', n: 'Тайлан', ic: 'rep', c: '#4338ca', items: [['rep', 'Ажлын ашиг'], ['rep:sales', 'Борлуулалт'], ['rep:cust', 'Захиалагчаар'], ['rep:mach', 'Машины ашиглалт']] },
-  { k: 'qual', n: 'Чанар', ic: 'qual', c: '#be123c', items: [['mfg:qc', 'Шалгалт'], ['mfg:ncr', 'NCR'], ['mfg:trace', 'Мөшгөлт'], ['mfg:gauge', 'Хэмжих багаж']] },
-  { k: 'team', n: 'Баг', ic: 'team', c: '#7c3aed', items: [['team', 'Даалгавар'], ['ideas', 'Санаа, сайжруулалт'], ['insp', 'Үзлэг · ХАБ']] },
-  { k: 'lib', n: 'Сан', ic: 'lib', c: '#b45309', items: [['info:cat', 'Үнийн сан'], ['info:std', 'Стандарт'], ['info:tpl', 'Загвар'], ['info:mach', 'Техник']] }
+  { k: 'lib', n: 'Сан, тохиргоо', ic: 'lib', c: '#b45309', items: [['info:cat', 'Үнийн сан'], ['info:std', 'Стандарт'], ['info:tpl', 'Загвар'], ['info:mach', 'Техник'], ['docs:forms', 'Маягт']] }
 ];
 const ERP = { route: 'dash', launch: false };
 const erpAppOf = r => ERP_APPS.find(a => a.items.some(i => i[0] === r)) || ERP_APPS.find(a => a.items.some(i => i[0].split(':')[0] === String(r).split(':')[0])) || ERP_APPS[0];
@@ -23551,6 +23606,98 @@ function erpIsoDlg() {
   if (!r) { try { const m0 = localStorage.getItem(KEY + ':mod'); r = m0 && m0 !== 'docs' ? m0 : 'dash'; } catch (e) { r = 'dash'; } }
   try { erpGo(r); } catch (e) { erpGo('dash'); }
 })();
+
+/* ================= Kh International — tidy-up: grouped menu, favourites + recent, quick create, hide unused, simpler job page =================
+   • Menu items carry a third field (group) → sub-headers inside an app («Тооцоо», «Зураг, DXF»…).
+   • ⭐ Favourites and the last 4 visited pages sit at the top of the sidebar; «+ Шинэ» creates the common records in one click.
+   • «✎ Цэс тохируулах» hides apps / items nobody uses (per computer) and sets favourites.
+   • Job page: «Энгийн / Бүрэн» view. Simple = only the cards needed every day are open, the rest fold to one line
+     (click the card header to open / close; remembered). Smart buttons with nothing in them are hidden. */
+const ORG = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('kh-org') || '{}'); } catch (e) { } return Object.assign({ fav: ['quotes', 'jobs', 'nest'], hide: [], recent: [], cards: {}, simple: true }, o); })();
+const orgSave = () => { try { localStorage.setItem('kh-org', JSON.stringify(ORG)); } catch (e) { } };
+const orgItem = k => { for (const a of ERP_APPS) { const i = a.items.find(x => x[0] === k); if (i) return [a, i]; } return null; };
+const orgHidden = k => ORG.hide.includes(k);
+/* remember visited pages */
+{ const _go = erpGo; erpGo = function (route) { const r = _go.apply(this, arguments); try { if (orgItem(route) && route !== 'dash') { ORG.recent = [route, ...ORG.recent.filter(x => x !== route)].slice(0, 6); orgSave(); } } catch (e) { } return r; }; }
+
+const ORG_NEW = [
+  ['Үнийн санал', 'quote', () => { const q = newQuote(); erpGo('quotes', { keep: 1 }); J.sel = q.id; J.sub = 'quote'; save(); renderJobs(); erpNav(); }],
+  ['Ажил', 'mfg', () => { const j = newJob(); erpGo('jobs', { keep: 1 }); J.sel = j.id; J.sub = 'main'; save(); renderJobs(); erpNav(); }],
+  ['Худалдан авалтын захиалга (PO)', 'buy', () => { const p = newPO({}); save(); poGo('po', p.id); }],
+  ['Чанарын шалгалт', 'qual', () => { const q = newQC({}); save(); mfGo('qc', q.id); }],
+  ['NCR — үл тохирол', 'qual', () => { const n = newNCR({}); save(); mfGo('ncr', n.id); }],
+  ['Даалгавар', 'task', () => { const t = newTask({}); save(); erpGo('team'); if (typeof TM !== 'undefined') { TM.sel = t.id; renderTeam(); } }],
+  ['Лазер өрөлт', 'cut', () => erpGo('nest')],
+  ['Хийх ажил / тэмдэглэл', 'task', () => { if (typeof mineDrawer === 'function') mineDrawer(true); }]];
+
+/* sidebar: same look as before + favourites, recent, groups, hidden items, «+ Шинэ», «✎ Цэс» */
+sbSync = function () {
+  const sb = $('#erpSb'); if (!sb) return; document.documentElement.toggleAttribute('data-sbmin', SB.min);
+  const r = ERP.route || 'dash', cur = erpAppOf(r);
+  const badge = { qual: typeof ncrs === 'function' ? ncrs().filter(n => n.st !== 'closed').length : 0, buy: typeof pos === 'function' ? pos().filter(poLate).length : 0, team: typeof tasks === 'function' ? tasks().filter(t => t.status !== 'done' && t.assignee === S.me).length : 0, mfg: topJobs().filter(j => !isQ(j) && !['done', 'given'].includes(j.status) && j.due && j.due < today()).length };
+  const fav = ORG.fav.filter(k => orgItem(k) && !orgHidden(k)), rec = ORG.recent.filter(k => orgItem(k) && !orgHidden(k) && !fav.includes(k)).slice(0, 4);
+  const qi = k => { const [a, i] = orgItem(k); return `<button data-erp="${k}" class="${k === r ? 'on' : ''}" style="--ac:${a.c}"><i class="sbq-dot"></i>${esc(i[1])}</button>`; };
+  const quick = SB.min ? '' : `<div class="sb-quick"><button class="sb-new" id="sbNew">+ Шинэ</button>${fav.length ? `<div class="sbq-h">⭐ Дуртай</div>${fav.map(qi).join('')}` : ''}${rec.length ? `<div class="sbq-h">🕘 Сүүлд</div>${rec.map(qi).join('')}` : ''}</div>`;
+  const apps = ERP_APPS.map(a => Object.assign({}, a, { items: a.items.filter(i => !orgHidden(i[0])) })).filter(a => a.items.length);
+  sb.querySelector('#sbNav').innerHTML = quick + apps.map(a => { const on = a.k === cur.k, open = on && !SB.min && a.items.length > 1 && (SB.open[a.k] ?? true);
+    let g0 = null; const items = a.items.map(([k, n, g]) => { const h = g && g !== g0 ? `<div class="sb-gh">${esc(g)}</div>` : ''; g0 = g || g0; return `${h}<button data-erp="${k}" class="${k === r ? 'on' : ''}">${esc(n)}<i class="sb-star${ORG.fav.includes(k) ? ' on' : ''}" data-star="${k}" title="${ORG.fav.includes(k) ? 'Дуртайгаас хасах' : 'Дуртайд нэмэх'}">★</i></button>`; }).join('');
+    return `<div class="sb-g${on ? ' on' : ''}${open ? ' open' : ''}"><button class="sb-i" data-sbapp="${a.k}" title="${esc(a.n)}" style="--ac:${a.c}"><i>${erpIcon(a.ic)}</i><span>${esc(a.n)}</span>${badge[a.k] ? `<em>${badge[a.k]}</em>` : ''}${a.items.length > 1 ? sbChev : ''}</button>
+      ${a.items.length > 1 ? `<div class="sb-sub"><div>${items}</div></div>` : ''}</div>`; }).join('') + (SB.min ? '' : `<button class="sb-edit" id="sbEdit">✎ Цэс тохируулах</button>`);
+  const td = typeof mineTodos === 'function' ? mineTodos('today').length : 0, late = typeof MINE !== 'undefined' ? MINE.todos.filter(t => !t.done && t.due && t.due < today()).length : 0;
+  sb.querySelector('#sbCard').innerHTML = `<div class="sbc-ic">📝</div><b>Миний жагсаалт</b><p>${td ? `Өнөөдөр <b>${td}</b> зүйл${late ? `, <b class="bad">${late}</b> хэтэрсэн` : ''}` : 'Өнөөдрийн жагсаалт хоосон 🎉'}</p><button class="sbc-b">+ Хийх ажил / тэмдэглэл</button>`;
+  sb.querySelector('.sbc-b').onclick = () => mineDrawer(true);
+  const dark = typeof erpThemeDark === 'function' && erpThemeDark(); sb.querySelector('#sbTg').classList.toggle('on', dark); sb.querySelector('#sbTgL').textContent = dark ? 'Харанхуй' : 'Цайвар';
+  const nb = sb.querySelector('#sbNew'); if (nb) nb.onclick = e => { e.stopPropagation(); orgNewMenu(nb); };
+  const ed = sb.querySelector('#sbEdit'); if (ed) ed.onclick = orgMenuDlg;
+  if (!sb._orgStar) { sb._orgStar = 1; sb.querySelector('#sbNav').addEventListener('click', e => { const s = e.target.closest('[data-star]'); if (!s) return; e.stopPropagation(); e.preventDefault(); const k = s.dataset.star; ORG.fav = ORG.fav.includes(k) ? ORG.fav.filter(x => x !== k) : [...ORG.fav, k]; orgSave(); sbSync(); }, true); }
+};
+function orgNewMenu(btn) {
+  let m = $('#orgNewM'); if (m) { m.remove(); return; }
+  m = document.createElement('div'); m.id = 'orgNewM'; m.className = 'org-newm';
+  m.innerHTML = ORG_NEW.map(([n, ic], i) => `<button data-on="${i}">${erpIcon(ic)}<span>${esc(n)}</span></button>`).join('');
+  document.body.appendChild(m); const b = btn.getBoundingClientRect(); m.style.left = b.left + 'px'; m.style.top = (b.bottom + 4) + 'px';
+  m.addEventListener('click', e => { const x = e.target.closest('[data-on]'); if (!x) return; m.remove(); ORG_NEW[+x.dataset.on][2](); });
+  setTimeout(() => document.addEventListener('click', function f(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', f); } }), 0);
+}
+function orgMenuDlg() {
+  const d = document.createElement('div'); d.className = 'skdlg';
+  d.innerHTML = `<div class="skbox jsu-box org-box"><div class="si-hd"><h3>✎ Цэс тохируулах</h3><button class="btn ghost sm" data-x>✕</button></div>
+    <p class="muted">Хэрэглэдэггүй хэсгийн чагтыг авбал цэснээс нуугдана (энэ компьютер дээр). ★ дарж дуртайд нэмнэ — цэсний дээд талд гарна. Өгөгдөл устахгүй.</p>
+    <div class="org-apps">${ERP_APPS.map(a => `<div class="org-app"><b style="color:${a.c}">${esc(a.n)}</b>${a.items.map(([k, n, g]) => `<label class="org-it"><input type="checkbox" data-show="${k}"${orgHidden(k) ? '' : ' checked'}${k === 'dash' ? ' disabled' : ''}><span>${esc(n)}${g ? ` <small class="muted">· ${esc(g)}</small>` : ''}</span><i class="sb-star${ORG.fav.includes(k) ? ' on' : ''}" data-fav="${k}">★</i></label>`).join('')}</div>`).join('')}</div>
+    <div class="si-ft"><button class="btn ghost" id="orgReset">Анхны байдалд</button><button class="btn primary" data-x>Болсон</button></div></div>`;
+  document.body.appendChild(d); const close = () => { d.remove(); sbSync(); erpNav(); };
+  d.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', close)); d.addEventListener('click', e => { if (e.target === d) close(); });
+  d.addEventListener('change', e => { const k = e.target.dataset.show; if (!k) return; ORG.hide = e.target.checked ? ORG.hide.filter(x => x !== k) : [...ORG.hide, k]; orgSave(); sbSync(); });
+  d.addEventListener('click', e => { const s = e.target.closest('[data-fav]'); if (!s) return; e.preventDefault(); const k = s.dataset.fav; ORG.fav = ORG.fav.includes(k) ? ORG.fav.filter(x => x !== k) : [...ORG.fav, k]; s.classList.toggle('on', ORG.fav.includes(k)); orgSave(); sbSync(); });
+  d.querySelector('#orgReset').addEventListener('click', () => { ORG.hide = []; ORG.fav = ['quotes', 'jobs', 'nest']; orgSave(); d.remove(); orgMenuDlg(); sbSync(); });
+}
+/* the app launcher and the top menu skip hidden items too */
+{ const _en = erpNav; erpNav = function () { const r = _en.apply(this, arguments); try { $$('#erpNav .erp-menu [data-erp]').forEach(b => { if (orgHidden(b.dataset.erp)) b.remove(); }); } catch (e) { } return r; }; }
+
+/* ---------- job page: simple / full view, foldable cards ---------- */
+const ORG_FOLD = ['Төсөв', 'Агуулахаас зарцуулсан', 'Даалгавар', 'Ажлын загвар', 'Түүх', 'Фолдер', 'Худалдан авалт', 'Бүрэлдэхүүн'];
+const orgCardKey = c => { const h = c.querySelector(':scope > .bcard-h'); if (!h) return ''; const t = [...h.childNodes].map(n => n.nodeType === 3 ? n.textContent : (n.matches && n.matches('button,.pill,span.sp,small,select,input,a') ? '' : n.textContent)).join('').replace(/[\d·%₮/]+/g, '').replace(/^[^\wА-Яа-яӨөҮүЁё]+/, '').trim(); return t.split(/\s+/).slice(0, 3).join(' '); };
+function orgJobPage() {
+  const el = $('#jobsMain'), job = findJob(J.sel); if (!el || !job || isQ(job)) return;
+  const sheet = el.querySelector('.erp-sheet'); if (!sheet || sheet.dataset.org) return; sheet.dataset.org = 1;
+  /* view switch */
+  const sw = document.createElement('div'); sw.className = 'org-view';
+  sw.innerHTML = `<span class="seg"><button data-ov="1" class="${ORG.simple ? 'on' : ''}" title="Өдөр бүр хэрэглэдэг хэсгүүд л нээлттэй">Энгийн</button><button data-ov="0" class="${ORG.simple ? '' : 'on'}" title="Бүх хэсэг нээлттэй">Бүрэн</button></span><button class="btn sm ghost" data-ofold="all">Бүгдийг хураах</button><button class="btn sm ghost" data-ofold="none">Бүгдийг дэлгэх</button>`;
+  sheet.prepend(sw);
+  const cards = [...sheet.querySelectorAll(':scope > .jcard')].filter(c => c.querySelector(':scope > .bcard-h'));
+  const shut = c => { const k = orgCardKey(c); if (!k) return false; if (ORG.cards[k] != null) return ORG.cards[k]; return ORG.simple && ORG_FOLD.some(f => k.startsWith(f)); };
+  cards.forEach(c => { const k = orgCardKey(c); if (!k) return; c.classList.add('org-fold'); c.classList.toggle('org-shut', shut(c));
+    c.querySelector(':scope > .bcard-h').addEventListener('click', e => { if (e.target.closest('button,a,select,input,label,summary')) return; const s = !c.classList.contains('org-shut'); c.classList.toggle('org-shut', s); ORG.cards[k] = s; orgSave(); }); });
+  sw.addEventListener('click', e => { const b = e.target.closest('[data-ov],[data-ofold]'); if (!b) return;
+    if (b.dataset.ov != null) { ORG.simple = b.dataset.ov === '1'; ORG.cards = {}; orgSave(); }
+    else cards.forEach(c => { const k = orgCardKey(c); if (k) ORG.cards[k] = b.dataset.ofold === 'all'; });
+    orgSave(); renderJobMain(); });
+  /* smart buttons: hide empty ones in simple view */
+  if (ORG.simple) { const sm = el.querySelector('.erp-smart'); if (sm) { let n = 0; sm.querySelectorAll('[data-sm]').forEach(b => { const v = (b.querySelector('.v') || {}).textContent || ''; if (/^(0|—|0\/0|0%)$/.test(v.trim()) && !['quote', 'scope', 'chat'].includes(b.dataset.sm)) { b.hidden = true; n++; } });
+    if (n) { const m = document.createElement('button'); m.className = 'org-more'; m.textContent = `+${n}`; m.title = 'Хоосон товчнуудыг харуулах'; m.addEventListener('click', () => { sm.querySelectorAll('[data-sm][hidden]').forEach(b => b.hidden = false); m.remove(); }); sm.appendChild(m); } } }
+}
+{ const _rjm = renderJobMain; renderJobMain = function () { const r = _rjm.apply(this, arguments); try { orgJobPage(); } catch (e) { console.error(e); } return r; }; }
+setTimeout(() => { try { sbSync(); erpNav(); } catch (e) { } }, 0);
 
 </script>
 

@@ -122,7 +122,7 @@ async function kdoc(opt) {
       const rh = Math.max(o.minRh || 0, Math.max(1, ...ls.map(l => l.length)) * lh + 2 * pad);
       if (D.y + rh > PH - 14) { D.page(); head(); }
       const x = D.x; x.fillStyle = fill || (ri % 2 && o.zebra !== false ? DC.zebra : '#fff'); x.fillRect(X0, D.y, W, rh);
-      let cx = X0; x.textBaseline = 'middle'; x.fillStyle = DC.ink;
+      let cx = X0; x.textBaseline = 'middle'; x.fillStyle = (!Array.isArray(r) && r.color) || DC.ink;
       cols.forEach((c, j) => { x.font = fonts[j]; x.textAlign = c.a === 'r' ? 'right' : c.a === 'c' ? 'center' : 'left'; ls[j].forEach((l, k) => x.fillText(l, c.a === 'r' ? cx + ws[j] - pad : c.a === 'c' ? cx + ws[j] / 2 : cx + pad, D.y + pad + lh * (k + 0.5))); cx += ws[j]; });
       x.strokeStyle = DC.line; x.lineWidth = 0.2; cx = X0; x.beginPath(); cols.forEach((c, j) => { x.moveTo(cx, D.y); x.lineTo(cx, D.y + rh); cx += ws[j]; }); x.moveTo(cx, D.y); x.lineTo(cx, D.y + rh); x.moveTo(X0, D.y + rh); x.lineTo(X0 + W, D.y + rh); x.stroke();
       D.y += rh;
