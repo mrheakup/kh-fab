@@ -309,6 +309,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
 .shcard.on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
 .shname{font-weight:600;font-size:15px}
 .tbody{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}
+.tagtpl{display:flex;flex-wrap:wrap;gap:6px}.tagtpl button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--acc,#e0650f);cursor:pointer;font:inherit;font-size:11px;min-width:64px}.tagtpl button span{color:var(--ink-2)}.tagtpl button.on{border-color:var(--acc,#e0650f);box-shadow:0 0 0 2px rgba(224,101,15,.25)}.tagbar{display:flex;align-items:center;gap:10px;font-size:13px}
 .tprev{width:100%;height:300px;background:var(--surface-2);border-radius:6px;display:block}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .seg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -1842,7 +1843,7 @@ tr.pm-over td{background:rgba(220,38,38,.06)}tr.pm-soon td{background:rgba(245,1
     <header><b id="tTitle">Текст нэмэх</b><button class="x" id="tX" aria-label="Хаах">×</button></header>
     <div class="body tbody">
       <div class="fields">
-        <label class="fld">Текст<textarea id="tText" rows="2" class="inp" style="resize:vertical;font-size:16px">Kh International</textarea></label>
+        <label class="fld" id="tTextLbl">Текст<textarea id="tText" rows="2" class="inp" style="resize:vertical;font-size:16px">Kh International</textarea></label>
         <div class="grid2">
           <label class="fld">Фонт<select id="tFont"></select></label>
           <label class="fld">Өөрийн фонт (TTF, OTF)<input id="tFontFile" type="file" accept=".ttf,.otf,.woff"></label>
@@ -1851,7 +1852,10 @@ tr.pm-over td{background:rgba(220,38,38,.06)}tr.pm-soon td{background:rgba(245,1
           <button data-m="letters" class="on">Тусдаа үсэг</button>
           <button data-m="sign">Холбоотой самбар</button>
           <button data-m="plate">Хавтан дээр stencil</button>
+          <button data-m="tag">🏷 Tag (шошго)</button>
         </div>
+        <div class="tagtpl" id="tTagT" data-for="tag"></div>
+        <div class="tagbar" data-for="tag"><button class="btn sm" id="tTagStock" type="button" title="Үлдэгдэл, хаягдал, партын зузаанаар 10T, 14T… жагсаалт үүсгэнэ">⇣ Зузаанаар жагсаах</button><label>тус бүр <input id="tTagN" type="number" min="1" value="5" style="width:56px"> ш</label></div>
         <p class="note" id="tModeNote"></p>
         <div class="grid3">
           <label class="fld">Том үсгийн өндөр, мм<input id="tH" type="number" min="3" step="1" value="80"></label>
@@ -1860,10 +1864,13 @@ tr.pm-over td{background:rgba(220,38,38,.06)}tr.pm-soon td{background:rgba(245,1
           <label class="fld">Байрлал<select id="tAlign"><option value="left">Зүүн</option><option value="center" selected>Төв</option><option value="right">Баруун</option></select></label>
           <label class="fld" data-for="sign">Холбох туузны өндөр, мм<input id="tBar" type="number" min="0" step="1" value="12"></label>
           <label class="fld" data-for="sign">Туузны илүүдэл, мм<input id="tBarPad" type="number" min="0" step="1" value="10"></label>
-          <label class="fld" data-for="plate">Хавтангийн захын зай, мм<input id="tMargin" type="number" min="2" step="1" value="30"></label>
-          <label class="fld" data-for="plate">Булангийн радиус, мм<input id="tRad" type="number" min="0" step="1" value="10"></label>
-          <label class="fld" data-for="plate">Бэхэлгээний нүх Ø (0 = үгүй)<input id="tHole" type="number" min="0" step="1" value="10"></label>
-          <label class="fld" data-for="plate">Гүүрийн өргөн, мм (0 = үгүй)<input id="tBridge" type="number" min="0" step="0.5" value="6"></label>
+          <label class="fld" data-for="plate tag">Хавтангийн захын зай, мм<input id="tMargin" type="number" min="2" step="1" value="30"></label>
+          <label class="fld" data-for="plate tag">Булангийн радиус, мм<input id="tRad" type="number" min="0" step="1" value="10"></label>
+          <label class="fld" data-for="plate tag">Бэхэлгээний / өлгөх нүх Ø (0 = үгүй)<input id="tHole" type="number" min="0" step="1" value="10"></label>
+          <label class="fld" data-for="plate tag">Гүүрийн өргөн, мм (0 = үгүй)<input id="tBridge" type="number" min="0" step="0.5" value="6"></label>
+          <label class="fld" data-for="tag">Шошгоны өргөн, мм<input id="tTagW" type="number" min="10" step="1" value="40"></label>
+          <label class="fld" data-for="tag">Шошгоны өндөр, мм<input id="tTagH" type="number" min="10" step="1" value="100"></label>
+          <label class="fld" data-for="tag">Текстийн чиглэл<select id="tTagDir"><option value="auto">Автомат (том гарахаар)</option><option value="h">Хэвтээ</option><option value="v">Босоо (90°)</option></select></label>
           <label class="fld">Тоо ширхэг<input id="tQty" type="number" min="1" value="1"></label>
         </div>
         <div class="err" id="tErr"></div>
@@ -8878,7 +8885,34 @@ const I18N_EN = {
  "хоногт дуусна": "days to expiry",
  "үнийн санал": "quotation",
  "үнийн саналын хугацаа дууссан / дуусах гэж байна": "quotations expired / expiring",
- "Үнийн санал → «Хугацаа дууссан» шүүлтүүр": "Quotations → «Expired» filter"
+ "Үнийн санал → «Хугацаа дууссан» шүүлтүүр": "Quotations → «Expired» filter",
+ "Нуман орой": "Arched top",
+ "Капсул": "Capsule",
+ "Ангархай нүх": "Slotted hole",
+ "Дөрвөлжин нүх": "Square hole",
+ "Лааны хэлбэр": "Bulb",
+ "🏷 Tag (шошго)": "🏷 Tag",
+ "Шошго (мөр бүр нэг шошго)": "Tags (one per line)",
+ "Зузаанаар жагсаах": "List by thickness",
+ "тус бүр": "each",
+ "Үлдэгдэл, хаягдал, партын зузаанаар 10T, 14T… жагсаалт үүсгэнэ": "Builds a 10T, 14T… list from the thicknesses of stock, remnants and parts",
+ "Шошгоны өргөн, мм": "Tag width, mm",
+ "Шошгоны өндөр, мм": "Tag height, mm",
+ "Текстийн чиглэл": "Text direction",
+ "Автомат (том гарахаар)": "Automatic (largest text)",
+ "Хэвтээ": "Horizontal",
+ "Босоо (90°)": "Vertical (90°)",
+ "Бэхэлгээний / өлгөх нүх Ø (0 = үгүй)": "Fixing / hanging hole Ø (0 = none)",
+ "Зузаан олдсонгүй": "No thicknesses found",
+ "Загвараа сонгоод өргөн, өндрөө оруулна. Мөр бүр нэг шошго: «14T», «14T ×5» (5 ширхэг), «R-{1..20}» (R-1 … R-20), «|» = хоёр дахь мөр. Текст нүхний доор зүсэгдэж, багтахгүй бол өөрөө жижгэрнэ.": "Choose a template and enter the width and height. One tag per line: «14T», «14T ×5» (5 pcs), «R-{1..20}» (R-1 … R-20), «|» = second line. The text is cut below the hole and shrinks automatically if it does not fit.",
+ "Шошгоны текст хоосон байна": "Tag text is empty",
+ "Нэг удаад 300-аас олон шошго — жагсаалтаа хуваана уу": "More than 300 tags at once — split the list",
+ "Лааны хэлбэрт өндөр нь өргөнөөс 1.4 дахин их байх ёстой": "For the bulb shape the height must be at least 1.4 × the width",
+ "Текст орох зай алга — хэмжээгээ томруулах эсвэл нүхээ багасгана уу": "No room for the text — enlarge the tag or reduce the hole",
+ "шошгонд текст багтахгүй тул жижгэрүүлэв (хамгийн бага": "tags: text reduced to fit (smallest",
+ "Текст хэт жижиг (<4 мм) — лазерээр цэвэр зүсэгдэхгүй байж магадгүй": "Text too small (<4 mm) — may not cut cleanly",
+ "жижиг хэсэг унана (үсгийн дотор) — stencil фонт эсвэл гүүр хэрэглэнэ үү": "small pieces will drop out (letter counters) — use a stencil font or bridges",
+ "фонтод байхгүй": "missing in font"
 };
 /* ================= KH Fab — language (МН / EN) and theme (Day / Night) =================
    The UI is written in Mongolian. In English mode every Mongolian fragment that reaches the
@@ -9959,7 +9993,8 @@ function buildTextParts(o) {
       parts.push({ name: label + o.text.split('\n')[li].slice(0, 24), qty: 1, ...toPart(u[0]) });
       if (u.length > 1) { warn.push(`${u.length - 1} салангид хэсэг (цэг, тэмдэг) тусдаа парт болсон`); u.slice(1).forEach((s, i) => parts.push({ name: `${label}хэсэг ${i + 1}`, qty: 1, ...toPart(s) })); }
     }
-  } else {
+  } else if (o.mode === 'tag') return buildTagParts(o);
+  else {
     let cut = unionShapes(L.glyphs.flatMap(g => g.shapes));
     if (o.bridge > 0) cut = bridgeShapes(cut, o.bridge);
     if (cut.some(s => s.holes.length)) warn.push('Зарим үсгийн дотор хэсэг унах эрсдэлтэй — гүүрийн өргөнийг нэмнэ үү');
@@ -9972,6 +10007,89 @@ function buildTextParts(o) {
   return { parts, warn };
 }
 function polyArea(r) { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; }
+
+/* ---------- 🏷 tags: one stencil-cut tag per line, with a hanging hole ----------
+   Line format: «14T», «14T ×5» (5 pcs), «R-{1..20}» (R-1 … R-20, «{01..20}» keeps the zeros), «|» = second line. */
+function parseTagLines(txt) {
+  const out = [];
+  String(txt || '').split(/\n|,|;/).forEach(raw => {
+    let ln = raw.trim(); if (!ln) return;
+    let n = 1; const m = ln.match(/^(.*?)\s*[x×*]\s*(\d+)$/i); if (m && m[1].trim()) { ln = m[1].trim(); n = Math.max(1, +m[2]); }
+    const r = ln.match(/\{(\d+)\.\.(\d+)\}/);
+    if (r) { const a = +r[1], b = +r[2], pad = r[1].length > 1 && r[1][0] === '0' ? r[1].length : 0, st = a <= b ? 1 : -1;
+      for (let i = a, k = 0; k < 500 && (st > 0 ? i <= b : i >= b); i += st, k++) out.push({ text: ln.replace(r[0], String(i).padStart(pad, '0')).replace(/\|/g, '\n'), n }); }
+    else out.push({ text: ln.replace(/\|/g, '\n'), n });
+  });
+  /* the same tag twice → one part with the summed quantity */
+  const M = new Map(); out.forEach(t => M.set(t.text, (M.get(t.text) || 0) + t.n)); return [...M].map(([text, n]) => ({ text, n }));
+}
+/* tag templates (door-hanger style). Outline + hanging opening are polygons, y up, origin bottom-left. */
+const TAG_T = [['rect', 'Тэгш өнцөгт'], ['arch', 'Нуман орой'], ['pill', 'Капсул'], ['oval', 'Зууван'], ['slot', 'Ангархай нүх'], ['hook', 'Дэгээ'], ['window', 'Дөрвөлжин нүх'], ['bulb', 'Лааны хэлбэр']];
+const tgArc = (cx, cy, rx, ry, a0, a1, out, n) => { n = n || Math.max(8, Math.ceil(Math.abs(a1 - a0) / (Math.PI / 36))); for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; out.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); } return out; };
+const tgRound = (x0, y0, x1, y1, r) => { r = Math.max(0, Math.min(r, (x1 - x0) / 2 - 0.01, (y1 - y0) / 2 - 0.01)); if (r < 0.05) return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  const o = []; tgArc(x1 - r, y0 + r, r, r, -Math.PI / 2, 0, o); tgArc(x1 - r, y1 - r, r, r, 0, Math.PI / 2, o); tgArc(x0 + r, y1 - r, r, r, Math.PI / 2, Math.PI, o); tgArc(x0 + r, y0 + r, r, r, Math.PI, Math.PI * 1.5, o); return o; };
+const tgCircle = (cx, cy, r) => tgArc(cx, cy, r, r, 0, Math.PI * 2, [], 72).slice(0, -1);
+/* returns {body:[rings], cut:[rings], area:{x0,y0,x1,y1}} */
+function tagGeom(t, W, H, o) {
+  const d = t === 'hook' ? Math.max(+o.hole || 0, W * 0.55) : Math.max(0, +o.hole || 0), r = Math.max(0, +o.radius || 0), m = Math.max(1, +o.margin || 4), e = Math.max(3, d * 0.45), cx = W / 2;
+  let body = [], cut = [], hy = H - e - d / 2, area;
+  if (t === 'arch') { const R = W / 2, yb = Math.max(0, H - R - r - 1); body = [tgRound(0, 0, W, H - R, r), [[0, yb], [W, yb], ...tgArc(cx, H - R, R, R, 0, Math.PI, [])]]; hy = H - R; }
+  else if (t === 'pill') { const R = W / 2, p = []; tgArc(cx, H - R, R, R, 0, Math.PI, p); tgArc(cx, R, R, R, Math.PI, Math.PI * 2, p); body = [p]; hy = H - R; }
+  else if (t === 'oval') { body = [tgArc(cx, H / 2, W / 2, H / 2, 0, Math.PI * 2, [], 120).slice(0, -1)]; hy = H - Math.max(e + d / 2, W * 0.42); }
+  else if (t === 'bulb') { const R = W / 2, nw = Math.max(d + 2 * e, W * 0.62); body = [tgCircle(cx, R, R), tgRound(cx - nw / 2, R, cx + nw / 2, H, Math.max(r, nw * 0.2))]; }
+  else body = [tgRound(0, 0, W, H, r)];
+  if (d > 0) {
+    if (t === 'window') cut.push(tgRound(cx - d / 2, hy - d / 2, cx + d / 2, hy + d / 2, d * 0.15));
+    else if (t === 'bulb') { cut.push(tgCircle(cx, hy, d / 2)); const sw = d * 0.45; cut.push(tgRound(cx - sw / 2, hy - d * 1.05, cx + sw / 2, hy, sw / 2)); }
+    else cut.push(tgCircle(cx, hy, d / 2));
+    if (t === 'slot') { const sw = Math.max(2, d * 0.3); cut.push([[cx, hy - sw / 2], [W + 2, hy - sw / 2], [W + 2, hy + sw / 2], [cx, hy + sw / 2]]); }
+    if (t === 'hook') { const sw = Math.max(3, d * 0.42), a = Math.PI * 1.2, L = W + d, ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
+      cut.push([[cx + nx * sw / 2, hy + ny * sw / 2], [cx + ux * L + nx * sw / 2, hy + uy * L + ny * sw / 2], [cx + ux * L - nx * sw / 2, hy + uy * L - ny * sw / 2], [cx - nx * sw / 2, hy - ny * sw / 2]]); }
+  }
+  const holeBot = d > 0 ? hy - d / 2 - (t === 'bulb' ? d * 0.6 : t === 'hook' ? d * 0.9 : 0) : H - m;
+  if (t === 'bulb') { const R = W / 2, s = R * 1.3; area = { x0: cx - s / 2, y0: R - s / 2.2, x1: cx + s / 2, y1: Math.min(holeBot - m, R + s / 2.2) }; }
+  else if (t === 'oval') { const yTop = holeBot - m, yb = H * 0.12, wy = Math.min(yTop - H / 2, H / 2 - yb), hw = W / 2 * Math.sqrt(Math.max(0.05, 1 - (wy / (H / 2)) ** 2)) - m; area = { x0: cx - hw, y0: yb, x1: cx + hw, y1: yTop }; }
+  else if (t === 'pill') area = { x0: m, y0: W * 0.22, x1: W - m, y1: holeBot - m };
+  else area = { x0: m, y0: m, x1: W - m, y1: holeBot - m };
+  return { body, cut, area };
+}
+const tagSvg = (t, w = 30, h = 54) => { const g = tagGeom(t, 40, 100, { hole: 14, radius: 5, margin: 4 }), k = Math.min(w / 40, h / 100), pth = R => R.map(r => 'M' + r.map(p => `${(p[0] * k).toFixed(1)} ${(h - p[1] * k).toFixed(1)}`).join('L') + 'Z').join('');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${pth(g.body)}" fill="currentColor" opacity=".85"/><path d="${pth(g.cut)}" fill="var(--surface,#fff)"/></svg>`; };
+function buildTagParts(o) {
+  const C = ClipperLib, warn = [], T = parseTagLines(o.text); if (!T.length) throw new Error('Шошгоны текст хоосон байна');
+  if (T.length > 300) throw new Error('Нэг удаад 300-аас олон шошго — жагсаалтаа хуваана уу');
+  const W = Math.max(10, +o.tagW || 40), H = Math.max(10, +o.tagH || 100), t = o.tagT || 'rect';
+  if (t === 'bulb' && H < W * 1.4) warn.push('Лааны хэлбэрт өндөр нь өргөнөөс 1.4 дахин их байх ёстой');
+  const G = tagGeom(t, W, H, o), A = G.area, aw = A.x1 - A.x0, ah = A.y1 - A.y0;
+  if (aw < 3 || ah < 3) throw new Error('Текст орох зай алга — хэмжээгээ томруулах эсвэл нүхээ багасгана уу');
+  const body = unionShapes(G.body.map(r => ({ outer: r, holes: [] })));
+  let shrunk = 0, hMin = Infinity;
+  /* text fitted into the area: shrinks until it fits; «auto» direction takes whichever (0° / 90°) gives the bigger text */
+  const fit = (text, vert) => { let h = o.h, L, cut, bb;
+    for (let k = 0; k < 5; k++) {
+      L = layoutText(Object.assign({}, o, { text, h, mode: 'plate' })); if (!L.glyphs.length) return null;
+      cut = unionShapes(L.glyphs.flatMap(g => g.shapes)); if (o.bridge > 0) cut = bridgeShapes(cut, o.bridge);
+      if (vert) cut = cut.map(s => ({ outer: s.outer.map(p => [-p[1], p[0]]), holes: s.holes.map(q => q.map(p => [-p[1], p[0]])) }));
+      bb = shapesBB(cut); const f = Math.min(1, aw / (bb.x1 - bb.x0), ah / (bb.y1 - bb.y0)); if (f > 0.985) break; h *= f * 0.98;
+    } return { h, L, cut, bb }; };
+  const parts = T.map(tt => {
+    const dir = o.tagDir || 'auto'; let F = fit(tt.text, dir === 'v'); if (!F) return null;
+    if (dir === 'auto') { const V = fit(tt.text, true); if (V && V.h > F.h * 1.05) F = V; }
+    const { h, L, cut, bb } = F;
+    if (L.missing.length) warn.push(`«${tt.text}»: фонтод байхгүй ${L.missing.join(' ')}`);
+    if (h < o.h * 0.98) { shrunk++; hMin = Math.min(hMin, h); }
+    if (h < 4) warn.push('Текст хэт жижиг (<4 мм) — лазерээр цэвэр зүсэгдэхгүй байж магадгүй');
+    const dx = (A.x0 + A.x1) / 2 - (bb.x0 + bb.x1) / 2, dy = (A.y0 + A.y1) / 2 - (bb.y0 + bb.y1) / 2;
+    const txt = cut.flatMap(s => [s.outer.map(p => [p[0] + dx, p[1] + dy]), ...s.holes.map(q => q.map(p => [p[0] + dx, p[1] + dy]))]);
+    const res = clipRun(body.flatMap(shapeRings), G.cut.concat(txt), C.ClipType.ctDifference, C.PolyFillType.pftNonZero).sort((a, b) => Math.abs(polyArea(b.outer)) - Math.abs(polyArea(a.outer)));
+    if (!res.length) return null;
+    if (res.length > 1) warn.push(`«${tt.text}»: ${res.length - 1} жижиг хэсэг унана (үсгийн дотор) — stencil фонт эсвэл гүүр хэрэглэнэ үү`);
+    return { name: 'Tag ' + tt.text.replace(/\n/g, ' / '), qty: tt.n, ...toPart(res[0], 0.02) };
+  }).filter(Boolean);
+  if (!parts.length) throw new Error('Текст хоосон байна');
+  if (shrunk) warn.unshift(`${shrunk} шошгонд текст багтахгүй тул жижгэрүүлэв (хамгийн бага ${nf(hMin, 1)} мм)`);
+  return { parts, warn: [...new Set(warn)].slice(0, 6) };
+}
 
 /* ================= KH Fab — laser features: marking, micro-joints, checks, G-code ================= */
 
@@ -11873,15 +11991,23 @@ let tMode = 'letters', tRes = null, tTimer = 0;
 const T_NOTES = {
   letters: 'Үсэг бүр тусдаа парт болно. Ижил үсгүүдийг тоогоор нь нэгтгэнэ.',
   sign: 'Мөр бүрийн үсгүүдийг доороо туузаар холбож нэг самбар болгоно.',
-  plate: 'Хавтан дээр текстийг нүх болгон зүснэ. Гүүр нь О, А, Ө зэрэг үсгийн дотор хэсгийг унахаас хамгаална. Жинхэнэ stencil фонтод гүүр шаардлагагүй.'
+  plate: 'Хавтан дээр текстийг нүх болгон зүснэ. Гүүр нь О, А, Ө зэрэг үсгийн дотор хэсгийг унахаас хамгаална. Жинхэнэ stencil фонтод гүүр шаардлагагүй.',
+  tag: 'Загвараа сонгоод өргөн, өндрөө оруулна. Мөр бүр нэг шошго: «14T», «14T ×5» (5 ширхэг), «R-{1..20}» (R-1 … R-20), «|» = хоёр дахь мөр. Текст нүхний доор зүсэгдэж, багтахгүй бол өөрөө жижгэрнэ.'
 };
+const tTexts = {};
 function fontOptions() {
   const g = (grp, label) => `<optgroup label="${label}">${FONTS.filter(f => f.group === grp).map(f => `<option value="${esc(f.name)}">${esc(f.name)}</option>`).join('')}</optgroup>`;
   return g('mn', 'Кирилл, монгол үсэгтэй') + g('stencil', 'Stencil (латин үсэг)') + (customFonts.length ? `<optgroup label="Өөрийн фонт">${customFonts.map((f, i) => `<option value="custom:${i}">${esc(f.name)}</option>`).join('')}</optgroup>` : '');
 }
 function setTMode(m) {
+  const was = tMode, ta = $('#tText'); tTexts[was] = ta.value;
+  if (m !== was && (m === 'tag' || was === 'tag')) ta.value = tTexts[m] != null ? tTexts[m] : m === 'tag' ? (S.tagText || '10T ×5\n14T ×5\n18T ×5') : 'Kh International';
   tMode = m; $$('#tMode button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  $$('#tmodal [data-for]').forEach(el => el.hidden = el.dataset.for !== m);
+  $$('#tmodal [data-for]').forEach(el => el.hidden = !el.dataset.for.split(' ').includes(m));
+  $('#tTextLbl').firstChild.textContent = m === 'tag' ? 'Шошго (мөр бүр нэг шошго)' : 'Текст';
+  if (m === 'tag' && was !== 'tag') { const f = FONTS.find(z => z.group === 'stencil' && z.name === 'Saira Stencil') || FONTS.find(z => z.group === 'stencil'); if (f && !FONTS.some(z => z.group === 'stencil' && z.name === $('#tFont').value)) $('#tFont').value = f.name;
+    $('#tH').value = 20; $('#tMargin').value = 4; $('#tRad').value = 5; $('#tHole').value = 14; $('#tBridge').value = 0; }
+  if (m === 'tag' && window.ClipperLib) $('#tTagT').innerHTML = TAG_T.map(([k, n]) => `<button type="button" data-tt="${k}" class="${(S.tagT || 'rect') === k ? 'on' : ''}" title="${esc(n)}">${tagSvg(k)}<span>${esc(n)}</span></button>`).join('');
   $('#tModeNote').textContent = T_NOTES[m];
 }
 async function openText() {
@@ -11893,7 +12019,7 @@ async function openText() {
 }
 function textOpts() {
   return { text: $('#tText').value, font: $('#tFont').value, mode: tMode, h: Math.max(3, +$('#tH').value || 50), spacing: +$('#tSp').value || 0, lead: Math.max(1, +$('#tLead').value || 1.6), align: $('#tAlign').value,
-    bar: Math.max(0, +$('#tBar').value || 0), barPad: Math.max(0, +$('#tBarPad').value || 0), margin: Math.max(2, +$('#tMargin').value || 20), radius: Math.max(0, +$('#tRad').value || 0), hole: Math.max(0, +$('#tHole').value || 0), bridge: Math.max(0, +$('#tBridge').value || 0) };
+    bar: Math.max(0, +$('#tBar').value || 0), barPad: Math.max(0, +$('#tBarPad').value || 0), margin: Math.max(2, +$('#tMargin').value || 20), radius: Math.max(0, +$('#tRad').value || 0), hole: Math.max(0, +$('#tHole').value || 0), bridge: Math.max(0, +$('#tBridge').value || 0), tagT: S.tagT || 'rect', tagW: +$('#tTagW').value || 40, tagH: +$('#tTagH').value || 100, tagDir: $('#tTagDir').value };
 }
 function updateText() {
   clearTimeout(tTimer);
@@ -11924,7 +12050,15 @@ function drawTextPreview(parts) {
 }
 $('#btnText').addEventListener('click', openText);
 $('#tMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setTMode(b.dataset.m); if (b.dataset.m === 'plate') { const f = FONTS.find(z => z.name === $('#tFont').value); $('#tBridge').value = f && f.group === 'stencil' ? 0 : Math.max(3, +S.defThk || 3); } updateText(); });
-['tText', 'tFont', 'tH', 'tSp', 'tLead', 'tAlign', 'tBar', 'tBarPad', 'tMargin', 'tRad', 'tHole', 'tBridge'].forEach(id => $('#' + id).addEventListener('input', updateText));
+['tText', 'tFont', 'tH', 'tSp', 'tLead', 'tAlign', 'tBar', 'tBarPad', 'tMargin', 'tRad', 'tHole', 'tBridge', 'tTagW', 'tTagH', 'tTagDir'].forEach(id => $('#' + id).addEventListener('input', updateText));
+$('#tTagT').addEventListener('click', e => { const b = e.target.closest('[data-tt]'); if (!b) return; S.tagT = b.dataset.tt; $$('#tTagT button').forEach(x => x.classList.toggle('on', x === b)); if (b.dataset.tt === 'bulb' && +$('#tTagH').value < +$('#tTagW').value * 1.6) $('#tTagH').value = Math.round(+$('#tTagW').value * 2); updateText(); });
+/* tag list from the thicknesses in remnants, parts and stock: «10T», «14T»… */
+$('#tTagStock').addEventListener('click', () => {
+  const T = new Set(); (S.remnants || []).forEach(r => +r.thk && T.add(+r.thk)); (S.parts || []).forEach(p => +p.thk && T.add(+p.thk)); if (+S.defThk) T.add(+S.defThk);
+  try { if (typeof stkItems === 'function') stkItems().forEach(i => { const t = +(i.thk || (String(i.name || '').match(/(\d+(?:\.\d+)?)\s*мм/) || [])[1]); if (t && /лист|хавтан|plate|hardox|nm\d|q\d{3}/i.test(i.name || '')) T.add(t); }); } catch (e) { }
+  const L = [...T].filter(t => t > 0 && t <= 200).sort((a, b) => a - b); if (!L.length) { toast('Зузаан олдсонгүй'); return; }
+  const n = Math.max(1, Math.round(+$('#tTagN').value || 1)); $('#tText').value = L.map(t => `${String(t).replace('.', ',')}T${n > 1 ? ' ×' + n : ''}`).join('\n'); updateText();
+});
 $('#tFontFile').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try { await ensureTextLibs(); const font = opentype.parse(await f.arrayBuffer()); customFonts.push({ name: f.name.replace(/\.[^.]+$/, ''), font }); $('#tFont').innerHTML = fontOptions(); $('#tFont').value = 'custom:' + (customFonts.length - 1); updateText(); toast('Фонт нэмэгдлээ'); }
@@ -11937,6 +12071,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#tmoda
 $('#tOk').addEventListener('click', () => {
   if (!tRes || !tRes.parts.length) return;
   const q = Math.max(1, Math.round(+$('#tQty').value || 1));
+  if (tMode === 'tag') S.tagText = $('#tText').value;
   for (const p of tRes.parts) S.parts.push({ id: uid(), name: p.name, qty: p.qty * q, mat: S.defMat, thk: S.defThk, rot: true, mir: false, prio: 0, outer: p.outer, holes: p.holes });
   save(); renderParts(); closeT(); toast(`${tRes.parts.length} парт нэмэгдлээ`);
 });

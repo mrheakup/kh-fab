@@ -1466,15 +1466,23 @@ let tMode = 'letters', tRes = null, tTimer = 0;
 const T_NOTES = {
   letters: 'Үсэг бүр тусдаа парт болно. Ижил үсгүүдийг тоогоор нь нэгтгэнэ.',
   sign: 'Мөр бүрийн үсгүүдийг доороо туузаар холбож нэг самбар болгоно.',
-  plate: 'Хавтан дээр текстийг нүх болгон зүснэ. Гүүр нь О, А, Ө зэрэг үсгийн дотор хэсгийг унахаас хамгаална. Жинхэнэ stencil фонтод гүүр шаардлагагүй.'
+  plate: 'Хавтан дээр текстийг нүх болгон зүснэ. Гүүр нь О, А, Ө зэрэг үсгийн дотор хэсгийг унахаас хамгаална. Жинхэнэ stencil фонтод гүүр шаардлагагүй.',
+  tag: 'Загвараа сонгоод өргөн, өндрөө оруулна. Мөр бүр нэг шошго: «14T», «14T ×5» (5 ширхэг), «R-{1..20}» (R-1 … R-20), «|» = хоёр дахь мөр. Текст нүхний доор зүсэгдэж, багтахгүй бол өөрөө жижгэрнэ.'
 };
+const tTexts = {};
 function fontOptions() {
   const g = (grp, label) => `<optgroup label="${label}">${FONTS.filter(f => f.group === grp).map(f => `<option value="${esc(f.name)}">${esc(f.name)}</option>`).join('')}</optgroup>`;
   return g('mn', 'Кирилл, монгол үсэгтэй') + g('stencil', 'Stencil (латин үсэг)') + (customFonts.length ? `<optgroup label="Өөрийн фонт">${customFonts.map((f, i) => `<option value="custom:${i}">${esc(f.name)}</option>`).join('')}</optgroup>` : '');
 }
 function setTMode(m) {
+  const was = tMode, ta = $('#tText'); tTexts[was] = ta.value;
+  if (m !== was && (m === 'tag' || was === 'tag')) ta.value = tTexts[m] != null ? tTexts[m] : m === 'tag' ? (S.tagText || '10T ×5\n14T ×5\n18T ×5') : 'Kh International';
   tMode = m; $$('#tMode button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  $$('#tmodal [data-for]').forEach(el => el.hidden = el.dataset.for !== m);
+  $$('#tmodal [data-for]').forEach(el => el.hidden = !el.dataset.for.split(' ').includes(m));
+  $('#tTextLbl').firstChild.textContent = m === 'tag' ? 'Шошго (мөр бүр нэг шошго)' : 'Текст';
+  if (m === 'tag' && was !== 'tag') { const f = FONTS.find(z => z.group === 'stencil' && z.name === 'Saira Stencil') || FONTS.find(z => z.group === 'stencil'); if (f && !FONTS.some(z => z.group === 'stencil' && z.name === $('#tFont').value)) $('#tFont').value = f.name;
+    $('#tH').value = 20; $('#tMargin').value = 4; $('#tRad').value = 5; $('#tHole').value = 14; $('#tBridge').value = 0; }
+  if (m === 'tag' && window.ClipperLib) $('#tTagT').innerHTML = TAG_T.map(([k, n]) => `<button type="button" data-tt="${k}" class="${(S.tagT || 'rect') === k ? 'on' : ''}" title="${esc(n)}">${tagSvg(k)}<span>${esc(n)}</span></button>`).join('');
   $('#tModeNote').textContent = T_NOTES[m];
 }
 async function openText() {
@@ -1486,7 +1494,7 @@ async function openText() {
 }
 function textOpts() {
   return { text: $('#tText').value, font: $('#tFont').value, mode: tMode, h: Math.max(3, +$('#tH').value || 50), spacing: +$('#tSp').value || 0, lead: Math.max(1, +$('#tLead').value || 1.6), align: $('#tAlign').value,
-    bar: Math.max(0, +$('#tBar').value || 0), barPad: Math.max(0, +$('#tBarPad').value || 0), margin: Math.max(2, +$('#tMargin').value || 20), radius: Math.max(0, +$('#tRad').value || 0), hole: Math.max(0, +$('#tHole').value || 0), bridge: Math.max(0, +$('#tBridge').value || 0) };
+    bar: Math.max(0, +$('#tBar').value || 0), barPad: Math.max(0, +$('#tBarPad').value || 0), margin: Math.max(2, +$('#tMargin').value || 20), radius: Math.max(0, +$('#tRad').value || 0), hole: Math.max(0, +$('#tHole').value || 0), bridge: Math.max(0, +$('#tBridge').value || 0), tagT: S.tagT || 'rect', tagW: +$('#tTagW').value || 40, tagH: +$('#tTagH').value || 100, tagDir: $('#tTagDir').value };
 }
 function updateText() {
   clearTimeout(tTimer);
@@ -1517,7 +1525,15 @@ function drawTextPreview(parts) {
 }
 $('#btnText').addEventListener('click', openText);
 $('#tMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setTMode(b.dataset.m); if (b.dataset.m === 'plate') { const f = FONTS.find(z => z.name === $('#tFont').value); $('#tBridge').value = f && f.group === 'stencil' ? 0 : Math.max(3, +S.defThk || 3); } updateText(); });
-['tText', 'tFont', 'tH', 'tSp', 'tLead', 'tAlign', 'tBar', 'tBarPad', 'tMargin', 'tRad', 'tHole', 'tBridge'].forEach(id => $('#' + id).addEventListener('input', updateText));
+['tText', 'tFont', 'tH', 'tSp', 'tLead', 'tAlign', 'tBar', 'tBarPad', 'tMargin', 'tRad', 'tHole', 'tBridge', 'tTagW', 'tTagH', 'tTagDir'].forEach(id => $('#' + id).addEventListener('input', updateText));
+$('#tTagT').addEventListener('click', e => { const b = e.target.closest('[data-tt]'); if (!b) return; S.tagT = b.dataset.tt; $$('#tTagT button').forEach(x => x.classList.toggle('on', x === b)); if (b.dataset.tt === 'bulb' && +$('#tTagH').value < +$('#tTagW').value * 1.6) $('#tTagH').value = Math.round(+$('#tTagW').value * 2); updateText(); });
+/* tag list from the thicknesses in remnants, parts and stock: «10T», «14T»… */
+$('#tTagStock').addEventListener('click', () => {
+  const T = new Set(); (S.remnants || []).forEach(r => +r.thk && T.add(+r.thk)); (S.parts || []).forEach(p => +p.thk && T.add(+p.thk)); if (+S.defThk) T.add(+S.defThk);
+  try { if (typeof stkItems === 'function') stkItems().forEach(i => { const t = +(i.thk || (String(i.name || '').match(/(\d+(?:\.\d+)?)\s*мм/) || [])[1]); if (t && /лист|хавтан|plate|hardox|nm\d|q\d{3}/i.test(i.name || '')) T.add(t); }); } catch (e) { }
+  const L = [...T].filter(t => t > 0 && t <= 200).sort((a, b) => a - b); if (!L.length) { toast('Зузаан олдсонгүй'); return; }
+  const n = Math.max(1, Math.round(+$('#tTagN').value || 1)); $('#tText').value = L.map(t => `${String(t).replace('.', ',')}T${n > 1 ? ' ×' + n : ''}`).join('\n'); updateText();
+});
 $('#tFontFile').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try { await ensureTextLibs(); const font = opentype.parse(await f.arrayBuffer()); customFonts.push({ name: f.name.replace(/\.[^.]+$/, ''), font }); $('#tFont').innerHTML = fontOptions(); $('#tFont').value = 'custom:' + (customFonts.length - 1); updateText(); toast('Фонт нэмэгдлээ'); }
@@ -1530,6 +1546,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#tmoda
 $('#tOk').addEventListener('click', () => {
   if (!tRes || !tRes.parts.length) return;
   const q = Math.max(1, Math.round(+$('#tQty').value || 1));
+  if (tMode === 'tag') S.tagText = $('#tText').value;
   for (const p of tRes.parts) S.parts.push({ id: uid(), name: p.name, qty: p.qty * q, mat: S.defMat, thk: S.defThk, rot: true, mir: false, prio: 0, outer: p.outer, holes: p.holes });
   save(); renderParts(); closeT(); toast(`${tRes.parts.length} парт нэмэгдлээ`);
 });

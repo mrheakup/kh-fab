@@ -309,6 +309,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
 .shcard.on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
 .shname{font-weight:600;font-size:15px}
 .tbody{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}
+.tagtpl{display:flex;flex-wrap:wrap;gap:6px}.tagtpl button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px 4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--acc,#e0650f);cursor:pointer;font:inherit;font-size:11px;min-width:64px}.tagtpl button span{color:var(--ink-2)}.tagtpl button.on{border-color:var(--acc,#e0650f);box-shadow:0 0 0 2px rgba(224,101,15,.25)}.tagbar{display:flex;align-items:center;gap:10px;font-size:13px}
 .tprev{width:100%;height:300px;background:var(--surface-2);border-radius:6px;display:block}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .seg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -1116,7 +1117,7 @@ label.fld,.fld>.flab{font-size:11.5px;font-weight:600;color:var(--ink-3);letter-
     <header><b id="tTitle">Текст нэмэх</b><button class="x" id="tX" aria-label="Хаах">×</button></header>
     <div class="body tbody">
       <div class="fields">
-        <label class="fld">Текст<textarea id="tText" rows="2" class="inp" style="resize:vertical;font-size:16px">Kh International</textarea></label>
+        <label class="fld" id="tTextLbl">Текст<textarea id="tText" rows="2" class="inp" style="resize:vertical;font-size:16px">Kh International</textarea></label>
         <div class="grid2">
           <label class="fld">Фонт<select id="tFont"></select></label>
           <label class="fld">Өөрийн фонт (TTF, OTF)<input id="tFontFile" type="file" accept=".ttf,.otf,.woff"></label>
@@ -1125,7 +1126,10 @@ label.fld,.fld>.flab{font-size:11.5px;font-weight:600;color:var(--ink-3);letter-
           <button data-m="letters" class="on">Тусдаа үсэг</button>
           <button data-m="sign">Холбоотой самбар</button>
           <button data-m="plate">Хавтан дээр stencil</button>
+          <button data-m="tag">🏷 Tag (шошго)</button>
         </div>
+        <div class="tagtpl" id="tTagT" data-for="tag"></div>
+        <div class="tagbar" data-for="tag"><button class="btn sm" id="tTagStock" type="button" title="Үлдэгдэл, хаягдал, партын зузаанаар 10T, 14T… жагсаалт үүсгэнэ">⇣ Зузаанаар жагсаах</button><label>тус бүр <input id="tTagN" type="number" min="1" value="5" style="width:56px"> ш</label></div>
         <p class="note" id="tModeNote"></p>
         <div class="grid3">
           <label class="fld">Том үсгийн өндөр, мм<input id="tH" type="number" min="3" step="1" value="80"></label>
@@ -1134,10 +1138,13 @@ label.fld,.fld>.flab{font-size:11.5px;font-weight:600;color:var(--ink-3);letter-
           <label class="fld">Байрлал<select id="tAlign"><option value="left">Зүүн</option><option value="center" selected>Төв</option><option value="right">Баруун</option></select></label>
           <label class="fld" data-for="sign">Холбох туузны өндөр, мм<input id="tBar" type="number" min="0" step="1" value="12"></label>
           <label class="fld" data-for="sign">Туузны илүүдэл, мм<input id="tBarPad" type="number" min="0" step="1" value="10"></label>
-          <label class="fld" data-for="plate">Хавтангийн захын зай, мм<input id="tMargin" type="number" min="2" step="1" value="30"></label>
-          <label class="fld" data-for="plate">Булангийн радиус, мм<input id="tRad" type="number" min="0" step="1" value="10"></label>
-          <label class="fld" data-for="plate">Бэхэлгээний нүх Ø (0 = үгүй)<input id="tHole" type="number" min="0" step="1" value="10"></label>
-          <label class="fld" data-for="plate">Гүүрийн өргөн, мм (0 = үгүй)<input id="tBridge" type="number" min="0" step="0.5" value="6"></label>
+          <label class="fld" data-for="plate tag">Хавтангийн захын зай, мм<input id="tMargin" type="number" min="2" step="1" value="30"></label>
+          <label class="fld" data-for="plate tag">Булангийн радиус, мм<input id="tRad" type="number" min="0" step="1" value="10"></label>
+          <label class="fld" data-for="plate tag">Бэхэлгээний / өлгөх нүх Ø (0 = үгүй)<input id="tHole" type="number" min="0" step="1" value="10"></label>
+          <label class="fld" data-for="plate tag">Гүүрийн өргөн, мм (0 = үгүй)<input id="tBridge" type="number" min="0" step="0.5" value="6"></label>
+          <label class="fld" data-for="tag">Шошгоны өргөн, мм<input id="tTagW" type="number" min="10" step="1" value="40"></label>
+          <label class="fld" data-for="tag">Шошгоны өндөр, мм<input id="tTagH" type="number" min="10" step="1" value="100"></label>
+          <label class="fld" data-for="tag">Текстийн чиглэл<select id="tTagDir"><option value="auto">Автомат (том гарахаар)</option><option value="h">Хэвтээ</option><option value="v">Босоо (90°)</option></select></label>
           <label class="fld">Тоо ширхэг<input id="tQty" type="number" min="1" value="1"></label>
         </div>
         <div class="err" id="tErr"></div>
