@@ -13,7 +13,7 @@ function chatPost(ch, text, who, src) {
   if (src) m.src = src;
   chatMsgs().push(m); if (chatMsgs().length > 3000) S.chat = chatMsgs().slice(-3000);
   if (!src) chatRead()[m.ch] = m.t;
-  CH.seen && CH.seen.add(m.id); saveNow(true); return m;
+  CH.seen && CH.seen.add(m.id); saveNow(false); return m;
 }
 function chatUnread(ch) {
   const R = chatRead(), me = chatMe();
