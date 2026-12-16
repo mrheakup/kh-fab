@@ -6486,5 +6486,16 @@
  "Дотоод баримт — захиалагчид өгөхгүй.": "Internal document — not for the customer.",
  "Захиалагчид": "For customer",
  "Дотоод · margin": "Internal · margin",
- "Дэлгэрэнгүй задаргаа: захиалагчид өгөх эсвэл дотоод (өртөг, margin-тай)": "Detailed breakdown: for the customer or internal (with cost and margin)"
+ "Дэлгэрэнгүй задаргаа: захиалагчид өгөх эсвэл дотоод (өртөг, margin-тай)": "Detailed breakdown: for the customer or internal (with cost and margin)",
+ "A. Материалын нийт дүн": "A. Total material cost",
+ "B. Туслах материалын дүн": "B. Consumables total",
+ "C. Тоног, үйлчилгээний дүн": "C. Equipment and services total",
+ "D. Бусад дүн": "D. Other total",
+ "E. Ажиллах хүч": "E. Labour",
+ "E. Ажиллах хүчний дүн": "E. Labour total",
+ "төрөл бүр өөрийн хөлсөөр": "each trade at its own rate",
+ "2. Туслах материал": "2. Consumables",
+ "4. Тоног төхөөрөмж, үйлчилгээ": "4. Equipment and services",
+ "НИЙТ ӨРТӨГ (НӨАТ-гүй)": "TOTAL COST (excl. VAT)",
+ "Бусад, гадны ажил": "Other, subcontracted work"
 }

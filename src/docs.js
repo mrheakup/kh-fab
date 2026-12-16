@@ -132,9 +132,9 @@ async function kdoc(opt) {
   /* totals block on the right: [[label, value, bold?, fill?]] */
   D.totals = (lines, o = {}) => {
     const w = o.w || 92, X = PW - M - w, rh = 5.6; D.need(lines.length * rh + 4);
-    const x = D.x; lines.forEach(([k, v, b, f], i) => {
+    const x = D.x; lines.forEach(([k, v, b, f, tc], i) => {
       const Y = D.y + i * rh; x.fillStyle = f || (b ? DC.soft : '#fff'); x.fillRect(X, Y, w, rh); x.strokeStyle = DC.line; x.lineWidth = 0.2; x.strokeRect(X, Y, w, rh);
-      x.textBaseline = 'middle'; x.fillStyle = DC.ink; x.font = `${b ? 700 : 400} 2.9px ${DF}`; x.textAlign = 'left'; x.fillText(k, X + 1.5, Y + rh / 2); x.textAlign = 'right'; x.font = `${b ? 700 : 500} 3px ${DFM}`; x.fillText(v, X + w - 1.5, Y + rh / 2);
+      x.textBaseline = 'middle'; x.fillStyle = tc || DC.ink; x.font = `${b ? 700 : 400} 2.9px ${DF}`; x.textAlign = 'left'; x.fillText(k, X + 1.5, Y + rh / 2); x.textAlign = 'right'; x.font = `${b ? 700 : 500} 3px ${DFM}`; x.fillText(v, X + w - 1.5, Y + rh / 2);
     });
     D.y += lines.length * rh + (o.after ?? 5); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
   };

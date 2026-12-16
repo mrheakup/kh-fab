@@ -8966,7 +8966,18 @@ const I18N_EN = {
  "Дотоод баримт — захиалагчид өгөхгүй.": "Internal document — not for the customer.",
  "Захиалагчид": "For customer",
  "Дотоод · margin": "Internal · margin",
- "Дэлгэрэнгүй задаргаа: захиалагчид өгөх эсвэл дотоод (өртөг, margin-тай)": "Detailed breakdown: for the customer or internal (with cost and margin)"
+ "Дэлгэрэнгүй задаргаа: захиалагчид өгөх эсвэл дотоод (өртөг, margin-тай)": "Detailed breakdown: for the customer or internal (with cost and margin)",
+ "A. Материалын нийт дүн": "A. Total material cost",
+ "B. Туслах материалын дүн": "B. Consumables total",
+ "C. Тоног, үйлчилгээний дүн": "C. Equipment and services total",
+ "D. Бусад дүн": "D. Other total",
+ "E. Ажиллах хүч": "E. Labour",
+ "E. Ажиллах хүчний дүн": "E. Labour total",
+ "төрөл бүр өөрийн хөлсөөр": "each trade at its own rate",
+ "2. Туслах материал": "2. Consumables",
+ "4. Тоног төхөөрөмж, үйлчилгээ": "4. Equipment and services",
+ "НИЙТ ӨРТӨГ (НӨАТ-гүй)": "TOTAL COST (excl. VAT)",
+ "Бусад, гадны ажил": "Other, subcontracted work"
 };
 /* ================= KH Fab — language (МН / EN) and theme (Day / Night) =================
    The UI is written in Mongolian. In English mode every Mongolian fragment that reaches the
@@ -12292,9 +12303,9 @@ async function kdoc(opt) {
   /* totals block on the right: [[label, value, bold?, fill?]] */
   D.totals = (lines, o = {}) => {
     const w = o.w || 92, X = PW - M - w, rh = 5.6; D.need(lines.length * rh + 4);
-    const x = D.x; lines.forEach(([k, v, b, f], i) => {
+    const x = D.x; lines.forEach(([k, v, b, f, tc], i) => {
       const Y = D.y + i * rh; x.fillStyle = f || (b ? DC.soft : '#fff'); x.fillRect(X, Y, w, rh); x.strokeStyle = DC.line; x.lineWidth = 0.2; x.strokeRect(X, Y, w, rh);
-      x.textBaseline = 'middle'; x.fillStyle = DC.ink; x.font = `${b ? 700 : 400} 2.9px ${DF}`; x.textAlign = 'left'; x.fillText(k, X + 1.5, Y + rh / 2); x.textAlign = 'right'; x.font = `${b ? 700 : 500} 3px ${DFM}`; x.fillText(v, X + w - 1.5, Y + rh / 2);
+      x.textBaseline = 'middle'; x.fillStyle = tc || DC.ink; x.font = `${b ? 700 : 400} 2.9px ${DF}`; x.textAlign = 'left'; x.fillText(k, X + 1.5, Y + rh / 2); x.textAlign = 'right'; x.font = `${b ? 700 : 500} 3px ${DFM}`; x.fillText(v, X + w - 1.5, Y + rh / 2);
     });
     D.y += lines.length * rh + (o.after ?? 5); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
   };
@@ -13535,26 +13546,31 @@ async function quoteDoc(job, mode) {
 }
 /* internal costing — the «Зардал & хүчин» sheet */
 async function costDoc(job) {
-  jx(job); const q = job.quote, c = quoteCalc(job), N = c.units || 1;
+  jx(job); const q = job.quote, c = quoteCalc(job), N = c.units || 1, H = { headFill: '#1f3864', zebra: false };
   const D = await kdoc({ title: 'ЗАРДАЛ & АЖИЛЛАХ ХҮЧНИЙ ТООЦООЛОЛ', sub: `${job.no} · дотоод · ${today()}` });
   D.kv(docHeadKV(job).slice(0, 4).concat(N > 1 ? [['Хийх тоо', `${N} ш`], ['1 ширхэгт (өртөг / санал)', `${money(c.unitCost)} / ${money(c.unitNet)} ₮`]] : []), 2);
-  const cols = [{ t: '№', w: 8, m: 1 }, { t: 'Нэр' }, { t: 'Тоо', w: 16, a: 'r', m: 1 }, { t: 'Нэгж', w: 14 }, { t: 'Нэгж үнэ, ₮', w: 24, a: 'r', m: 1 }, { t: 'Нийт, ₮', w: 26, a: 'r', m: 1 }, { t: 'Тайлбар', w: 36 }];
-  const rows = arr => arr.map((r, i) => [i + 1, r.name, N > 1 ? `${nf(+r.qty || 0, 2).replace(/[.,]00$/, '')} × ${N}` : r.qty, r.unit, money(r.price), money((+r.qty || 0) * N * (+r.price || 0)), r.note || '']);
-  const T = (l, v) => ({ bold: 1, fill: DC.soft, cells: ['', l, '', '', '', money(v), ''] });
-  D.h2('A. Материал & худалдан авалт');
-  D.table(cols, rows(q.mats).concat([T('Материалын дүн', c.mat), ['', '+ Тээвэр / хүргэлт', '', '', '', money(c.trans), ''], ['', `+ Хаягдал нөөц (${q.scrapPct}%)`, '', '', '', money(c.scrap), ''], T('Материалын нийт дүн', c.matTotal - c.cons)]));
-  if (q.cons.length || c.cons) { D.h2('Consumable (туслах материал)'); D.table(cols, rows(q.cons).concat([T('Consumable нийт дүн', c.cons)])); }
-  D.h2('B. Ажиллах хүчний тооцоолол', (window.__docEn ? `base hourly rate ${money(q.rate)} × ${q.rateK} = ${money(c.rate)} ₮ · each labour type at its own rate` : `үндсэн цагийн хөлс ${money(q.rate)} × ${q.rateK} = ${money(c.rate)} ₮ · төрөл бүрийн хөлс мөр бүрт`));
-  D.table([{ t: '№', w: 8, m: 1 }, { t: 'Үе шатны нэр' }, { t: 'Хүн', w: 14, a: 'r', m: 1 }, { t: 'Нэг хүний цаг', w: 22, a: 'r', m: 1 }, { t: 'Нийт цаг', w: 18, a: 'r', m: 1 }, { t: 'Ц/х, ₮', w: 22, a: 'r', m: 1 }, { t: 'Нийт цалин, ₮', w: 28, a: 'r', m: 1 }],
-    c.labor.map((l, i) => [i + 1, docNm(l) + (l.rt ? ' · ' + (window.__docEn ? (LAB_TYPES.find(t => t[0] === l.rt) || [, , ''])[2] : labTypeName(l.rt)) : ''), l.people, N > 1 ? `${l.hours} × ${N}` : l.hours, nf(l.h, 1), money(l.rate), money(l.cost)]).concat([{ bold: 1, fill: DC.soft, cells: ['', 'Хүчний нийт дүн', '', '', nf(c.laborH, 1), '', money(c.laborTotal)] }]));
-  if (q.equipRows.length || c.equipPctV) { D.h2('Тоног төхөөрөмж, үйлчилгээ'); D.table(cols, rows(q.equipRows).concat([['', `Элэгдэл (${q.equipPct}% материалаас)`, '', '', '', money(c.equipPctV), ''], T('Тоног, үйлчилгээний дүн', c.equip)])); }
-  if (q.other.length) { D.h2('Бусад зардал'); D.table(cols, rows(q.other).concat([T('Бусад дүн', c.other)])); }
+  /* Excel style: blue category row, light-blue sub-total, green margin, yellow price, orange total */
+  const cols = [{ t: '№', w: 8, a: 'c', m: 1 }, { t: 'Нэр' }, { t: 'Тоо', w: 16, a: 'r', m: 1 }, { t: 'Нэгж', w: 13 }, { t: 'Нэгж үнэ, ₮', w: 24, a: 'r', m: 1 }, { t: 'Нийт, ₮', w: 27, a: 'r', m: 1 }, { t: 'Тайлбар', w: 34 }];
+  const R = [], CAT = (l, t) => R.push({ bold: 1, fill: QDX.cat, color: '#fff', cells: [l, t, '', '', '', '', ''] }), SUB = (t, v) => R.push({ bold: 1, fill: QDX.sub, cells: ['', t, '', '', '', money(v), ''] });
+  const rows = arr => arr.filter(r => r.name || +r.price).forEach((r, i) => R.push([i + 1, r.name, N > 1 ? `${nf(+r.qty || 0, 2).replace(/[.,]00$/, '')} × ${N}` : r.qty, r.unit, money(r.price), money((+r.qty || 0) * N * (+r.price || 0)), r.note || '']));
+  CAT('A', 'Материал, худалдан авалт' + (c.matKg ? ` · ${nf(c.matKg, 1)} кг` : '')); rows(q.mats); R.push(['', '+ Тээвэр / хүргэлт', '', '', '', money(c.trans), ''], ['', `+ Хаягдал нөөц (${q.scrapPct}%)`, '', '', '', money(c.scrap), '']); SUB('A. Материалын нийт дүн', c.matTotal - c.cons);
+  if (q.cons.length || c.cons) { CAT('B', 'Туслах материал (consumable)'); rows(q.cons); SUB('B. Туслах материалын дүн', c.cons); }
+  if (q.equipRows.length || c.equipPctV) { CAT('C', 'Тоног төхөөрөмж, үйлчилгээ'); rows(q.equipRows); if (c.equipPctV) R.push(['', `Элэгдэл (${q.equipPct}% материалаас)`, '', '', '', money(c.equipPctV), '']); SUB('C. Тоног, үйлчилгээний дүн', c.equip); }
+  if (q.other.filter(r => r.name || +r.price).length) { CAT('D', 'Бусад, гадны ажил'); rows(q.other); SUB('D. Бусад дүн', c.other); }
+  D.table(cols, R, Object.assign({ fs: 2.75 }, H));
+  D.h2('E. Ажиллах хүч', (window.__docEn ? `base hourly rate ${money(q.rate)} × ${q.rateK} = ${money(c.rate)} ₮` : `үндсэн цагийн хөлс ${money(q.rate)} × ${q.rateK} = ${money(c.rate)} ₮ · төрөл бүр өөрийн хөлсөөр`));
+  D.table([{ t: '№', w: 8, a: 'c', m: 1 }, { t: 'Үе шатны нэр' }, { t: 'Хүн', w: 13, a: 'r', m: 1 }, { t: 'Нэг хүний цаг', w: 22, a: 'r', m: 1 }, { t: 'Нийт цаг', w: 18, a: 'r', m: 1 }, { t: 'Ц/х, ₮', w: 22, a: 'r', m: 1 }, { t: 'Нийт цалин, ₮', w: 28, a: 'r', m: 1 }],
+    c.labor.map((l, i) => [i + 1, docNm(l) + (l.rt ? ' · ' + (window.__docEn ? (LAB_TYPES.find(t => t[0] === l.rt) || [, , ''])[2] : labTypeName(l.rt)) : ''), l.people, N > 1 ? `${l.hours} × ${N}` : l.hours, nf(l.h, 1), money(l.rate), money(l.cost)])
+      .concat([{ bold: 1, fill: QDX.sub, cells: ['', 'E. Ажиллах хүчний дүн', '', '', nf(c.laborH, 1), '', money(c.laborTotal)] }]), Object.assign({ fs: 2.75 }, H));
   D.h2('Margin ангиллаар');
+  const pos = c.profit >= 0;
   D.table([{ t: 'Ангилал' }, { t: 'Өртөг, ₮', w: 30, a: 'r', m: 1 }, { t: 'Margin, %', w: 22, a: 'r', m: 1 }, { t: 'Үнэ, ₮', w: 30, a: 'r', m: 1 }, { t: 'Ашиг, ₮', w: 28, a: 'r', m: 1 }],
-    MCATS.map(([k, n]) => [n, money(c.cat[k]), nf((1 - 1 / c.kc[k]) * 100, 1), money(c.cat[k] * c.kc[k]), money(c.cat[k] * (c.kc[k] - 1))]).concat([{ bold: 1, fill: DC.soft, cells: ['Нийт', money(c.cost), nf(c.marginPct, 1), money(c.net), money(c.profit)] }]));
-  D.h2('C. Нийт зардлын дүгнэлт');
-  /* cost → + profit → price (excl. VAT) → VAT → total; the profit % and margin underneath */
-  D.totals([['1. Материалын зардал', money(c.matTotal - c.cons)], ['2. Consumable (туслах материал)', money(c.cons)], ['3. Ажиллах хүчний зардал', money(c.laborTotal)], ['4. Тоног төхөөрөмжийн зардал', money(c.equip)], ['5. Бусад зардал', money(c.other)], ['ӨРТӨГ (НӨАТ-гүй)', money(c.cost), true], ['+ Ашиг', money(c.profit), false, c.profit < 0 ? '#fde7e7' : '#e6f4ea'], ...(c.disc ? [['(хөнгөлөлт хасагдсан)', '−' + money(c.disc)]] : []), ['ҮНИЙН САНАЛ (НӨАТ-гүй)', money(c.net), true], [`НӨАТ (${q.vat}%)`, money(c.net * q.vat / 100)], ['ҮНИЙН САНАЛЫН НИЙТ ДҮН (НӨАТ-тай)', money(c.total), true], ['Margin (саналаас)', c.net ? nf(c.profit / c.net * 100, 1) + '%' : '—']], { w: 120 });
+    MCATS.map(([k, n]) => { const pr = c.cat[k] * (c.kc[k] - 1); return { color: pr < 0 ? '#9c0006' : pr > 0 ? QDX.mgT : null, cells: [n, money(c.cat[k]), nf((1 - 1 / c.kc[k]) * 100, 1), money(c.cat[k] * c.kc[k]), money(pr)] }; })
+      .concat([{ bold: 1, fill: pos ? QDX.mg : '#ffc7ce', color: pos ? QDX.mgT : '#9c0006', cells: ['Нийт', money(c.cost), nf(c.marginPct, 1), money(c.net), money(c.profit)] }]), Object.assign({ fs: 2.8 }, H));
+  D.h2('Нийт зардлын дүгнэлт');
+  D.totals([['1. Материалын зардал', money(c.matTotal - c.cons)], ['2. Туслах материал', money(c.cons)], ['3. Ажиллах хүчний зардал', money(c.laborTotal)], ['4. Тоног төхөөрөмж, үйлчилгээ', money(c.equip)], ['5. Бусад зардал', money(c.other)],
+    ['НИЙТ ӨРТӨГ (НӨАТ-гүй)', money(c.cost), true, QDX.sub], [`MARGIN (ашиг) ${c.net ? nf(c.profit / c.net * 100, 1) : 0}%`, money(c.profit), true, pos ? QDX.mg : '#ffc7ce', pos ? QDX.mgT : '#9c0006'], ...(c.disc ? [['(хөнгөлөлт хасагдсан)', '−' + money(c.disc)]] : []),
+    ['ҮНИЙН САНАЛ (НӨАТ-гүй)', money(c.net), true, QDX.net], [`НӨАТ (${q.vat}%)`, money(c.net * q.vat / 100)], ['НИЙТ ДҮН (НӨАТ-тай)', money(c.total) + ' ₮', true, QDX.big]], { w: 120 });
   D.sigs(['Бэлтгэсэн', 'Хянасан (санхүү)', 'Батласан']);
   return D;
 }
