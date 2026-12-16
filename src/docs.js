@@ -110,7 +110,7 @@ async function kdoc(opt) {
     const head = () => {
       const x = D.x, hh = Math.max(...cols.map((c, j) => D.wrap(c.t, ws[j] - 2 * pad, `600 ${fs * 0.92}px ${DF}`).length)) * lh + 2 * pad;
       x.fillStyle = o.headFill || DC.head; x.fillRect(X0, D.y, W, hh);
-      let cx = X0; x.fillStyle = '#fff'; x.font = `600 ${fs * 0.92}px ${DF}`; x.textBaseline = 'middle';
+      let cx = X0; x.fillStyle = o.headColor || '#fff'; x.font = `600 ${fs * 0.92}px ${DF}`; x.textBaseline = 'middle';
       cols.forEach((c, j) => { const ls = D.wrap(c.t, ws[j] - 2 * pad, x.font); x.textAlign = c.a === 'r' ? 'right' : c.a === 'c' ? 'center' : 'left'; ls.forEach((l, k) => x.fillText(l, c.a === 'r' ? cx + ws[j] - pad : c.a === 'c' ? cx + ws[j] / 2 : cx + pad, D.y + pad + lh * (k + 0.5) + (hh - 2 * pad - ls.length * lh) / 2)); cx += ws[j]; });
       D.y += hh;
     };

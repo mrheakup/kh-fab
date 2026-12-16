@@ -6497,5 +6497,7 @@
  "2. Туслах материал": "2. Consumables",
  "4. Тоног төхөөрөмж, үйлчилгээ": "4. Equipment and services",
  "НИЙТ ӨРТӨГ (НӨАТ-гүй)": "TOTAL COST (excl. VAT)",
- "Бусад, гадны ажил": "Other, subcontracted work"
+ "Бусад, гадны ажил": "Other, subcontracted work",
+ "хүн": "pers.",
+ "материалаас": "of materials"
 }
