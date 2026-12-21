@@ -15436,18 +15436,20 @@ async function docketImgs(job, KK) {
   x.fillStyle = QFS.purple; x.fillRect(L0, 41.2, R0 - L0, 0.7);
   // title block
   T('DELIVERY DOCKET', R0, 51, { b: 1, s: 4.6, a: 'right' });
-  T('DOCKET NO:' + (D.no || ''), R0, 57.5, { b: 1, s: 3.6, a: 'right' });
-  KV('DATE:', fmtDL(D.date), L0, 66);
-  KV('Delivery to:', D.to, L0, 72.5, { w: 95, vb: 0 });
-  KV('Supplied by:', D.supplied, 128, 72.5, { w: 42 });
-  KV('Customer PO#:', D.po, L0, 83);
-  KV('Phone No:', D.phone, 128, 83, { w: 45 });
-  KV('Order Date:', fmtDL(D.orderDate), L0, 89.5);
-  if (D.contact) KV('Contact:', D.contact, 128, 89.5, { w: 45 });
-  KV('Delivery Date:', fmtDL(D.delDate), L0, 96);
-  if (D.address) KV('Address:', D.address, 128, 96, { w: 46 });
+  T('DOCKET NO: ' + (D.no || ''), R0, 57.5, { b: 1, s: 3.6, a: 'right' });
+  /* info block: two aligned label / value columns, even row spacing, no gaps for empty optional fields */
+  const LL = [['DATE:', fmtDL(D.date)], ['Delivery to:', D.to], ['Customer PO#:', D.po || 'N/A'], ['Order Date:', fmtDL(D.orderDate)], ['Delivery Date:', fmtDL(D.delDate)]];
+  const RR = [['Supplied by:', D.supplied], ['Phone No:', D.phone], ['Contact:', D.contact], ['Address:', D.address]].filter(r => r[1]);
+  const IB = 64, RP = 6.6, CX = 116, RVW = R0 - 3 - (CX + 23);
+  /* a long right-hand value (address) wraps onto a second line instead of being cut */
+  x.font = `400 ${3.15 * 1.08}px ${QFS.F}`; const wrap2 = v => { const ws = trDoc(String(v)).split(' '); let a = '', b = ''; ws.forEach(w => { if (!b && x.measureText(a ? a + ' ' + w : w).width <= RVW) a = a ? a + ' ' + w : w; else b = b ? b + ' ' + w : w; }); return b ? [a, b] : [a]; };
+  const RW = RR.map(([k, v]) => [k, wrap2(v)]), rUnits = RW.reduce((s2, r) => s2 + r[1].length, 0), n = Math.max(LL.length, rUnits), IH = n * RP + 3.4;
+  x.fillStyle = '#f6f8fb'; x.fillRect(L0, IB, R0 - L0, IH); x.strokeStyle = '#c9d1dc'; x.lineWidth = 0.25; x.strokeRect(L0, IB, R0 - L0, IH); ln(CX - 3, IB + 2, CX - 3, IB + IH - 2, 0.2, '#c9d1dc');
+  const COL = (rows, lx, vx, vw) => rows.forEach(([k, v], i) => { const yy = IB + 1.7 + RP * (i + 0.5); T(k, lx, yy, { b: 1, s: 3.15 }); T(v || '—', vx, yy, { s: 3.15, w: vw }); });
+  COL(LL, L0 + 3, L0 + 31, CX - 6 - (L0 + 31));
+  { let u = 0; RW.forEach(([k, ls]) => { const yy = IB + 1.7 + RP * (u + 0.5); T(k, CX + 1, yy, { b: 1, s: 3.15 }); ls.forEach((l, j) => T(l, CX + 23, yy + j * RP * 0.78, { s: 3.15, w: RVW })); u += ls.length; }); }
   // table
-  const X = [L0, 30, 132, 152, 172, R0], y0 = 104, h1 = 7, h2 = 6.5;
+  const X = [L0, 30, 132, 152, 172, R0], y0 = IB + IH + 7, h1 = 7, h2 = 6.5;
   x.fillStyle = QFS.fill; x.fillRect(L0, y0, R0 - L0, h1 + h2);
   const rowsY = y0 + h1 + h2, items = D.items.filter(r => r.desc || +r.ordered), rh = items.map(r => { x.font = `400 ${3.1 * 1.08}px ${QFS.F}`; const words = trDoc(String(r.desc || '')).split(' '); let l = '', n = 1; words.forEach(wd => { const t = l ? l + ' ' + wd : wd; if (x.measureText(t).width > X[2] - X[1] - 4 && l) { n++; l = wd; } else l = t; }); return Math.max(7, n * 4 + 3); });
   const yEnd = rowsY + rh.reduce((a, b) => a + b, 0);
