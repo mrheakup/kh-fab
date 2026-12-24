@@ -743,3 +743,73 @@ tr.pm-over td{background:rgba(220,38,38,.06)}tr.pm-soon td{background:rgba(245,1
 .qd-mode{margin-left:6px}
 .pf-upd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10000;display:flex;align-items:center;gap:10px;background:#1d2433;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.3);font-size:13.5px}
 .pf-upd .btn.ghost{color:#cfd4dc}
+
+/* ========== LOOK · Planner (Pebble Planner + Day Planner Pro) — light «plan», night «plann» ========== */
+html[data-var="erp"][data-erpt="plan"]:not([data-theme="dark"]){--bg:#f3f1fa;--surface:rgba(255,255,255,.72);--surface-2:rgba(246,245,252,.75);--line:rgba(110,105,170,.16);--line-2:rgba(110,105,170,.09);--ink:#1e1b3a;--ink-2:#55527a;--ink-3:#8f8cb0;--accent:#5b5bd6;--accent-soft:rgba(91,91,214,.12);--acc:#5b5bd6;--ok:#16a36a;--bad:#e5484d;--warn:#f59e0b;--cb:rgba(255,255,255,.9);--sh:0 10px 34px rgba(60,50,140,.08),inset 0 1px 0 rgba(255,255,255,.9);--rc:20px;--sb-bg:rgba(255,255,255,.55);--sb-ink:#55527a;--sb-hover:rgba(255,255,255,.75);--sb-on-bg:#1e1b3a;--sb-on-ink:#fff;--sb-sub-on:#5b5bd6;--sb-line:rgba(255,255,255,.9);--sb-card:linear-gradient(135deg,#5b5bd6,#9b6cf0);--sb-card-ink:#fff;--tb-bg:transparent;--hero-btn:#1e1b3a;--hero-em:#1e1b3a;--ch1:#5b5bd6;--ch2:#16a36a;--ch3:#f59e0b;--d1:#9aa0c0;--d2:#5b5bd6;--d3:#c26bd9;--d4:#f59e0b;--d5:#16a36a;--d6:#22a7c9;--dy-bar:linear-gradient(180deg,#a8a8ff,#5b5bd6)}
+html[data-var="erp"][data-erpt="plann"][data-theme]{--bg:#0f1230;--surface:rgba(30,34,78,.62);--surface-2:rgba(40,45,96,.55);--line:rgba(160,165,255,.16);--line-2:rgba(160,165,255,.09);--ink:#eef0ff;--ink-2:#b3b7e2;--ink-3:#7f84b8;--accent:#8f8cff;--accent-soft:rgba(143,140,255,.16);--acc:#8f8cff;--ok:#3dd68c;--bad:#ff6b81;--warn:#fbbf24;--cb:rgba(160,165,255,.16);--sh:0 12px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);--rc:20px;--sb-bg:rgba(22,25,62,.7);--sb-ink:#b3b7e2;--sb-hover:rgba(143,140,255,.1);--sb-on-bg:#eef0ff;--sb-on-ink:#151838;--sb-sub-on:#b7b5ff;--sb-line:rgba(160,165,255,.14);--sb-card:linear-gradient(135deg,#5b5bd6,#9b6cf0);--sb-card-ink:#fff;--tb-bg:transparent;--hero-btn:#eef0ff;--hero-em:#fff;--ch1:#8f8cff;--ch2:#3dd68c;--ch3:#fbbf24;--d1:#5a5f99;--d2:#8f8cff;--d3:#d48cf0;--d4:#fbbf24;--d5:#3dd68c;--d6:#4cc9f0;--dy-bar:linear-gradient(180deg,#b7b5ff,#6c69f0)}
+html[data-var="erp"][data-erpt="plan"] body{background:radial-gradient(1000px 640px at 0% -10%,#e4e1ff 0%,transparent 60%),radial-gradient(900px 600px at 100% 0%,#ffe6da 0%,transparent 58%),radial-gradient(900px 700px at 60% 110%,#dff1ff 0%,transparent 60%),#f3f1fa fixed}
+html[data-var="erp"][data-erpt="plann"] body{background:radial-gradient(900px 600px at 10% -10%,rgba(120,100,255,.28),transparent 60%),radial-gradient(800px 600px at 100% 10%,rgba(220,110,200,.16),transparent 60%),radial-gradient(900px 700px at 50% 110%,rgba(60,160,255,.14),transparent 60%),#0d1030 fixed}
+html[data-var="erp"][data-erpt^="plan"] .main,html[data-var="erp"][data-erpt^="plan"] .side{background:transparent!important}
+html[data-var="erp"][data-erpt^="plan"] .top{border-bottom:0!important;backdrop-filter:blur(14px)}
+/* frosted surfaces */
+html[data-var="erp"][data-erpt^="plan"] :is(.ds-card,.ds-kpi,.erp-panel,.jcard,.erp-list,.mine-todo,.mine-notes,.erp-cp,.erp-sheet,.erp-kpi,.erp-tile,.erp-card,.erp-chatter){backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);border-radius:var(--rc)!important;border:1px solid var(--cb)!important;box-shadow:var(--sh)!important}
+html[data-var="erp"][data-erpt="plan"] :is(.ds-card,.ds-kpi,.erp-panel,.jcard,.erp-list,.mine-todo,.mine-notes,.erp-sheet,.erp-chatter){background:rgba(255,255,255,.72)!important}
+html[data-var="erp"][data-erpt="plann"] :is(.ds-card,.ds-kpi,.erp-panel,.jcard,.erp-list,.mine-todo,.mine-notes,.erp-sheet,.erp-chatter){background:linear-gradient(180deg,rgba(36,40,92,.72),rgba(24,27,66,.72))!important}
+html[data-var="erp"][data-erpt^="plan"] .erp-cp{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html[data-var="erp"][data-erpt^="plan"] .erp-sb{margin:12px 0 12px 12px;border-radius:24px;border:1px solid var(--sb-line);backdrop-filter:blur(20px);box-shadow:0 12px 40px rgba(60,50,140,.10)}
+html[data-var="erp"][data-erpt^="plan"] :is(.erp-dd,.tb-res,.tb-bp,.po-dlgb,.mine-drawer,.ds-tip,.org-newm,.skbox){backdrop-filter:blur(22px);border-radius:18px}
+html[data-var="erp"][data-erpt="plan"] :is(.erp-dd,.tb-res,.tb-bp,.po-dlgb,.mine-drawer,.ds-tip,.org-newm){background:rgba(255,255,255,.92)}
+html[data-var="erp"][data-erpt="plann"] :is(.erp-dd,.tb-res,.tb-bp,.po-dlgb,.mine-drawer,.ds-tip,.org-newm,.skbox){background:rgba(28,31,74,.96)}
+/* pill tabs (Pebble): segmented groups, sub-tabs, filter chips */
+html[data-var="erp"][data-erpt^="plan"] .seg{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+html[data-var="erp"][data-erpt^="plan"] .seg button{border-radius:999px!important;border:0!important;padding:5px 12px}
+html[data-var="erp"][data-erpt^="plan"] .seg button.on{background:var(--sb-on-bg)!important;color:var(--sb-on-ink)!important;box-shadow:0 4px 12px rgba(30,27,58,.18)}
+html[data-var="erp"][data-erpt^="plan"] :is(.erp-chip,.ds-chip,.ds-pill,.pill){border-radius:999px}
+html[data-var="erp"][data-erpt^="plan"] .jsub button,html[data-var="erp"][data-erpt^="plan"] .erp-views button{border-radius:999px}
+html[data-var="erp"][data-erpt^="plan"] .btn{border-radius:12px}
+html[data-var="erp"][data-erpt="plan"] .btn.primary{background:#1e1b3a!important;border-color:#1e1b3a!important;color:#fff!important;box-shadow:0 6px 16px rgba(30,27,58,.22)}
+html[data-var="erp"][data-erpt="plann"] .btn.primary{background:#eef0ff!important;border-color:#eef0ff!important;color:#151838!important}
+html[data-var="erp"][data-erpt^="plan"] :is(input,select,textarea){border-radius:10px}
+html[data-var="erp"][data-erpt="plan"] :is(input,select,textarea){background-color:rgba(255,255,255,.8)}
+html[data-var="erp"][data-erpt="plann"] :is(input,select,textarea){background-color:rgba(18,20,52,.6)}
+/* serif headings (Day Planner) */
+html[data-var="erp"][data-erpt^="plan"] :is(.ds-hero h1,.erp-rtitle,.ds-ch h3,.ptitle,.erp-form h1,.erp-sheet>h2){font-family:Georgia,'Times New Roman',serif!important;font-weight:600!important;letter-spacing:-.01em}
+/* pastel KPI tiles and icon chips */
+html[data-var="erp"][data-erpt="plan"] .ds-kpi{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,#fff),color-mix(in srgb,var(--c) 5%,#fff))!important}
+html[data-var="erp"][data-erpt="plann"] .ds-kpi{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,#1c1f4a),color-mix(in srgb,var(--c) 8%,#181b42))!important}
+html[data-var="erp"][data-erpt^="plan"] .ds-ic{border-radius:14px;background:var(--c)!important;color:#fff!important;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 40%,transparent)}
+html[data-var="erp"][data-erpt^="plan"] .ds-kpi:hover{transform:translateY(-2px);transition:transform .15s}
+/* sidebar: selected app is a dark pill */
+html[data-var="erp"][data-erpt^="plan"] .sb-g.on>.sb-i{border-radius:14px}
+html[data-var="erp"][data-erpt^="plan"] .sb-new{background:var(--sb-on-bg);color:var(--sb-on-ink);border-radius:12px}
+/* list rows */
+html[data-var="erp"][data-erpt^="plan"] .erp-list table tbody tr:hover td{background:var(--accent-soft)}
+/* ---- hero over a landscape ---- */
+.pl-hero{overflow:hidden;background:none!important;border:1px solid var(--cb)!important;min-height:250px;box-shadow:var(--sh)}
+.pl-hero::before{display:none}
+.pl-scape{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.pl-hero>:not(.pl-scape){position:relative;z-index:1}
+.pl-hero .hr-svg{display:none}
+.pl-hero .hr-t{background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:16px 18px;max-width:460px;color:#1e1b3a}
+html[data-erpt="plann"] .pl-hero .hr-t{background:rgba(16,18,48,.5);border-color:rgba(255,255,255,.12);color:#eef0ff}
+.pl-hero h1{font-family:Georgia,'Times New Roman',serif!important;font-weight:600!important;font-size:clamp(26px,2.8vw,38px)!important}
+.pl-hero h1 em{font-style:italic!important}
+.pl-hero .hr-art{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;height:100%;min-height:200px;gap:10px}
+.pl-hero .hr-wx{position:static;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);border-radius:16px;padding:6px 12px;color:#1e1b3a}
+html[data-erpt="plann"] .pl-hero .hr-wx{background:rgba(16,18,48,.55);color:#eef0ff}
+.pl-ring{position:relative;width:96px;height:96px;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);border-radius:50%;padding:6px;box-shadow:0 8px 24px rgba(30,27,58,.15)}
+html[data-erpt="plann"] .pl-ring{background:rgba(16,18,48,.55)}
+.pl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.pl-r0{fill:none;stroke:rgba(91,91,214,.15);stroke-width:8}.pl-r1{fill:none;stroke:url(#none) #5b5bd6;stroke:#5b5bd6;stroke-width:8;stroke-linecap:round;transition:stroke-dasharray .6s}
+.pl-ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}.pl-ring b{font-size:17px}.pl-ring small{font-size:10px;opacity:.7}
+.pl-hero .hr-cont{background:rgba(255,255,255,.7)!important;backdrop-filter:blur(10px);border-radius:16px!important}
+html[data-erpt="plann"] .pl-hero .hr-cont{background:rgba(16,18,48,.6)!important}
+.pl-hero .hr-go{background:#1e1b3a!important;color:#fff!important;border-radius:999px!important}
+html[data-erpt="plann"] .pl-hero .hr-go{background:#eef0ff!important;color:#151838!important}
+.pl-hero .hr-g2{border-radius:999px!important}
+.pl-clouds{animation:plCloud 60s linear infinite alternate}@keyframes plCloud{to{transform:translateX(40px)}}
+.pl-sun{animation:plSun 6s ease-in-out infinite alternate}@keyframes plSun{to{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.pl-clouds,.pl-sun{animation:none}}
+html[data-var="erp"][data-erpt="plann"] .wx-card.wx-off{background:linear-gradient(180deg,rgba(36,40,92,.72),rgba(24,27,66,.72))!important;color:var(--ink)}
+html[data-var="erp"][data-erpt^="plan"] .wx-card{border-radius:var(--rc)!important;border:1px solid var(--cb)!important}
+html[data-var="erp"][data-erpt="plann"] .sb-brand img{background:#fff;padding:3px 7px;border-radius:8px;height:32px}
+html[data-var="erp"][data-erpt="plan"] .skbox{background:rgba(255,255,255,.95)}

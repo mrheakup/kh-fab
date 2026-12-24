@@ -6499,5 +6499,13 @@
  "НИЙТ ӨРТӨГ (НӨАТ-гүй)": "TOTAL COST (excl. VAT)",
  "Бусад, гадны ажил": "Other, subcontracted work",
  "хүн": "pers.",
- "материалаас": "of materials"
+ "материалаас": "of materials",
+ "Өнөөдрийн хийх ажил": "Today's to-dos",
+ "Planner — цайвар (шинэ)": "Planner — light (new)",
+ "Planner — шөнө (шинэ)": "Planner — night (new)",
+ "шинэ хувилбар бэлэн.": "new version ready.",
+ "секундын дараа дахин эхэлнэ.": "s until restart.",
+ "Одоо дахин эхлүүлэх": "Restart now",
+ "Шинэчилж байна…": "Updating…",
+ "Програмыг хаахад шинэ хувилбар суугдана": "The new version installs when you close the program"
 }
