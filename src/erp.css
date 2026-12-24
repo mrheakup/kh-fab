@@ -741,3 +741,5 @@ tr.pm-over td{background:rgba(220,38,38,.06)}tr.pm-soon td{background:rgba(245,1
 .org-fold.org-shut>.bcard-h::after{transform:rotate(-45deg)}.org-fold.org-shut>:not(.bcard-h){display:none!important}.org-fold.org-shut{padding-bottom:0}
 .org-more{border:1px dashed var(--line);background:none;border-radius:8px;color:var(--ink-2);font:inherit;cursor:pointer;min-width:48px}
 .qd-mode{margin-left:6px}
+.pf-upd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10000;display:flex;align-items:center;gap:10px;background:#1d2433;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.3);font-size:13.5px}
+.pf-upd .btn.ghost{color:#cfd4dc}
