@@ -154,6 +154,10 @@ async function kdoc(opt) {
     x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.font = `700 3px ${DF}`; x.fillStyle = DC.acc; x.fillText(title, M + 3, D.y + 4.6);
     x.font = font; x.fillStyle = DC.ink2; ls.forEach((l, i) => x.fillText(l, M + 3, D.y + 9 + i * 4)); D.y += h + 4;
   };
+  /* record the drawing calls so the same document can also be written as an Excel sheet (xlsxout.js) */
+  D.xlog = []; D.xopt = opt;
+  const XR = { h2: a => ({ t: a[0], right: a[1] }), para: a => ({ t: a[0], o: a[1] || {} }), kv: a => ({ pairs: a[0] || [], ncol: a[1] || 2 }), table: a => ({ cols: a[0] || [], rows: a[1] || [], o: a[2] || {} }), totals: a => ({ lines: a[0] || [] }), sigs: a => ({ labels: a[0] || [], names: (a[1] || {}).names }), box: a => ({ title: a[0], lines: a[1] || [] }) };
+  Object.keys(XR).forEach(k => { const f = D[k]; D[k] = (...a) => { try { D.xlog.push(Object.assign({ k }, XR[k](a))); } catch (e) { } return f(...a); }; });
   D.page();
   return D;
 }

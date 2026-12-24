@@ -155,7 +155,7 @@ function bindDockCard(el, job) {
   const pb = el.querySelector('#dkPhoto'); if (pb) pb.addEventListener('click', () => { const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.onchange = async () => { const file = f.files[0]; if (file) addPh(await imgThumb(file, 1400)); }; f.click(); });
   const ff = el.querySelector('#dkFromFiles'); if (ff) ff.addEventListener('click', async () => { const imgsF = (job.files || []).filter(f => jfIsImg(f)); const pick = imgsF.length === 1 ? imgsF[0] : imgsF[(+prompt(imgsF.map((f, i) => `${i + 1}. ${f.name}`).join('\n') + '\n\nДугаар:', '1') || 1) - 1]; if (!pick) return; const d = await docGet(pick.id); if (d) addPh(await imgThumb(d.blob, 1400)); });
   el.querySelectorAll('[data-dph]').forEach(b => b.addEventListener('click', () => { D.photos.splice(+b.dataset.dph, 1); save(); re(); }));
-  el.querySelector('.qfprevbox').addEventListener('click', async () => { printImgs(await docketImgs(job), false, 'a4', `DD${D.no} - Delivery Docket`); });
+  el.querySelector('.qfprevbox').addEventListener('click', async () => { const __im = await docketImgs(job); window.__pvXl = () => dockXlsx(job); printImgs(__im, false, 'a4', `DD${D.no} - Delivery Docket`); });
   return { refresh, edMap: { dki: { arr: () => D.items, cols: DOCK_COLS, blank: () => ({ desc: '', ordered: 1, shipped: 1, pk: 1, kg: '' }) } } };
 }
 

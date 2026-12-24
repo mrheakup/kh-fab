@@ -366,7 +366,7 @@ function bindQfCard(el, job) {
     el.querySelectorAll('[data-qpx]').forEach(b => b.addEventListener('click', () => { f.photos.splice(+b.dataset.qpx, 1); save(); reCard(); }));
     el.querySelectorAll('[data-qpc]').forEach(i => i.addEventListener('change', e => { e.stopPropagation(); f.photos[+i.dataset.qpc].cap = i.value; save(); refresh(); }));
     const ps = el.querySelector('#qfPhPos'); if (ps) ps.addEventListener('change', () => { f.phPos = ps.value; save(); }); }
-  el.querySelector('.qfprevbox').addEventListener('click', async () => { printImgs(await quoteFormImgs(job), false, 'letter', `${job.quote.no || job.no} - Quotation`, true); });
+  el.querySelector('.qfprevbox').addEventListener('click', async () => { const __im = await quoteFormImgs(job); window.__pvXl = () => quoteXlsx(job); printImgs(__im, false, 'letter', `${job.quote.no || job.no} - Quotation`, true); });
 }
 /* included / excluded editor: pick from the standard + own list, or type a new clause (it is remembered) */
 function clauseBox(box, f, k, refresh) {

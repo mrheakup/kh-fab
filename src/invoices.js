@@ -180,7 +180,7 @@ function renderInvTab(el) {
   el.querySelector('#ivDel').addEventListener('click', () => { if (!confirm(`${i.no} нэхэмжлэхийг устгах уу?`)) return; if (o.job) o.job.inv = o.job.inv.filter(x => x !== i); else S.invoices = stdInvs().filter(x => x !== i); INVV.sel = null; save(); renderInvSide(); renderJobMain(); });
   el.querySelector('#ivDup').addEventListener('click', () => { const n = JSON.parse(JSON.stringify(i)); Object.assign(n, { id: uid(), no: nextInvNo(), date: today(), due: i.due && i.date ? addDays(today(), Math.max(0, Math.round((new Date(i.due) - new Date(i.date)) / 864e5))) : addDays(today(), 30), pays: [] }); delete n.imp; if (o.job) { o.job.inv.push(n); jobLog(`Нэхэмжлэл ${i.no}-ээс ${n.no} хуулсан`, o.job); } else stdInvs().unshift(n); INVV.sel = n.id; save(); renderInvSide(); renderJobMain(); toast('⧉ ' + n.no + ' үүслээ'); });
   el.querySelectorAll('[data-ivo]').forEach(b => b.addEventListener('click', () => { invOut(i, b.dataset.ivo); if (o.job && b.dataset.ivo === 'pdf') jobLog(`Нэхэмжлэх ${i.no} PDF гаргасан`, o.job); }));
-  el.querySelector('.dlprev').addEventListener('click', async () => printImgs(await invoiceImgs(i), false, 'a4', i.no, true));
+  el.querySelector('.dlprev').addEventListener('click', async () => { const __im = await invoiceImgs(i); window.__pvXl = () => invXlsx(i); printImgs(__im, false, 'a4', i.no, true); });
   const jl = el.querySelector('#ivJob'); if (jl) jl.addEventListener('click', ev => { ev.preventDefault(); setModule('jobs'); J.sel = o.job.id; J.sub = 'main'; renderJobs(); });
   refresh();
 }
