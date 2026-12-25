@@ -13,7 +13,6 @@
     "build-app": "python3 src/build.py"
   },
   "dependencies": {
-    "@fontsource/caveat": "^5.3.1",
     "electron-updater": "6.3.9"
   },
   "devDependencies": {
