@@ -1,7 +1,7 @@
 {
   "name": "kh-fab",
   "productName": "KH Fab",
-  "version": "1.65.2",
+  "version": "1.66.0",
   "description": "Kh International — nesting ба bending програм",
   "author": "Kh International",
   "main": "main.js",
@@ -13,6 +13,7 @@
     "build-app": "python3 src/build.py"
   },
   "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
     "electron-updater": "6.3.9"
   },
   "devDependencies": {
