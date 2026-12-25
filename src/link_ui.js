@@ -59,7 +59,11 @@ async function syncInit() {
 }
 async function syncMerge(txt, startup) {
   let R; try { R = JSON.parse(txt); } catch (e) { return; }
-  const C = [], L = JSON.parse(JSON.stringify(S)); delete L._saved; delete R._saved; if (KL.base === undefined) { try { KL.base = KL.baseTxt ? JSON.parse(KL.baseTxt) : null; } catch (e) { KL.base = null; } KL.baseTxt = null; } const B = KL.base ? Object.assign({}, KL.base) : {}; delete B._saved;
+  const C = [], L = JSON.parse(JSON.stringify(S)); delete L._saved; delete R._saved; if (KL.base === undefined) { try { KL.base = KL.baseTxt ? JSON.parse(KL.baseTxt) : null; } catch (e) { KL.base = null; } KL.baseTxt = null; } let B = KL.base ? Object.assign({}, KL.base) : {}; delete B._saved;
+  /* first connect of a new / empty computer (no shared history yet, no jobs of its own): take the shared data as it is,
+     so this PC's untouched defaults (rates, company details, library) never overwrite the office's */
+  const fresh = !KL.base && !(L.jobs || []).length && !(L.invoices || []).length && !(L.pos || []).length;
+  if (fresh) B = JSON.parse(JSON.stringify(L));
   const m = merge3(B, L, R, 'S', C);
   const fixedNos = syncFixNumbers(m, R);
   LOCAL_KEYS.forEach(k => { if (k in L) m[k] = L[k]; else delete m[k]; });   // this PC's own workspace / user stays as is
