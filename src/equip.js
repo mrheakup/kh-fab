@@ -194,7 +194,7 @@ const eqMissing = () => { const t = today(), my = localStorage.getItem('kh-site'
 function eqOkRec(m, by) { const I = IS(); I.recs.push({ id: uid(), mid: m.id, date: today(), shift: 'am', res: m.items.map(() => 'ok'), notes: m.items.map(() => ''), concl: 'ok', by: by || S.me || '', chk: '', note: 'Өглөөний асуулгаар — бүгд хэвийн', auto: 1, photos: [] }); }
 function eqAsk(force) {
   if ($('#eqAsk')) return; const miss = eqMissing(); if (!miss.length) { if (force) toast('Өнөөдрийн үзлэг бүгд бөглөгдсөн ✓'); return; }
-  const P = (typeof people === 'function' ? people() : []).filter(p => p.active !== false).map(p => p.name).filter(Boolean), last = localStorage.getItem('kh-insp-by') || S.me || '';
+  const P = (typeof people === 'function' ? people() : []).filter(p => p.active !== false).map(p => p.name).filter(Boolean), last = localStorage.getItem('kh-insp-by') || (typeof pName === 'function' && pName(S.me)) || '';
   const d = document.createElement('div'); d.id = 'eqAsk'; d.className = 'skdlg';
   d.innerHTML = `<div class="skbox eq-ask"><div class="si-hd"><h3>☀ Өглөөний үзлэг · ${today()}</h3><button class="btn ghost sm" data-eqx>✕</button></div>
     <p class="muted">Тоног төхөөрөмжүүд хэвийн үү? <b>OK</b> дарвал өдөр тутмын үзлэгийн бүх мөр «хэвийн» гэж бөглөгдөнө. Асуудал байвал <b>Асуудалтай</b> дарж ороод бичнэ.</p>

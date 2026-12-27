@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld('kh', {
   pickDir: () => ipcRenderer.invoke('pick-dir'),
   linkInfo: () => ipcRenderer.invoke('link-info'),
   netJson: url => ipcRenderer.invoke('net-json', url),
+  tgApi: (token, method, body) => ipcRenderer.invoke('tg-api', token, method, body),
   attPut: (name, data) => ipcRenderer.invoke('att-put', name, data),
   attGet: name => ipcRenderer.invoke('att-get', name),
   attDir: () => ipcRenderer.invoke('att-dir'),

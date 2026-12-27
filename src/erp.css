@@ -946,3 +946,28 @@ html[data-erpt="plann"] .me-focus{background:linear-gradient(180deg,#2a2e5e,#1f2
 .me-wrap .me-add input{background:transparent!important;color:#26231d!important;border:1px dashed #d9d1c1!important}.me-wrap .me-add input:focus{background:#fff!important;border:1px solid var(--pink)!important}
 .me-wrap .me-fcard select{background:#fff!important;color:#26231d!important;border:1px solid #e4ddcf!important}
 .me-seg button.on,.me-tabs button.on{color:#1d1a16!important}
+
+/* ================= Хэрэглэгчийн эрх (acl.js) ================= */
+.acc-ov{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:radial-gradient(900px 600px at 30% 20%,#ffe9d6,transparent),radial-gradient(900px 600px at 80% 90%,#dfe4ff,transparent),#f4f1ec;outline:0}
+html[data-erpt="plann"] .acc-ov{background:radial-gradient(900px 600px at 30% 20%,#3a2f6e,transparent),#171a3a}
+.acc-ov.dim{background:rgba(20,18,30,.45);backdrop-filter:blur(4px)}
+.acc-card{width:min(440px,92vw);background:#fffdf9;border-radius:22px;padding:24px;box-shadow:0 30px 80px rgba(30,20,10,.22);color:#26231d;text-align:center}
+.acc-card.shake{animation:accShake .4s}@keyframes accShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.acc-h{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:10px}.acc-h img{height:34px}.acc-h b{display:block;font:700 17px Georgia,serif}.acc-h small{color:#8a8376}
+.acc-q{font:600 15px inherit;margin:10px 0}
+.acc-ppl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-height:52vh;overflow:auto;padding:4px}
+.acc-ppl button{border:1px solid #ece6d9;background:#fff;border-radius:14px;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#26231d}.acc-ppl button:hover{border-color:#e2452f;box-shadow:0 4px 14px rgba(226,69,47,.15)}
+.acc-ppl b{font-size:13px}.acc-ppl small,.acc-who small{color:#8a8376;font-size:11px}
+.acc-card .av,.acc-t .av{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700}.acc-t .av{width:24px;height:24px;font-size:10px;vertical-align:middle}
+.acc-who{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0 10px}.acc-who .av{width:56px;height:56px;font-size:20px}
+.acc-dots{display:flex;justify-content:center;gap:12px;margin:8px 0 16px}.acc-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #cfc7b7}.acc-dots i.on{background:#26231d;border-color:#26231d}
+.acc-pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center}.acc-pad button{height:58px;border-radius:50%;border:0;background:#f3eee4;font:600 22px inherit;color:#26231d;cursor:pointer}.acc-pad button:hover{background:#ebe3d4}.acc-pad button[data-ak="✓"]{background:#e2452f;color:#fff}
+.acc-err{color:#c4314b;font-weight:600;min-height:18px;margin:10px 0 0}.acc-back,.acc-lnk{border:0;background:none;color:#6a6458;cursor:pointer;font:13px inherit}.acc-back{float:left}.acc-lnk{margin-top:14px;text-decoration:underline}
+.acc-set{width:min(860px,94vw);max-height:90vh;overflow:auto;background:#fffdf9;color:#26231d;border-radius:18px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.acc-sh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.acc-sh b{font:700 18px Georgia,serif}.acc-sh .sp,.acc-foot .sp{flex:1}
+.acc-t select{padding:5px 8px;border-radius:8px}.acc-lv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.acc-lv div{border:1px solid var(--line);border-radius:10px;padding:8px}.acc-lv b{display:block;font-size:12.5px}.acc-lv small{font-size:11px;color:var(--ink-3)}
+.acc-foot{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.acc-btn{width:100%;margin-bottom:8px}
+
+.acc-set .note{color:#5f5a4e}.acc-set th{color:#6a6458!important;background:#f6f1e7!important}.acc-set td{color:#26231d;border-color:#ece6d9!important;background:transparent!important}.acc-set select{background:#fff!important;color:#26231d!important;border:1px solid #d9d1c1!important}.acc-set .btn{color:#26231d!important;background:#fff!important;border:1px solid #d9d1c1!important}.acc-set .acc-lv div{border-color:#ece6d9}.acc-set .acc-lv small{color:#6a6458}.acc-set .acc-foot{border-color:#ece6d9}.acc-set .muted{color:#7a7468!important}.acc-set .check span{color:#26231d}
+.acc-set .pill.ok{background:#dff3e6!important;color:#1d6b3e!important;border-color:#b7e1c6!important}.acc-set .pill{color:#6a6458!important;background:#f3eee4!important}

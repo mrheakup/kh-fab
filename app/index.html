@@ -1445,6 +1445,31 @@ html[data-erpt="plann"] .me-focus{background:linear-gradient(180deg,#2a2e5e,#1f2
 .me-wrap .me-fcard select{background:#fff!important;color:#26231d!important;border:1px solid #e4ddcf!important}
 .me-seg button.on,.me-tabs button.on{color:#1d1a16!important}
 
+/* ================= Хэрэглэгчийн эрх (acl.js) ================= */
+.acc-ov{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:radial-gradient(900px 600px at 30% 20%,#ffe9d6,transparent),radial-gradient(900px 600px at 80% 90%,#dfe4ff,transparent),#f4f1ec;outline:0}
+html[data-erpt="plann"] .acc-ov{background:radial-gradient(900px 600px at 30% 20%,#3a2f6e,transparent),#171a3a}
+.acc-ov.dim{background:rgba(20,18,30,.45);backdrop-filter:blur(4px)}
+.acc-card{width:min(440px,92vw);background:#fffdf9;border-radius:22px;padding:24px;box-shadow:0 30px 80px rgba(30,20,10,.22);color:#26231d;text-align:center}
+.acc-card.shake{animation:accShake .4s}@keyframes accShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.acc-h{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:10px}.acc-h img{height:34px}.acc-h b{display:block;font:700 17px Georgia,serif}.acc-h small{color:#8a8376}
+.acc-q{font:600 15px inherit;margin:10px 0}
+.acc-ppl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-height:52vh;overflow:auto;padding:4px}
+.acc-ppl button{border:1px solid #ece6d9;background:#fff;border-radius:14px;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#26231d}.acc-ppl button:hover{border-color:#e2452f;box-shadow:0 4px 14px rgba(226,69,47,.15)}
+.acc-ppl b{font-size:13px}.acc-ppl small,.acc-who small{color:#8a8376;font-size:11px}
+.acc-card .av,.acc-t .av{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700}.acc-t .av{width:24px;height:24px;font-size:10px;vertical-align:middle}
+.acc-who{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0 10px}.acc-who .av{width:56px;height:56px;font-size:20px}
+.acc-dots{display:flex;justify-content:center;gap:12px;margin:8px 0 16px}.acc-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #cfc7b7}.acc-dots i.on{background:#26231d;border-color:#26231d}
+.acc-pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center}.acc-pad button{height:58px;border-radius:50%;border:0;background:#f3eee4;font:600 22px inherit;color:#26231d;cursor:pointer}.acc-pad button:hover{background:#ebe3d4}.acc-pad button[data-ak="✓"]{background:#e2452f;color:#fff}
+.acc-err{color:#c4314b;font-weight:600;min-height:18px;margin:10px 0 0}.acc-back,.acc-lnk{border:0;background:none;color:#6a6458;cursor:pointer;font:13px inherit}.acc-back{float:left}.acc-lnk{margin-top:14px;text-decoration:underline}
+.acc-set{width:min(860px,94vw);max-height:90vh;overflow:auto;background:#fffdf9;color:#26231d;border-radius:18px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.acc-sh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.acc-sh b{font:700 18px Georgia,serif}.acc-sh .sp,.acc-foot .sp{flex:1}
+.acc-t select{padding:5px 8px;border-radius:8px}.acc-lv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.acc-lv div{border:1px solid var(--line);border-radius:10px;padding:8px}.acc-lv b{display:block;font-size:12.5px}.acc-lv small{font-size:11px;color:var(--ink-3)}
+.acc-foot{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.acc-btn{width:100%;margin-bottom:8px}
+
+.acc-set .note{color:#5f5a4e}.acc-set th{color:#6a6458!important;background:#f6f1e7!important}.acc-set td{color:#26231d;border-color:#ece6d9!important;background:transparent!important}.acc-set select{background:#fff!important;color:#26231d!important;border:1px solid #d9d1c1!important}.acc-set .btn{color:#26231d!important;background:#fff!important;border:1px solid #d9d1c1!important}.acc-set .acc-lv div{border-color:#ece6d9}.acc-set .acc-lv small{color:#6a6458}.acc-set .acc-foot{border-color:#ece6d9}.acc-set .muted{color:#7a7468!important}.acc-set .check span{color:#26231d}
+.acc-set .pill.ok{background:#dff3e6!important;color:#1d6b3e!important;border-color:#b7e1c6!important}.acc-set .pill{color:#6a6458!important;background:#f3eee4!important}
+
 </style>
 
 <div class="app" id="app">
@@ -21937,7 +21962,7 @@ const eqMissing = () => { const t = today(), my = localStorage.getItem('kh-site'
 function eqOkRec(m, by) { const I = IS(); I.recs.push({ id: uid(), mid: m.id, date: today(), shift: 'am', res: m.items.map(() => 'ok'), notes: m.items.map(() => ''), concl: 'ok', by: by || S.me || '', chk: '', note: 'Өглөөний асуулгаар — бүгд хэвийн', auto: 1, photos: [] }); }
 function eqAsk(force) {
   if ($('#eqAsk')) return; const miss = eqMissing(); if (!miss.length) { if (force) toast('Өнөөдрийн үзлэг бүгд бөглөгдсөн ✓'); return; }
-  const P = (typeof people === 'function' ? people() : []).filter(p => p.active !== false).map(p => p.name).filter(Boolean), last = localStorage.getItem('kh-insp-by') || S.me || '';
+  const P = (typeof people === 'function' ? people() : []).filter(p => p.active !== false).map(p => p.name).filter(Boolean), last = localStorage.getItem('kh-insp-by') || (typeof pName === 'function' && pName(S.me)) || '';
   const d = document.createElement('div'); d.id = 'eqAsk'; d.className = 'skdlg';
   d.innerHTML = `<div class="skbox eq-ask"><div class="si-hd"><h3>☀ Өглөөний үзлэг · ${today()}</h3><button class="btn ghost sm" data-eqx>✕</button></div>
     <p class="muted">Тоног төхөөрөмжүүд хэвийн үү? <b>OK</b> дарвал өдөр тутмын үзлэгийн бүх мөр «хэвийн» гэж бөглөгдөнө. Асуудал байвал <b>Асуудалтай</b> дарж ороод бичнэ.</p>
@@ -24727,6 +24752,289 @@ function meBind(el) {
   const mb = $('#btnMine'); if (mb) mb.title = 'Миний хийх ажил (Ctrl+Shift+T) · «Миний өдөр» хуудсыг цэснээс нээнэ';
   setInterval(() => { if (!m.hidden && ME.v !== 'focus' && document.visibilityState === 'visible' && !m.contains(document.activeElement)) { const d = today(); if (ME._d && ME._d !== d) { ME.sel = d; ME.ym = d.slice(0, 7); renderMe(); } ME._d = d; } }, 60000);
 })();
+
+/* ================= Хэрэглэгчийн эрх — who may see and change what =================
+   Each person (Баг → Хүмүүс) gets an access level and a 4–6 digit PIN. When «Эрхийн хяналт» is on, the app opens
+   with a sign-in card (pick your name, type PIN); the menu, quick «+ Шинэ», launcher and routes follow the level,
+   and for the shop level every money amount (₮) is masked on screen and documents with prices cannot be printed.
+   PINs are stored as salted SHA-256 hashes in the shared data; the signed-in user is this PC's own (S.me, not synced).
+   This is a working-discipline lock for a trusted team, not protection against someone who can open the data file. */
+const ACC = [
+  ['admin', 'Админ', 'Бүх эрх. Хэрэглэгч, эрх, тохиргоог удирдана'],
+  ['office', 'Оффис / менежер', 'Бүх хэсэг — үнэ, санхүү, тайлан'],
+  ['eng', 'Инженер', 'Үнийн санал, ажил, инженер, үйлдвэрлэл, чанар, агуулах. Нэхэмжлэх, ашгийн тайлангүй'],
+  ['store', 'Агуулах', 'Агуулах, худалдан авалт, хүргэлт, мөшгөлт. Үнийн санал, нэхэмжлэх, тайлангүй'],
+  ['shop', 'Цех', 'Ажил, үйлдвэрлэл, инженер, чанар, даалгавар. Үнэ, мөнгөн дүн харагдахгүй']];
+const ACC_N = k => (ACC.find(a => a[0] === k) || ACC[1])[1];
+const acl = () => (S.acl = S.acl && typeof S.acl === 'object' ? S.acl : { on: false });
+const accMe = () => { const p = people().find(x => x.id === S.me); return p ? (p.acc || (acl().on ? 'shop' : 'admin')) : (acl().on ? 'none' : 'admin'); };
+const accOn = () => !!acl().on;
+const accLvl = () => accOn() ? accMe() : 'admin';
+const accNoPrice = () => accLvl() === 'shop';
+const accAdmin = () => accLvl() === 'admin';
+function accCan(route) {
+  const L = accLvl(); if (L === 'admin' || L === 'office') return true; if (L === 'none') return false;
+  route = String(route || ''); const app = erpAppOf(route).k, base = route.split(':')[0];
+  if (route === 'me' || route === 'team' || route === 'ideas' || route === 'insp') return true;
+  if (L === 'eng') return !['rep'].includes(app) && route !== 'docs:invoices';
+  if (L === 'shop') return ['mfg', 'cut', 'qual', 'team'].includes(app) && !['docs:scopes', 'mfg:wc'].includes(route) || route === 'stock';
+  if (L === 'store') return ['stock', 'buy', 'team'].includes(app) || ['docs:dockets', 'docs:kits', 'mfg:trace', 'jobs', 'mfg:qc'].includes(route);
+  return true;
+}
+const accHome = () => accCan('dash') ? 'dash' : 'me';
+/* PIN hashing */
+async function accHash(pin, salt) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function accSetPin(p, pin) { p.salt = uid(); p.pin = await accHash(pin, p.salt); save(); }
+async function accCheck(p, pin) { return !!p.pin && (await accHash(pin, p.salt || '')) === p.pin; }
+
+/* ---------- sign-in card ---------- */
+function accLogin(force) {
+  if (!accOn()) return; let ov = $('#accLogin'); if (ov) return;
+  if (!force && S.me && people().some(p => p.id === S.me && p.active !== false) && sessionStorage.getItem('kh-acc-ok') === S.me) return;
+  const P = people().filter(p => p.active !== false && p.pin);
+  ov = document.createElement('div'); ov.id = 'accLogin'; ov.className = 'acc-ov';
+  let sel = null, pin = '';
+  const draw = () => {
+    ov.innerHTML = `<div class="acc-card"><div class="acc-h"><img src="${esc(typeof logoSrc === 'function' ? logoSrc() : '')}" alt=""><div><b>Kh International</b><small>Нэвтрэх</small></div></div>
+      ${!sel ? `<p class="acc-q">Та хэн бэ?</p><div class="acc-ppl">${P.map(p => `<button data-ap="${p.id}"><span class="av" style="background:${avCol(p.name)}">${esc(initials(p.name))}</span><b>${esc(p.name)}</b><small>${esc(ACC_N(p.acc))}</small></button>`).join('') || '<p class="note">PIN тохируулсан хүн алга. Админ «Баг → Хүмүүс»-ээс тохируулна.</p>'}</div>
+        <button class="acc-lnk" data-arec="1">PIN мартсан / сэргээх код</button>`
+      : `<button class="acc-back" data-aback="1">‹ Буцах</button><div class="acc-who"><span class="av" style="background:${avCol(sel.name)}">${esc(initials(sel.name))}</span><b>${esc(sel.name)}</b><small>${esc(ACC_N(sel.acc))}</small></div>
+        <div class="acc-dots">${Array.from({ length: Math.max(4, pin.length) }, (_, i) => `<i class="${i < pin.length ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="acc-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✓'].map(k => `<button data-ak="${k}">${k}</button>`).join('')}</div><p class="acc-err" id="accErr"></p>`}</div>`;
+    ov.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { sel = P.find(p => p.id === b.dataset.ap); pin = ''; draw(); });
+    const bk = ov.querySelector('[data-aback]'); if (bk) bk.onclick = () => { sel = null; draw(); };
+    const rc = ov.querySelector('[data-arec]'); if (rc) rc.onclick = accRecover;
+    ov.querySelectorAll('[data-ak]').forEach(b => b.onclick = () => key(b.dataset.ak));
+  };
+  const key = async k => {
+    if (!sel) return; if (k === '⌫') pin = pin.slice(0, -1); else if (k === '✓') return submit(); else if (pin.length < 6) pin += k;
+    draw(); if (pin.length >= 4 && pin.length === (sel.pinLen || 4)) submit();
+  };
+  const submit = async () => {
+    if (await accCheck(sel, pin)) { S.me = sel.id; try { sessionStorage.setItem('kh-acc-ok', sel.id); } catch (e) { } save(); ov.remove(); accApply(); toast(`Сайн байна уу, ${sel.name}!`); const r = ERP.route || 'dash'; erpGo(accCan(r) ? r : accHome()); }
+    else { pin = ''; draw(); const e = $('#accErr'); if (e) e.textContent = 'PIN буруу байна'; const c = ov.querySelector('.acc-card'); if (c) { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); } }
+  };
+  ov.addEventListener('keydown', e => { if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('⌫'); else if (e.key === 'Enter') key('✓'); else if (e.key === 'Escape' && sel) { sel = null; draw(); } });
+  ov.tabIndex = -1; document.body.appendChild(ov); draw(); setTimeout(() => ov.focus(), 30);
+}
+async function accRecover() {
+  const code = prompt('Сэргээх кодыг оруулна уу (эрхийн хяналтыг асаахад гарсан 8 тэмдэгт):'); if (!code) return;
+  const a = acl(); if (a.rec && (await accHash(code.trim().toUpperCase(), a.recSalt || '')) === a.rec) { a.on = false; save(); const o = $('#accLogin'); if (o) o.remove(); accApply(); toast('Эрхийн хяналт түр унтарлаа — Баг → Хүмүүс хэсгээс PIN-ээ шинэчилж дахин асаана уу', 9000); erpGo('team'); if (typeof TM !== 'undefined') { TM.tab = 'people'; } }
+  else alert('Код буруу байна');
+}
+function accLogout() { try { sessionStorage.removeItem('kh-acc-ok'); } catch (e) { } accLogin(true); }
+
+/* ---------- apply: menu, routes, money mask ---------- */
+function accApply() {
+  const on = accOn(), np = accNoPrice();
+  document.documentElement.toggleAttribute('data-noprice', np);
+  document.documentElement.setAttribute('data-acc', accLvl());
+  try { sbSync(); } catch (e) { } try { erpNav(); } catch (e) { }
+  accMask(document.body);
+  const u = $('#erpUser'); if (u && on) u.title = `${pName(S.me) || '—'} · ${ACC_N(accMe())} — дарж гарах / хэрэглэгч солих`;
+}
+const ACC_RX = /(?:[−-]?\d[\d\s\u00a0\u202f,.]*\s?(?:сая\s)?₮|₮\s?[−-]?\d[\d\s\u00a0\u202f,.]*)/g;
+function accMask(root) {
+  if (!accNoPrice() || !root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('₮') && !(n.parentElement && n.parentElement.closest('script,style,textarea,#accLogin')) ? 1 : 2 });
+  const L = []; while (w.nextNode()) L.push(w.currentNode); L.forEach(n => { const v = n.nodeValue.replace(ACC_RX, '•••• ₮'); if (v !== n.nodeValue) n.nodeValue = v; });
+  if (!root.querySelectorAll) return;
+  root.querySelectorAll('input').forEach(i => { if (/₮/.test(i.value)) i.value = i.value.replace(ACC_RX, '•••• ₮'); });
+  /* table columns whose header is a money column (₮, үнэ, дүн, ашиг, margin, зардал) */
+  const MONEY_TH = /₮|үнэ|дүн|ашиг|margin|зардал|гэрээ|нэхэмж|төлбөр|орлого|price|amount|cost|profit/i;
+  root.querySelectorAll('table').forEach(t => { const hr = t.tHead && t.tHead.rows[t.tHead.rows.length - 1]; if (!hr) return; const idx = []; let c = 0; [...hr.cells].forEach(th => { if (MONEY_TH.test(th.textContent)) for (let k = 0; k < (th.colSpan || 1); k++) idx.push(c + k); c += th.colSpan || 1; }); if (!idx.length) return;
+    [...t.tBodies].concat(t.tFoot ? [t.tFoot] : []).forEach(b => [...b.rows].forEach(r => { let x = 0; [...r.cells].forEach(td => { if (idx.includes(x) && /\d/.test(td.textContent) && !td.dataset.npm) { td.dataset.npm = 1; td.textContent = '••••'; } x += td.colSpan || 1; }); })); });
+  root.querySelectorAll('.erp-kpi,.ds-kpi,.kpi').forEach(k => { if (/₮|сая|ашиг|орлого|борлуулалт|margin/i.test(k.textContent)) k.querySelectorAll('b,strong,.v,.n').forEach(v => { if (/\d/.test(v.textContent)) v.textContent = '••••'; }); });
+}
+{ let t = 0; new MutationObserver(ms => { if (!accNoPrice() || t) return; t = requestAnimationFrame(() => { t = 0; accMask(document.getElementById('app') || document.body); [...document.body.children].forEach(c => { if (c.id !== 'app' && c.id !== 'accLogin') accMask(c); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+
+/* routes + menus */
+{ const _go = erpGo; erpGo = function (route, o) { if (accOn() && !accCan(route)) { toast(`🔒 «${(erpAppOf(route).items.find(i => i[0] === route) || [, route])[1]}» — танд эрх алга (${ACC_N(accLvl())})`); route = accHome(); } return _go(route, o); };
+  const _sb = sbSync; sbSync = function () { if (!accOn()) return _sb(); const add = []; ERP_APPS.forEach(a => a.items.forEach(([k]) => { if (!accCan(k) && !ORG.hide.includes(k)) add.push(k); })); ORG.hide.push(...add); try { return _sb(); } finally { ORG.hide = ORG.hide.filter(k => !add.includes(k)); } };
+  const _nav = erpNav; erpNav = function () { _nav(); if (!accOn()) return; document.querySelectorAll('#erpNav .erp-menu [data-erp]').forEach(b => { b.hidden = !accCan(b.dataset.erp); }); };
+  const _la = erpLaunch; erpLaunch = function (open) { _la(open); if (!accOn()) return; const L = $('#erpLaunch'); if (L) L.querySelectorAll('[data-app]').forEach(b => { const a = ERP_APPS.find(x => x.k === b.dataset.app); b.hidden = !a || !a.items.some(i => accCan(i[0])); }); };
+  const ICON_APP = { quote: 'quotes', mfg: 'jobs', buy: 'po', qual: 'mfg:qc', cut: 'nest' };
+  const _onm = orgNewMenu; orgNewMenu = function (btn) { if (!accOn()) return _onm(btn); const keep = ORG_NEW.slice(); const ok = keep.filter(([, ic]) => !ICON_APP[ic] || accCan(ICON_APP[ic])); ORG_NEW.length = 0; ORG_NEW.push(...ok); try { return _onm(btn); } finally { ORG_NEW.length = 0; ORG_NEW.push(...keep); } };
+  /* documents with prices: no print/PDF/Excel for the shop level */
+  const guard = (name, test) => { const f = window[name]; if (typeof f !== 'function') return; window[name] = function (...a) { if (accNoPrice() && test(...a)) { toast('🔒 Үнэтэй баримт хэвлэх эрх алга'); return; } return f.apply(this, a); }; };
+  guard('quoteFormOut', () => true); guard('invOut', () => true); guard('jobDocOut', (j, id) => ['quote', 'cost'].includes(id));
+  /* job page: hide the quotation step for the shop level */
+  const _rjm = renderJobMain; renderJobMain = function () { if (accNoPrice() && ['quote', 'prog', 'acc'].includes(J.sub)) J.sub = 'main'; const r = _rjm.apply(this, arguments); if (accNoPrice()) document.querySelectorAll('[data-jsub="quote"],[data-jsub="prog"],[data-jsub="acc"]').forEach(b => { b.hidden = true; }); return r; };
+  const _ss = setModule; setModule = function (v) { _ss(v); if (accOn() && !accCan(erpCurRoute())) erpGo(accHome()); };
+}
+/* the round user button: sign out / switch */
+{ const u = $('#erpUser'); if (u) u.addEventListener('click', e => { if (!accOn()) return; e.stopImmediatePropagation(); if (confirm(`${pName(S.me) || ''} — гарах уу? (хэрэглэгч солих)`)) accLogout(); }, true); }
+
+/* ---------- settings (Баг → «Эрх» dialog) ---------- */
+function accDlg() {
+  if (accOn() && !accAdmin()) { toast('🔒 Зөвхөн админ эрх тохируулна'); return; }
+  let d = $('#accDlg'); if (d) d.remove(); d = document.createElement('div'); d.id = 'accDlg'; d.className = 'acc-ov dim';
+  const P = people(), a = acl();
+  d.innerHTML = `<div class="acc-set"><div class="acc-sh"><b>🔐 Хэрэглэгчийн эрх</b><span class="sp"></span><button class="btn ghost sm" data-ax="close">✕</button></div>
+    <p class="note">Хүн бүрт эрхийн түвшин, 4–6 оронтой PIN өгнө. Хяналтыг асаавал програм нээгдэхэд нэр, PIN асууна. <b>Цех</b> түвшинд мөнгөн дүн (₮) харагдахгүй.</p>
+    <table class="dt acc-t"><thead><tr><th>Хүн</th><th>Албан тушаал</th><th>Эрх</th><th>PIN</th></tr></thead><tbody>${P.filter(p => p.active !== false).map(p => `<tr data-apid="${p.id}"><td><span class="av" style="background:${avCol(p.name)}">${esc(initials(p.name))}</span> ${esc(p.name)}${p.id === S.me ? ' <small class="muted">(та)</small>' : ''}</td><td class="muted">${esc(p.role || '')}</td>
+      <td><select data-aacc>${ACC.map(([k, n]) => `<option value="${k}"${(p.acc || 'shop') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></td>
+      <td>${p.pin ? '<span class="pill ok">✓ тохируулсан</span> ' : '<span class="pill">байхгүй</span> '}<button class="btn ghost sm" data-apin>${p.pin ? 'Солих' : 'Тохируулах'}</button></td></tr>`).join('')}</tbody></table>
+    <div class="acc-lv">${ACC.map(([k, n, ds]) => `<div><b>${n}</b><small>${ds}</small></div>`).join('')}</div>
+    <div class="acc-foot"><label class="check"><input type="checkbox" id="accOn"${a.on ? ' checked' : ''}><span><b>Эрхийн хяналт асаах</b> — програм нээхэд нэвтэрнэ</span></label><span class="sp"></span>${a.on ? '<button class="btn sm" data-ax="out">Гарах / хэрэглэгч солих</button>' : ''}</div></div>`;
+  document.body.appendChild(d);
+  d.querySelector('[data-ax="close"]').onclick = () => d.remove(); d.addEventListener('click', e => { if (e.target === d) d.remove(); });
+  const out = d.querySelector('[data-ax="out"]'); if (out) out.onclick = () => { d.remove(); accLogout(); };
+  d.querySelectorAll('[data-apid]').forEach(tr => { const p = P.find(x => x.id === tr.dataset.apid);
+    tr.querySelector('[data-aacc]').onchange = e => { if (p.id === S.me && accOn() && e.target.value !== 'admin') { if (!confirm('Өөрийн админ эрхийг хасвал дахиж эрх тохируулж чадахгүй. Үргэлжлүүлэх үү?')) { e.target.value = 'admin'; return; } } p.acc = e.target.value; save(); accApply(); };
+    tr.querySelector('[data-apin]').onclick = async () => { const v = prompt(`${p.name} — шинэ PIN (4–6 орон):`); if (v == null) return; if (!/^\d{4,6}$/.test(v)) { alert('PIN нь 4–6 оронтой тоо байна'); return; } const v2 = prompt('PIN-ээ дахин оруулна уу:'); if (v2 !== v) { alert('Таарсангүй'); return; } p.pinLen = v.length; await accSetPin(p, v); accDlg(); toast(`${p.name} — PIN тохирлоо`); }; });
+  d.querySelector('#accOn').onchange = async e => {
+    if (!e.target.checked) { a.on = false; save(); accApply(); accDlg(); toast('Эрхийн хяналт унтарлаа'); return; }
+    const me = P.find(p => p.id === S.me);
+    if (!me) { e.target.checked = false; alert('Эхлээд өөрийгөө сонгоно уу (баруун дээд дугуй товч → нэрээ сонгох), тэгээд өөртөө Админ эрх, PIN тохируулна.'); return; }
+    if ((me.acc || 'shop') !== 'admin' || !me.pin) { e.target.checked = false; alert(`${me.name} — өөртөө «Админ» эрх, PIN тохируулсны дараа асаана.`); return; }
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
+    a.recSalt = uid(); a.rec = await accHash(code, a.recSalt); a.on = true; save(); try { sessionStorage.setItem('kh-acc-ok', S.me); } catch (er) { } accApply(); accDlg();
+    alert(`Эрхийн хяналт асаалаа.\n\nСЭРГЭЭХ КОД:  ${code}\n\nЭнэ кодыг бичиж аваад аюулгүй газар хадгална уу. Админ PIN-ээ мартвал үүгээр сэргээнэ. Дахиж харагдахгүй.`);
+  };
+}
+/* entry points: «🔐 Эрх» in the team page header + after start-up */
+{ const _rts = typeof renderTeamSide === 'function' ? renderTeamSide : null;
+  if (_rts) renderTeamSide = function () { const r = _rts.apply(this, arguments); const s = $('#teamSide'); if (s && !s.querySelector('#accBtn')) { const b = document.createElement('button'); b.id = 'accBtn'; b.className = 'btn ghost sm acc-btn'; b.textContent = '🔐 Хэрэглэгчийн эрх'; b.onclick = accDlg; s.prepend(b); } return r; };
+  if (typeof ORG_NEW !== 'undefined') { } }
+setTimeout(() => { accApply(); accLogin(); }, 300);
+
+/* ================= Telegram мэдэгдэл =================
+   A Telegram bot posts what matters to a group or a person: quote approved, new job, job finished or late,
+   new NCR, PO delivered, stock below minimum, a task given to someone — plus a short morning summary.
+   The bot token and chat live on THIS computer only (localStorage), so only one PC sends; events come from comparing
+   the data after every save (changes synced in from the other PC are noticed too). Needs internet on this PC. */
+const TGC = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('kh-tg') || '{}'); } catch (e) { } return Object.assign({ on: false, token: '', chat: '', chatName: '', digest: '08:30', lastDigest: '', ev: { won: 1, job: 1, done: 1, late: 1, ncr: 1, po: 1, low: 1, task: 1 } }, o); })();
+const tgSaveCfg = () => { try { localStorage.setItem('kh-tg', JSON.stringify(TGC)); } catch (e) { } };
+const TG_EV = [['won', '✅ Үнийн санал батлагдсан'], ['job', '🆕 Шинэ ажил нээгдсэн'], ['done', '🏁 Ажил дууссан'], ['late', '⏰ Ажлын хугацаа хэтэрсэн'], ['ncr', '⚠️ Шинэ NCR (үл тохирол)'], ['po', '📦 Худалдан авалт ирсэн'], ['low', '📉 Агуулахын үлдэгдэл доод хэмжээнд'], ['task', '📌 Даалгавар өгсөн']];
+const tgEsc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+async function tgApi(method, body, token = TGC.token) {
+  let j; if (window.kh && window.kh.tgApi) j = await window.kh.tgApi(token, method, body || {});
+  else { const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }); j = await r.json().catch(() => ({ ok: false, description: 'HTTP ' + r.status })); }
+  if (!j || !j.ok) throw new Error((j && j.description) || 'Telegram алдаа'); return j.result;
+}
+const TGQ = []; let tgBusy = false;
+function tgSend(html) { if (!TGC.on || !TGC.token || !TGC.chat) return; TGQ.push(html); tgPump(); }
+async function tgPump() {
+  if (tgBusy || !TGQ.length) return; tgBusy = true;
+  try { while (TGQ.length) { const batch = TGQ.splice(0, 6).join('\n\n'); try { await tgApi('sendMessage', { chat_id: TGC.chat, text: batch, parse_mode: 'HTML', disable_web_page_preview: true }); } catch (e) { console.warn('telegram', e); TGQ.unshift(batch); setTimeout(() => { tgBusy = false; tgPump(); }, 60000); return; } await new Promise(z => setTimeout(z, 1200)); } }
+  finally { if (!TGQ.length) tgBusy = false; else tgBusy = false; }
+}
+/* ---------- what changed since the last save ---------- */
+function tgSnap() {
+  const jobs = {}; (S.jobs || []).forEach(j => { jobs[j.id] = { q: isQ(j), qst: j.qst || '', st: j.status || '', due: j.due || '', no: j.no, t: j.title || '', c: j.customer || '', conv: j.convertedTo || '' }; });
+  const ncr = {}; try { ncrs().forEach(n => { ncr[n.id] = { no: n.no, t: [n.item, n.desc].filter(Boolean).join(' — '), job: n.job || '' }; }); } catch (e) { }
+  const po = {}; try { pos().forEach(p => { po[p.id] = { st: p.status || '', no: p.no, sup: p.supplier || p.sup || '' }; }); } catch (e) { }
+  const low = {}; try { stk().forEach(it => { if (stkLow(it)) low[it.id] = { n: stkName(it), q: it.qty, m: it.min, u: it.unit || '' }; }); } catch (e) { }
+  const tk = {}; try { tasks().forEach(t => { tk[t.id] = { a: t.assignee || '', t: t.title || '', st: t.status, due: t.due || '' }; }); } catch (e) { }
+  return { jobs, ncr, po, low, tk };
+}
+let TG_PREV = null;
+function tgDiff() {
+  if (!TGC.on || !TGC.chat) { TG_PREV = null; return; }
+  const N = tgSnap(), P = TG_PREV; TG_PREV = N; if (!P) return;
+  const E = TGC.ev, by = S.me && typeof pName === 'function' ? ` — ${tgEsc(pName(S.me))}` : '', out = [];
+  Object.entries(N.jobs).forEach(([id, j]) => { const o = P.jobs[id];
+    if (j.q && E.won && j.qst === 'won' && (!o || o.qst !== 'won')) out.push(`✅ <b>Үнийн санал батлагдлаа</b>\n${tgEsc(j.no)} · ${tgEsc(j.c)}\n${tgEsc(j.t)}${by}`);
+    if (!j.q && E.job && !o) out.push(`🆕 <b>Шинэ ажил</b>\n${tgEsc(j.no)} · ${tgEsc(j.c)}\n${tgEsc(j.t)}${j.due ? `\nДуусах: ${tgEsc(j.due)}` : ''}${by}`);
+    if (!j.q && E.done && o && !['done', 'given'].includes(o.st) && ['done', 'given'].includes(j.st)) out.push(`🏁 <b>Ажил ${j.st === 'given' ? 'хүлээлгэж өглөө' : 'дууслаа'}</b>\n${tgEsc(j.no)} · ${tgEsc(j.c)}\n${tgEsc(j.t)}${by}`); });
+  if (E.ncr) Object.entries(N.ncr).forEach(([id, n]) => { if (!P.ncr[id]) out.push(`⚠️ <b>Шинэ NCR</b> ${tgEsc(n.no)}\n${tgEsc(n.t)}${n.job ? `\nАжил: ${tgEsc((findJob(n.job) || {}).no || '')}` : ''}${by}`); });
+  if (E.po) Object.entries(N.po).forEach(([id, p]) => { const o = P.po[id]; if (o && o.st !== p.st && ['part', 'recv'].includes(p.st)) out.push(`📦 <b>${p.st === 'recv' ? 'Бараа бүрэн ирлээ' : 'Бараа хэсэгчлэн ирлээ'}</b>\n${tgEsc(p.no)} · ${tgEsc(p.sup)}${by}`); });
+  if (E.low) Object.entries(N.low).forEach(([id, it]) => { if (!P.low[id]) out.push(`📉 <b>Үлдэгдэл бага</b>\n${tgEsc(it.n)}: ${tgEsc(it.q)} ${tgEsc(it.u)} (доод ${tgEsc(it.m)})`); });
+  if (E.task) Object.entries(N.tk).forEach(([id, t]) => { const o = P.tk[id]; if (t.a && t.st !== 'done' && (!o || o.a !== t.a) && t.t) out.push(`📌 <b>Даалгавар</b> → ${tgEsc(pName(t.a))}\n${tgEsc(t.t)}${t.due ? `\nХугацаа: ${tgEsc(t.due)}` : ''}${by}`); });
+  out.forEach(tgSend);
+}
+/* ---------- morning summary ---------- */
+function tgDigestText() {
+  const T = today(), J = (S.jobs || []).filter(j => !isQ(j) && !['done', 'given'].includes(j.status));
+  const late = J.filter(j => j.due && j.due < T), dueT = J.filter(j => j.due === T), wk = J.filter(j => j.due > T && j.due <= addDays(T, 7));
+  const qx = (S.jobs || []).filter(j => isQ(j) && ['draft', 'sent'].includes(j.qst || 'draft') && typeof qUntil === 'function' && qUntil(j.quote) && qUntil(j.quote) >= T && qUntil(j.quote) <= addDays(T, 3));
+  let low = []; try { low = stk().filter(stkLow); } catch (e) { } let nc = []; try { nc = ncrs().filter(n => n.st !== 'closed'); } catch (e) { }
+  const L = (arr, f, n = 6) => arr.slice(0, n).map(f).join('\n') + (arr.length > n ? `\n… +${arr.length - n}` : '');
+  const dd = new Date(T + 'T12:00:00');
+  let s = `☀️ <b>Өглөөний мэнд! ${dd.getMonth() + 1}/${dd.getDate()} — Kh International</b>\n`;
+  s += `\n🔧 Идэвхтэй ажил: <b>${J.length}</b>`;
+  if (late.length) s += `\n\n⏰ <b>Хугацаа хэтэрсэн (${late.length})</b>\n` + L(late, j => `• ${tgEsc(j.no)} ${tgEsc(j.title || '')} — ${tgEsc(j.due)}`);
+  if (dueT.length) s += `\n\n📅 <b>Өнөөдөр дуусах (${dueT.length})</b>\n` + L(dueT, j => `• ${tgEsc(j.no)} ${tgEsc(j.title || '')}`);
+  if (wk.length) s += `\n\n🗓 Энэ 7 хоногт: ${wk.length} ажил`;
+  if (qx.length) s += `\n\n📄 <b>Хугацаа нь дуусах үнийн санал</b>\n` + L(qx, j => `• ${tgEsc(j.quote && j.quote.no || j.no)} ${tgEsc(j.customer || '')} — ${tgEsc(qUntil(j.quote))}`);
+  if (nc.length) s += `\n\n⚠️ Нээлттэй NCR: ${nc.length}`;
+  if (low.length) s += `\n\n📉 <b>Захиалах бараа (${low.length})</b>\n` + L(low, it => `• ${tgEsc(stkName(it))}: ${tgEsc(it.qty)} ${tgEsc(it.unit || '')}`);
+  return s;
+}
+function tgDigestCheck() {
+  if (!TGC.on || !TGC.chat || !TGC.digest) return; const now = new Date(), hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`, T = today();
+  if (TGC.lastDigest === T || hm < TGC.digest || now.getDay() === 0 && TGC.noSun) return; TGC.lastDigest = T; tgSaveCfg(); tgSend(tgDigestText());
+}
+{ const _s = save; save = function () { const r = _s.apply(this, arguments); clearTimeout(save._tg); save._tg = setTimeout(() => { try { tgDiff(); } catch (e) { console.warn(e); } }, 1500); return r; };
+  setTimeout(() => { try { TG_PREV = TGC.on ? tgSnap() : null; } catch (e) { } }, 2500);
+  setInterval(() => { try { tgDiff(); tgDigestCheck(); } catch (e) { } }, 60000); setTimeout(tgDigestCheck, 8000); }
+
+/* ---------- settings: a 4th section in «🔗 Холболт» ---------- */
+function tgSection() {
+  return `<div class="lksec" id="tgSec"><b>4. Telegram мэдэгдэл</b><p class="note">Чухал үйл явдал болон өглөөний товчоог Telegram групп руу илгээнэ. Зөвхөн <u>энэ компьютер</u> илгээнэ — хоёр компьютер дээр зэрэг асааж болохгүй (давхар ирнэ). Интернэт хэрэгтэй.</p>
+    ${TGC.token && TGC.chat ? '' : `<ol class="note tg-steps"><li>Telegram дээр <b>@BotFather</b>-д <span class="mono">/newbot</span> гэж бичээд нэр өгнө → <b>token</b> ирнэ.</li><li>Token-ийг доор хуулж «Холбох» дарна.</li><li>Ботоо мэдэгдэл авах групп руугаа нэмээд тэнд нэг мессеж (жишээ: <span class="mono">/start</span>) бичнэ.</li><li>«Чат олох» дарж группээ сонгоно.</li></ol>`}
+    <div class="addrow"><input id="tgTok" class="mono" placeholder="123456789:AA…  (bot token)" value="${esc(TGC.token)}" style="flex:1"><button class="btn sm" id="tgConn">Холбох</button></div>
+    <div class="addrow"><span class="mono lkpath">${TGC.chat ? '💬 ' + esc(TGC.chatName || TGC.chat) : '— чат сонгоогүй —'}</span><button class="btn sm ghost" id="tgFind">Чат олох</button>${TGC.chat ? '<button class="btn sm ghost" id="tgTest">Туршиж илгээх</button><button class="btn sm ghost" id="tgDig">Товчоо одоо илгээх</button>' : ''}</div>
+    <div id="tgChats"></div>
+    ${TGC.chat ? `<div class="tg-ev">${TG_EV.map(([k, n]) => `<label class="check"><input type="checkbox" data-tgev="${k}"${TGC.ev[k] ? ' checked' : ''}><span>${n}</span></label>`).join('')}</div>
+    <div class="addrow"><label class="check"><input type="checkbox" id="tgOn"${TGC.on ? ' checked' : ''}><span><b>Мэдэгдэл асаах</b></span></label><label class="fld" style="display:inline-grid;width:150px">Өглөөний товчоо<input id="tgTime" type="time" value="${esc(TGC.digest || '')}"></label><label class="check"><input type="checkbox" id="tgSun"${TGC.noSun ? ' checked' : ''}><span>Ням гарагт илгээхгүй</span></label></div>` : ''}</div>`;
+}
+function tgBind(d, re) {
+  const q = s => d.querySelector(s);
+  q('#tgConn').onclick = async () => { const t = q('#tgTok').value.trim(); if (!/^\d+:[\w-]{20,}$/.test(t)) { toast('Token буруу хэлбэртэй байна'); return; } try { const me = await tgApi('getMe', {}, t); TGC.token = t; TGC.bot = me.username; tgSaveCfg(); toast(`🤖 @${me.username} холбогдлоо — одоо ботоо группт нэмээд «Чат олох» дарна уу`, 7000); re(); } catch (e) { toast('Холбогдсонгүй: ' + e.message, 7000); } };
+  q('#tgFind').onclick = async () => { if (!TGC.token) { toast('Эхлээд token оруулж холбоно уу'); return; } try { const U = await tgApi('getUpdates', { limit: 100, allowed_updates: ['message', 'my_chat_member'] }); const C = new Map(); U.forEach(u => { const c = (u.message || u.my_chat_member || {}).chat; if (c) C.set(c.id, c.title || [c.first_name, c.last_name].filter(Boolean).join(' ') || c.username || String(c.id)); });
+      const box = q('#tgChats'); box.innerHTML = C.size ? `<div class="tg-chats">${[...C].map(([id, n]) => `<button class="btn sm" data-tgc="${id}" data-n="${esc(n)}">💬 ${esc(n)}</button>`).join('')}</div>` : '<p class="note bad">Чат олдсонгүй. Ботыг группт нэмээд тэнд мессеж бичсэн эсэхээ шалгаад дахин дарна уу. (Групп дээр ботын «privacy»-г BotFather → /setprivacy → Disable болгох хэрэгтэй байж магадгүй.)</p>';
+      box.querySelectorAll('[data-tgc]').forEach(b => b.onclick = async () => { TGC.chat = b.dataset.tgc; TGC.chatName = b.dataset.n; TGC.on = true; tgSaveCfg(); TG_PREV = tgSnap(); try { await tgApi('sendMessage', { chat_id: TGC.chat, text: '✅ Kh International — KH Fab мэдэгдэл энэ чатад холбогдлоо.' }); } catch (e) { } toast('Холбогдлоо — туршилтын мессеж илгээлээ'); re(); }); } catch (e) { toast('Алдаа: ' + e.message, 7000); } };
+  const ts = q('#tgTest'); if (ts) ts.onclick = async () => { try { await tgApi('sendMessage', { chat_id: TGC.chat, text: `🔔 Туршилт — KH Fab${S.me ? ' (' + pName(S.me) + ')' : ''}` }); toast('Илгээлээ'); } catch (e) { toast('Алдаа: ' + e.message, 7000); } };
+  const dg = q('#tgDig'); if (dg) dg.onclick = async () => { try { await tgApi('sendMessage', { chat_id: TGC.chat, text: tgDigestText(), parse_mode: 'HTML' }); toast('Товчоо илгээлээ'); } catch (e) { toast('Алдаа: ' + e.message, 7000); } };
+  d.querySelectorAll('[data-tgev]').forEach(c => c.onchange = () => { TGC.ev[c.dataset.tgev] = c.checked ? 1 : 0; tgSaveCfg(); });
+  const on = q('#tgOn'); if (on) on.onchange = () => { TGC.on = on.checked; tgSaveCfg(); TG_PREV = TGC.on ? tgSnap() : null; toast(TGC.on ? 'Telegram мэдэгдэл асаалаа' : 'Telegram мэдэгдэл унтарлаа'); };
+  const tm = q('#tgTime'); if (tm) tm.onchange = () => { TGC.digest = tm.value; if (TGC.lastDigest === today() && tm.value > new Date().toTimeString().slice(0, 5)) TGC.lastDigest = ''; tgSaveCfg(); };
+  const sn = q('#tgSun'); if (sn) sn.onchange = () => { TGC.noSun = sn.checked; tgSaveCfg(); };
+}
+{ const _lp = linkPanel; linkPanel = async function () { await _lp.apply(this, arguments); const boxes = document.querySelectorAll('.skdlg .lkbox'), box = boxes[boxes.length - 1]; if (!box || box.querySelector('#tgSec')) return;
+    const w = document.createElement('div'); w.innerHTML = tgSection(); box.appendChild(w.firstElementChild);
+    tgBind(box, () => { const dl = box.closest('.skdlg'); if (dl) dl.remove(); linkPanel().then(() => { const s = document.querySelector('.skdlg #tgSec'); if (s) s.scrollIntoView({ block: 'center' }); }); }); }; }
+
+/* ================= Утасны хувилбар — нэмэлт: нэвтрэх (PIN), «Миний» даалгавар, чанарын шалгалт (QC) =================
+   Extends the Wi-Fi phone page (link_ui.js MOB): when «Эрхийн хяналт» is on the phone signs in with name + PIN and
+   every change is made in that person's name; phones get the person's own tasks and the open QC records to fill in. */
+const MOB_SESS = {};
+{
+  const _state = MOB.state;
+  MOB.state = function (b) {
+    const s = _state.call(this, b);
+    s.acl = typeof accOn === 'function' && accOn();
+    s.pinPeople = people().filter(p => p.active !== false && p.pin).map(p => p.name);
+    s.tasks = tasks().filter(t => t.status !== 'done').map(t => ({ id: t.id, title: t.title || '', st: t.status, prio: t.prio || 'med', due: t.due || '', who: pName(t.assignee) || '', job: t.jobId ? jobLabel(findJob(t.jobId)) : '' }));
+    s.qcs = (typeof qcs === 'function' ? qcs() : []).filter(q => !q.res).slice(0, 40).map(q => ({ id: q.id, no: q.no, type: qcT(q.type)[1], date: q.date, job: mfJobTxt(q.job), item: q.item || '', insp: pName(q.insp) || '', rows: (q.rows || []).map(r => ({ ch: r.ch || '', nom: r.nom || '', tol: r.tol || '', act: r.act || '', ok: r.ok || '' })), note: q.note || '' }));
+    return s;
+  };
+  MOB.login = function (b) {
+    const p = people().find(x => x.active !== false && lc(x.name) === lc(String(b.who || '').trim()));
+    if (!p) throw new Error('Нэр олдсонгүй');
+    return accCheck(p, String(b.pin || '')).then(ok => { if (!ok) throw new Error('PIN буруу'); const s = uid() + uid(); MOB_SESS[s] = p.id; return { ok: true, sess: s, who: p.name, acc: ACC_N(p.acc) }; });
+  };
+  MOB.ping = function (b) { return { ok: true, who: b.who || '' }; };
+  MOB.task = function (b) {
+    const t = tasks().find(x => x.id === b.id); if (!t) throw new Error('Даалгавар олдсонгүй'); if (!TSTAT.some(s => s[0] === b.st)) throw new Error('bad state');
+    const o = t.status; t.status = b.st; if (b.st === 'done') t.done = today(); if (b.st === 'doing' && !t.assignee) { const p = people().find(x => lc(x.name) === lc(b.who || '')); if (p) t.assignee = p.id; }
+    if (b.note) t.desc = (t.desc ? t.desc + '\n' : '') + `📱 ${b.who || ''}: ${b.note}`;
+    const j = t.jobId && findJob(t.jobId); if (j) jobLog(`📱 ${b.who || 'Утас'}: даалгавар «${t.title}» ${(TSTAT.find(s => s[0] === o) || [, o])[1]} → ${(TSTAT.find(s => s[0] === b.st) || [, b.st])[1]}`, j);
+    save(); setTimeout(mobRefresh, 50); return { ok: true };
+  };
+  MOB.qc = function (b) {
+    const q = qcs().find(x => x.id === b.id); if (!q) throw new Error('Шалгалт олдсонгүй'); if (!['pass', 'cond', 'fail', ''].includes(b.res)) throw new Error('bad result');
+    (b.rows || []).forEach((r, i) => { if (q.rows[i]) { q.rows[i].act = String(r.act ?? '').slice(0, 40); q.rows[i].ok = ['ok', 'ng', ''].includes(r.ok) ? r.ok : ''; } });
+    if (b.note) q.note = String(b.note).slice(0, 800);
+    const p = people().find(x => lc(x.name) === lc(b.who || '')); if (p) q.insp = p.id;
+    if (b.res) { q.res = b.res; q.date = today(); } mfLog(q, `📱 ${b.who || 'Утас'}: ${b.res ? (QC_RES.find(r => r[0] === b.res) || [, b.res])[1] : 'хэмжилт хадгалсан'}`);
+    if (b.res === 'fail' && b.ncr) { const n = newNCR({ src: 'int', job: q.job, mo: q.mo, qc: q.id, item: q.item, desc: `QC ${q.no} тэнцээгүй${b.note ? ': ' + b.note : ''}` }); mfLog(q, 'NCR ' + n.no + ' нээсэн'); }
+    save(); setTimeout(mobRefresh, 50); return { ok: true };
+  };
+  /* sign-in required for every change while access control is on; the name comes from the session */
+  Object.keys(MOB).forEach(k => { if (['state', 'login'].includes(k)) return; const f = MOB[k]; MOB[k] = function (b = {}) { if (typeof accOn === 'function' && accOn()) { const pid = MOB_SESS[b.sess]; if (!pid) throw new Error('Нэвтэрнэ үү'); b.who = pName(pid); b.by = b.by || b.who; } return f.call(this, b); }; });
+}
 
 </script>
 

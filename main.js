@@ -92,6 +92,13 @@ ipcMain.handle('net-json', async (e, url) => {
     const r = await fetch(u, { signal: AbortSignal.timeout(9000), headers: { 'User-Agent': 'KH-Fab' } }); if (!r.ok) return { ok: false, err: 'http ' + r.status }; return { ok: true, data: await r.json() };
   } catch (err) { return { ok: false, err: String(err && err.message || err) }; }
 });
+/* Telegram bot API (notifications) — fixed host, POST JSON, bot token from the renderer settings */
+ipcMain.handle('tg-api', async (e, token, method, body) => {
+  try { if (!/^\d+:[\w-]{20,}$/.test(String(token)) || !/^\w+$/.test(String(method))) return { ok: false, description: 'bad args' };
+    const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, { method: 'POST', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+    return await r.json().catch(() => ({ ok: false, description: 'HTTP ' + r.status }));
+  } catch (err) { return { ok: false, description: String(err && err.message || err) }; }
+});
 ipcMain.handle('show-in-folder', (e, p) => shell.showItemInFolder(p));
 /* data store: userData/kh-data.json (+ daily backups, 60 kept) */
 
