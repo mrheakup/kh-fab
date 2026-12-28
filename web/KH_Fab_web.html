@@ -1471,6 +1471,14 @@ html[data-erpt="plann"] .acc-ov{background:radial-gradient(900px 600px at 30% 20
 
 .acc-set .note{color:#5f5a4e}.acc-set th{color:#6a6458!important;background:#f6f1e7!important}.acc-set td{color:#26231d;border-color:#ece6d9!important;background:transparent!important}.acc-set select{background:#fff!important;color:#26231d!important;border:1px solid #d9d1c1!important}.acc-set .btn{color:#26231d!important;background:#fff!important;border:1px solid #d9d1c1!important}.acc-set .acc-lv div{border-color:#ece6d9}.acc-set .acc-lv small{color:#6a6458}.acc-set .acc-foot{border-color:#ece6d9}.acc-set .muted{color:#7a7468!important}.acc-set .check span{color:#26231d}
 .acc-set .pill.ok{background:#dff3e6!important;color:#1d6b3e!important;border-color:#b7e1c6!important}.acc-set .pill{color:#6a6458!important;background:#f3eee4!important}
+.ir-phone{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent,#4a48c8) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent,#4a48c8) 30%,transparent);margin-bottom:10px;font-size:13px}.ir-phone .sp{flex:1}
+.ir-phs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.ir-phs img{width:96px;height:96px;object-fit:cover;border-radius:8px;cursor:zoom-in;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ir-zoom{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.8);display:grid;place-items:center;cursor:zoom-out}.ir-zoom img{max-width:92vw;max-height:92vh;border-radius:8px}
+.insp-notes{position:fixed;right:18px;top:64px;z-index:2500;display:flex;flex-direction:column;gap:10px;width:330px}
+.insp-note{background:#fffdf9;color:#1d1a16;border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.22);border-left:5px solid #1f9d55;display:flex;flex-direction:column;gap:3px;animation:inN .3s ease}.insp-note.bad{border-left-color:#c4314b}
+.insp-note b{font-size:14px}.insp-note span{font-size:13px}.insp-note small{color:#6a6458;font-size:11.5px}.insp-note>div{display:flex;gap:6px;margin-top:6px}.insp-note.old{opacity:.85}
+@keyframes inN{from{transform:translateX(30px);opacity:0}}
+.insp-note .btn.ghost{color:#1d1a16!important;background:#f3eee4!important;border:0!important}.insp-note .btn.primary{background:#1f9d55!important;color:#fff!important;border:0!important}.insp-note.bad .btn.primary{background:#c4314b!important}
 
 </style>
 
@@ -18141,10 +18149,11 @@ function renderInspMain() {
     <div class="jcard"><div class="bcard-h">Урьдчилан харах</div><div class="jbody"><canvas id="iPrev" class="iprev"></canvas></div></div>
     <div class="exports"><button class="btn ghost" id="imReset">Анхны загвар руу буцаах</button><button class="btn ghost" id="imDel">Энэ тоногийг жагсаалтаас хасах</button></div>`;
   else if (IN2.tab === 'today') {
-    const rec = I.recs.find(r => r.id === IN2.recId) || { id: '', mid: m.id, date: today(), shift: new Date().getHours() < 14 ? 'am' : 'pm', res: m.items.map(() => ''), notes: m.items.map(() => ''), concl: '', by: '', chk: '', note: '' };
+    const rec = I.recs.find(r => r.id === IN2.recId) || (IN2.recId == null && recsOf(m.id).find(r => r.date === today())) || { id: '', mid: m.id, date: today(), shift: new Date().getHours() < 14 ? 'am' : 'pm', res: m.items.map(() => ''), notes: m.items.map(() => ''), concl: '', by: '', chk: '', note: '' };
     IN2.draft = rec;
-    body = `<div class="jcard"><div class="bcard-h">${rec.id ? 'Үзлэг засах' : 'Шинэ үзлэг'} <span class="sp"></span><button class="btn sm" id="irAllOk">Бүгд хэвийн</button></div><div class="jbody">
-      <div class="jgrid">${fldIn('ir_date', 'Огноо', rec.date, { type: 'date' })}<label class="fld">Ээлж<select id="ir_shift"><option value="am"${rec.shift !== 'pm' ? ' selected' : ''}>Өглөө</option><option value="pm"${rec.shift === 'pm' ? ' selected' : ''}>Үдэш</option></select></label>${inspPersonSel('ir_by', `Үзлэг хийсэн ${m.role}`, rec.by, 'by')}${inspPersonSel('ir_chk', 'Хянасан ахлах', rec.chk, 'chk')}</div>
+    const src = rec.src === 'phone' ? `<div class="ir-phone">📱 <b>Утаснаас ирсэн</b> · ${esc(rec.by || '')}${rec.at ? ' · ' + esc(rec.at) : ''}${(rec.photos || []).length ? ` · 📷 ${rec.photos.length} зураг` : ''}<span class="sp"></span>${rec.res.filter(v => v === 'bad').length ? `<span class="pill bad">⚠ ${rec.res.filter(v => v === 'bad').length} гэмтэл</span>` : '<span class="pill ok">✓ Бүгд хэвийн</span>'}</div>${(rec.photos || []).length ? `<div class="ir-phs">${rec.photos.map((_, i) => `<img data-irp="${i}" alt="">`).join('')}</div>` : ''}` : '';
+    body = `<div class="jcard"><div class="bcard-h">${rec.id ? (rec.date === today() ? 'Өнөөдрийн үзлэг' : 'Үзлэг засах') + ' · ' + (rec.shift === 'pm' ? 'Үдэш' : 'Өглөө') : 'Шинэ үзлэг'} <span class="sp"></span><button class="btn sm" id="irAllOk">Бүгд хэвийн</button></div><div class="jbody">
+      ${src}<div class="jgrid">${fldIn('ir_date', 'Огноо', rec.date, { type: 'date' })}<label class="fld">Ээлж<select id="ir_shift"><option value="am"${rec.shift !== 'pm' ? ' selected' : ''}>Өглөө</option><option value="pm"${rec.shift === 'pm' ? ' selected' : ''}>Үдэш</option></select></label>${inspPersonSel('ir_by', `Үзлэг хийсэн ${m.role}`, rec.by, 'by')}${inspPersonSel('ir_chk', 'Хянасан ахлах', rec.chk, 'chk')}</div>
       <div class="tblwrap"><table class="dt irt"><thead><tr><th>№</th><th>Шалгах хэсэг</th><th>Шалгах зүйл</th><th class="r">Хэвийн</th><th class="r">Асуудалтай</th><th>Тайлбар / заалт</th></tr></thead><tbody>
       ${m.items.map(([sec, it], i) => `<tr data-i="${i}" class="${rec.res[i] === 'bad' ? 'bad' : ''}"><td class="num muted">${i + 1}</td><td><b>${esc(sec)}</b></td><td style="white-space:normal">${esc(it)}</td><td class="r"><input type="radio" name="ir${i}" value="ok"${rec.res[i] === 'ok' ? ' checked' : ''}></td><td class="r"><input type="radio" name="ir${i}" value="bad"${rec.res[i] === 'bad' ? ' checked' : ''}></td><td><input data-note="${i}" value="${esc(rec.notes[i] || '')}"></td></tr>`).join('')}
       </tbody></table></div>
@@ -18216,7 +18225,7 @@ function renderInspMain() {
     });
     el.querySelector('#irPdf').addEventListener('click', () => { read(); inspOut('pdf', 'rec', m, rec); });
     el.querySelector('#irPrint').addEventListener('click', () => { read(); inspOut('print', 'rec', m, rec); });
-    const nw = el.querySelector('#irNew'); if (nw) nw.addEventListener('click', () => { IN2.recId = null; renderInspMain(); });
+    const nw = el.querySelector('#irNew'); if (nw) nw.addEventListener('click', () => { IN2.recId = ''; renderInspMain(); });
   }
   if (IN2.tab === 'instr') {
     el.querySelectorAll('[data-ins]').forEach(t => t.addEventListener('change', () => { const T = instrOf(m); T[t.dataset.ins] = t.value.split('\n').map(s => s.trim()).filter(Boolean); m.instr = T; save(); }));
@@ -19311,8 +19320,10 @@ const MOB = {
   progress(b) { const j = findJob(b.job); if (!j) throw new Error('Ажил олдсонгүй'); jx(j); const s = j.scope.stages[+b.stage]; if (!s) throw new Error('Үе шат олдсонгүй'); const o = +s.pct || 0; s.pct = Math.max(0, Math.min(100, Math.round(+b.pct || 0))); jobLog(`📱 ${b.who || 'Утас'}: «${s.name}» ${o}% → ${s.pct}%${b.note ? ' — ' + b.note : ''}`, j); if (b.note && b.needs) { j.need = b.note; } jobAdvance(j, 'утаснаас'); save(); setTimeout(mobRefresh, 50); return { ok: true, pct: s.pct }; },
   async photo(b) { const j = findJob(b.job); if (!j) throw new Error('Ажил олдсонгүй'); const bin = atob(String(b.data).split(',')[1] || ''), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); const f = new File([u], b.name || `photo-${Date.now()}.jpg`, { type: 'image/jpeg' }); await jobFilesAdd(j, [f]); jobLog(`📱 ${b.who || 'Утас'}: зураг нэмсэн${b.note ? ' — ' + b.note : ''}`, j); save(); setTimeout(mobRefresh, 50); return { ok: true }; },
   insp(b) { const I = IS(), m = I.machines.find(x => x.id === b.mid); if (!m) throw new Error('Тоног төхөөрөмж олдсонгүй'); if (!b.by) throw new Error('Үзлэг хийсэн хүний нэр'); const res = m.items.map((_, i) => (b.res || [])[i] || ''), bad = res.includes('bad');
-    const rec = { id: uid(), mid: m.id, date: b.date || today(), shift: b.shift || (new Date().getHours() < 14 ? 'am' : 'pm'), res, notes: m.items.map((_, i) => (b.notes || [])[i] || ''), concl: b.concl || (bad ? 'fix' : res.every(v => v === 'ok') ? 'ok' : ''), by: b.by, chk: b.chk || '', note: (b.note || '') + ' (утаснаас)' };
-    I.recs.push(rec); save(); setTimeout(mobRefresh, 50); return { ok: true, bad: res.filter(v => v === 'bad').length }; },
+    const date = b.date || today(), shift = b.shift || (new Date().getHours() < 14 ? 'am' : 'pm'), at = new Date().toTimeString().slice(0, 5);
+    const old = I.recs.find(r => r.mid === m.id && r.date === date && r.shift === shift && (b.id ? r.id === b.id : true));
+    const rec = Object.assign(old || { id: uid(), mid: m.id }, { date, shift, res, notes: m.items.map((_, i) => (b.notes || [])[i] || ''), concl: b.concl || (bad ? 'fix' : res.every(v => v === 'ok') ? 'ok' : ''), by: b.by, chk: b.chk || '', note: b.note || '', src: 'phone', at });
+    if (!old) I.recs.push(rec); save(); setTimeout(mobRefresh, 50); return { ok: true, id: rec.id, upd: !!old, bad: res.filter(v => v === 'bad').length, at }; },
   chat(b) { if (!String(b.who || '').trim()) throw new Error('Нэрээ сонгоно уу'); const ch = b.ch === 'general' || findJob(b.ch) ? b.ch : 'general'; const m = chatPost(ch, b.text, b.who, 'phone'); if (!m) throw new Error('Хоосон мессеж'); setTimeout(() => { try { chatTick(); } catch (e) { } }, 50); return { ok: true, id: m.id }; },
   opset(b) {
     const who = String(b.who || '').trim(); if (!who) throw new Error('Нэрээ сонгоно уу'); const mo = (typeof mos === 'function' ? mos() : []).find(m => m.id === b.mo); if (!mo) throw new Error('Үйлдвэрлэлийн захиалга олдсонгүй');
@@ -22283,7 +22294,7 @@ async function qrPdf(ms) {
 }
 /* phone inspection: photos come along */
 { const _mi = MOB.insp;
-  MOB.insp = async function (b) { const ph = []; for (const u of (b.photos || []).slice(0, 6)) ph.push(await attStore(u)); const r = _mi.call(this, b); const I = IS(), rec = I.recs[I.recs.length - 1]; if (ph.length && rec && rec.mid === b.mid) { rec.photos = ph; save(); } return r; };
+  MOB.insp = async function (b) { const ph = []; for (const u of (b.photos || []).slice(0, 6)) ph.push(await attStore(u)); const r = _mi.call(this, b); const I = IS(), rec = I.recs.find(x => x.id === r.id); if (ph.length && rec) { rec.photos = (rec.photos || []).concat(ph).slice(-12); save(); } return r; };
 }
 
 /* ================= Kh International — quote → purchase → warehouse → job
@@ -25037,6 +25048,40 @@ const MOB_SESS = {};
   /* sign-in required for every change while access control is on; the name comes from the session */
   Object.keys(MOB).forEach(k => { if (['state', 'login'].includes(k)) return; const f = MOB[k]; MOB[k] = function (b = {}) { if (typeof accOn === 'function' && accOn()) { const pid = MOB_SESS[b.sess]; if (!pid) throw new Error('Нэвтэрнэ үү'); b.who = pName(pid); b.by = b.by || b.who; } return f.call(this, b); }; });
 }
+
+/* ================= Өдөр тутмын үзлэг — утас ↔ компьютер =================
+   • the phone gets the last 30 days of inspection records (history per machine, today's status of every machine);
+   • a phone save updates the same machine/day/shift record (no duplicates) and this PC shows it at once:
+     a notice in the corner with «Нээх», a Windows notification, and the inspection page opens on that day's record. */
+{
+  const _st = MOB.state;
+  MOB.state = function (b) {
+    const s = _st.call(this, b), I = IS(), from = addDays(today(), -30);
+    s.irecs = I.recs.filter(r => r.date >= from).sort((a, b2) => (b2.date + b2.shift).localeCompare(a.date + a.shift)).slice(0, 400)
+      .map(r => ({ id: r.id, mid: r.mid, date: r.date, shift: r.shift, by: r.by || '', chk: r.chk || '', concl: r.concl || '', res: r.res || [], notes: r.notes || [], note: r.note || '', src: r.src || '', at: r.at || '', ph: (r.photos || []).length }));
+    return s;
+  };
+  const _in = MOB.insp;
+  MOB.insp = async function (b) {
+    const r = await _in.call(this, b), I = IS(), m = I.machines.find(x => x.id === b.mid), rec = I.recs.find(x => x.id === r.id);
+    if (m && rec) inspPhoneNotice(m, rec, r.upd);
+    return r;
+  };
+}
+function inspPhoneNotice(m, rec, upd) {
+  const bad = (rec.res || []).filter(v => v === 'bad').length, txt = `${m.no} ${m.name} — ${rec.by || ''}${bad ? ` · ⚠ ${bad} гэмтэл` : ' · ✓ хэвийн'}`;
+  /* if the inspection page is open on this machine's day, it just shows the record */
+  if (typeof IN2 !== 'undefined' && $('#inspMain') && !$('#inspMain').closest('[hidden]') && IN2.sel === m.id && IN2.tab === 'today' && (IN2.recId == null || IN2.recId === rec.id)) { IN2.recId = null; try { renderInsp(); } catch (e) { } }
+  let box = $('#inspNotes'); if (!box) { box = document.createElement('div'); box.id = 'inspNotes'; box.className = 'insp-notes'; document.body.appendChild(box); }
+  const n = document.createElement('div'); n.className = 'insp-note' + (bad ? ' bad' : '');
+  n.innerHTML = `<b>📱 ${upd ? 'Үзлэг шинэчлэгдлээ' : 'Шинэ үзлэг ирлээ'}</b><span>${esc(txt)}</span><small>${esc(rec.date)} · ${rec.shift === 'pm' ? 'Үдэш' : 'Өглөө'}${rec.at ? ' · ' + esc(rec.at) : ''}</small><div><button class="btn sm primary">Нээх</button><button class="btn sm ghost" data-x>✕</button></div>`;
+  n.querySelector('.primary').onclick = () => { n.remove(); erpGo('insp'); IN2.sel = m.id; IN2.tab = 'today'; IN2.recId = rec.id; renderInsp(); };
+  n.querySelector('[data-x]').onclick = () => n.remove();
+  box.prepend(n); setTimeout(() => n.classList.add('old'), 20000); while (box.children.length > 4) box.lastChild.remove();
+  try { if (window.Notification && Notification.permission !== 'denied') { const show = () => { const no = new Notification(upd ? 'Үзлэг шинэчлэгдлээ' : 'Шинэ үзлэг (утаснаас)', { body: txt, silent: false }); no.onclick = () => { window.focus(); n.querySelector('.primary').click(); }; }; Notification.permission === 'granted' ? show() : Notification.requestPermission().then(p => { if (p === 'granted') show(); }); } } catch (e) { }
+}
+/* photos of a record on the desktop day view */
+{ const _rim = renderInspMain; renderInspMain = function () { const r = _rim.apply(this, arguments); const rec = IN2 && IN2.draft; document.querySelectorAll('#inspMain img[data-irp]').forEach(async im => { const u = rec && rec.photos && rec.photos[+im.dataset.irp]; if (!u) return; im.src = await attData(u); im.onclick = () => { const o = document.createElement('div'); o.className = 'ir-zoom'; o.innerHTML = `<img src="${im.src}">`; o.onclick = () => o.remove(); document.body.appendChild(o); }; }); return r; }; }
 
 </script>
 

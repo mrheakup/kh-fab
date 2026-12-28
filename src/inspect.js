@@ -171,10 +171,11 @@ function renderInspMain() {
     <div class="jcard"><div class="bcard-h">Урьдчилан харах</div><div class="jbody"><canvas id="iPrev" class="iprev"></canvas></div></div>
     <div class="exports"><button class="btn ghost" id="imReset">Анхны загвар руу буцаах</button><button class="btn ghost" id="imDel">Энэ тоногийг жагсаалтаас хасах</button></div>`;
   else if (IN2.tab === 'today') {
-    const rec = I.recs.find(r => r.id === IN2.recId) || { id: '', mid: m.id, date: today(), shift: new Date().getHours() < 14 ? 'am' : 'pm', res: m.items.map(() => ''), notes: m.items.map(() => ''), concl: '', by: '', chk: '', note: '' };
+    const rec = I.recs.find(r => r.id === IN2.recId) || (IN2.recId == null && recsOf(m.id).find(r => r.date === today())) || { id: '', mid: m.id, date: today(), shift: new Date().getHours() < 14 ? 'am' : 'pm', res: m.items.map(() => ''), notes: m.items.map(() => ''), concl: '', by: '', chk: '', note: '' };
     IN2.draft = rec;
-    body = `<div class="jcard"><div class="bcard-h">${rec.id ? 'Үзлэг засах' : 'Шинэ үзлэг'} <span class="sp"></span><button class="btn sm" id="irAllOk">Бүгд хэвийн</button></div><div class="jbody">
-      <div class="jgrid">${fldIn('ir_date', 'Огноо', rec.date, { type: 'date' })}<label class="fld">Ээлж<select id="ir_shift"><option value="am"${rec.shift !== 'pm' ? ' selected' : ''}>Өглөө</option><option value="pm"${rec.shift === 'pm' ? ' selected' : ''}>Үдэш</option></select></label>${inspPersonSel('ir_by', `Үзлэг хийсэн ${m.role}`, rec.by, 'by')}${inspPersonSel('ir_chk', 'Хянасан ахлах', rec.chk, 'chk')}</div>
+    const src = rec.src === 'phone' ? `<div class="ir-phone">📱 <b>Утаснаас ирсэн</b> · ${esc(rec.by || '')}${rec.at ? ' · ' + esc(rec.at) : ''}${(rec.photos || []).length ? ` · 📷 ${rec.photos.length} зураг` : ''}<span class="sp"></span>${rec.res.filter(v => v === 'bad').length ? `<span class="pill bad">⚠ ${rec.res.filter(v => v === 'bad').length} гэмтэл</span>` : '<span class="pill ok">✓ Бүгд хэвийн</span>'}</div>${(rec.photos || []).length ? `<div class="ir-phs">${rec.photos.map((_, i) => `<img data-irp="${i}" alt="">`).join('')}</div>` : ''}` : '';
+    body = `<div class="jcard"><div class="bcard-h">${rec.id ? (rec.date === today() ? 'Өнөөдрийн үзлэг' : 'Үзлэг засах') + ' · ' + (rec.shift === 'pm' ? 'Үдэш' : 'Өглөө') : 'Шинэ үзлэг'} <span class="sp"></span><button class="btn sm" id="irAllOk">Бүгд хэвийн</button></div><div class="jbody">
+      ${src}<div class="jgrid">${fldIn('ir_date', 'Огноо', rec.date, { type: 'date' })}<label class="fld">Ээлж<select id="ir_shift"><option value="am"${rec.shift !== 'pm' ? ' selected' : ''}>Өглөө</option><option value="pm"${rec.shift === 'pm' ? ' selected' : ''}>Үдэш</option></select></label>${inspPersonSel('ir_by', `Үзлэг хийсэн ${m.role}`, rec.by, 'by')}${inspPersonSel('ir_chk', 'Хянасан ахлах', rec.chk, 'chk')}</div>
       <div class="tblwrap"><table class="dt irt"><thead><tr><th>№</th><th>Шалгах хэсэг</th><th>Шалгах зүйл</th><th class="r">Хэвийн</th><th class="r">Асуудалтай</th><th>Тайлбар / заалт</th></tr></thead><tbody>
       ${m.items.map(([sec, it], i) => `<tr data-i="${i}" class="${rec.res[i] === 'bad' ? 'bad' : ''}"><td class="num muted">${i + 1}</td><td><b>${esc(sec)}</b></td><td style="white-space:normal">${esc(it)}</td><td class="r"><input type="radio" name="ir${i}" value="ok"${rec.res[i] === 'ok' ? ' checked' : ''}></td><td class="r"><input type="radio" name="ir${i}" value="bad"${rec.res[i] === 'bad' ? ' checked' : ''}></td><td><input data-note="${i}" value="${esc(rec.notes[i] || '')}"></td></tr>`).join('')}
       </tbody></table></div>
@@ -246,7 +247,7 @@ function renderInspMain() {
     });
     el.querySelector('#irPdf').addEventListener('click', () => { read(); inspOut('pdf', 'rec', m, rec); });
     el.querySelector('#irPrint').addEventListener('click', () => { read(); inspOut('print', 'rec', m, rec); });
-    const nw = el.querySelector('#irNew'); if (nw) nw.addEventListener('click', () => { IN2.recId = null; renderInspMain(); });
+    const nw = el.querySelector('#irNew'); if (nw) nw.addEventListener('click', () => { IN2.recId = ''; renderInspMain(); });
   }
   if (IN2.tab === 'instr') {
     el.querySelectorAll('[data-ins]').forEach(t => t.addEventListener('change', () => { const T = instrOf(m); T[t.dataset.ins] = t.value.split('\n').map(s => s.trim()).filter(Boolean); m.instr = T; save(); }));

@@ -37,3 +37,37 @@ const MOB_SESS = {};
   /* sign-in required for every change while access control is on; the name comes from the session */
   Object.keys(MOB).forEach(k => { if (['state', 'login'].includes(k)) return; const f = MOB[k]; MOB[k] = function (b = {}) { if (typeof accOn === 'function' && accOn()) { const pid = MOB_SESS[b.sess]; if (!pid) throw new Error('Нэвтэрнэ үү'); b.who = pName(pid); b.by = b.by || b.who; } return f.call(this, b); }; });
 }
+
+/* ================= Өдөр тутмын үзлэг — утас ↔ компьютер =================
+   • the phone gets the last 30 days of inspection records (history per machine, today's status of every machine);
+   • a phone save updates the same machine/day/shift record (no duplicates) and this PC shows it at once:
+     a notice in the corner with «Нээх», a Windows notification, and the inspection page opens on that day's record. */
+{
+  const _st = MOB.state;
+  MOB.state = function (b) {
+    const s = _st.call(this, b), I = IS(), from = addDays(today(), -30);
+    s.irecs = I.recs.filter(r => r.date >= from).sort((a, b2) => (b2.date + b2.shift).localeCompare(a.date + a.shift)).slice(0, 400)
+      .map(r => ({ id: r.id, mid: r.mid, date: r.date, shift: r.shift, by: r.by || '', chk: r.chk || '', concl: r.concl || '', res: r.res || [], notes: r.notes || [], note: r.note || '', src: r.src || '', at: r.at || '', ph: (r.photos || []).length }));
+    return s;
+  };
+  const _in = MOB.insp;
+  MOB.insp = async function (b) {
+    const r = await _in.call(this, b), I = IS(), m = I.machines.find(x => x.id === b.mid), rec = I.recs.find(x => x.id === r.id);
+    if (m && rec) inspPhoneNotice(m, rec, r.upd);
+    return r;
+  };
+}
+function inspPhoneNotice(m, rec, upd) {
+  const bad = (rec.res || []).filter(v => v === 'bad').length, txt = `${m.no} ${m.name} — ${rec.by || ''}${bad ? ` · ⚠ ${bad} гэмтэл` : ' · ✓ хэвийн'}`;
+  /* if the inspection page is open on this machine's day, it just shows the record */
+  if (typeof IN2 !== 'undefined' && $('#inspMain') && !$('#inspMain').closest('[hidden]') && IN2.sel === m.id && IN2.tab === 'today' && (IN2.recId == null || IN2.recId === rec.id)) { IN2.recId = null; try { renderInsp(); } catch (e) { } }
+  let box = $('#inspNotes'); if (!box) { box = document.createElement('div'); box.id = 'inspNotes'; box.className = 'insp-notes'; document.body.appendChild(box); }
+  const n = document.createElement('div'); n.className = 'insp-note' + (bad ? ' bad' : '');
+  n.innerHTML = `<b>📱 ${upd ? 'Үзлэг шинэчлэгдлээ' : 'Шинэ үзлэг ирлээ'}</b><span>${esc(txt)}</span><small>${esc(rec.date)} · ${rec.shift === 'pm' ? 'Үдэш' : 'Өглөө'}${rec.at ? ' · ' + esc(rec.at) : ''}</small><div><button class="btn sm primary">Нээх</button><button class="btn sm ghost" data-x>✕</button></div>`;
+  n.querySelector('.primary').onclick = () => { n.remove(); erpGo('insp'); IN2.sel = m.id; IN2.tab = 'today'; IN2.recId = rec.id; renderInsp(); };
+  n.querySelector('[data-x]').onclick = () => n.remove();
+  box.prepend(n); setTimeout(() => n.classList.add('old'), 20000); while (box.children.length > 4) box.lastChild.remove();
+  try { if (window.Notification && Notification.permission !== 'denied') { const show = () => { const no = new Notification(upd ? 'Үзлэг шинэчлэгдлээ' : 'Шинэ үзлэг (утаснаас)', { body: txt, silent: false }); no.onclick = () => { window.focus(); n.querySelector('.primary').click(); }; }; Notification.permission === 'granted' ? show() : Notification.requestPermission().then(p => { if (p === 'granted') show(); }); } } catch (e) { }
+}
+/* photos of a record on the desktop day view */
+{ const _rim = renderInspMain; renderInspMain = function () { const r = _rim.apply(this, arguments); const rec = IN2 && IN2.draft; document.querySelectorAll('#inspMain img[data-irp]').forEach(async im => { const u = rec && rec.photos && rec.photos[+im.dataset.irp]; if (!u) return; im.src = await attData(u); im.onclick = () => { const o = document.createElement('div'); o.className = 'ir-zoom'; o.innerHTML = `<img src="${im.src}">`; o.onclick = () => o.remove(); document.body.appendChild(o); }; }); return r; }; }

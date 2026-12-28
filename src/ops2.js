@@ -296,5 +296,5 @@ async function qrPdf(ms) {
 }
 /* phone inspection: photos come along */
 { const _mi = MOB.insp;
-  MOB.insp = async function (b) { const ph = []; for (const u of (b.photos || []).slice(0, 6)) ph.push(await attStore(u)); const r = _mi.call(this, b); const I = IS(), rec = I.recs[I.recs.length - 1]; if (ph.length && rec && rec.mid === b.mid) { rec.photos = ph; save(); } return r; };
+  MOB.insp = async function (b) { const ph = []; for (const u of (b.photos || []).slice(0, 6)) ph.push(await attStore(u)); const r = _mi.call(this, b); const I = IS(), rec = I.recs.find(x => x.id === r.id); if (ph.length && rec) { rec.photos = (rec.photos || []).concat(ph).slice(-12); save(); } return r; };
 }

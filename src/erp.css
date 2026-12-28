@@ -971,3 +971,11 @@ html[data-erpt="plann"] .acc-ov{background:radial-gradient(900px 600px at 30% 20
 
 .acc-set .note{color:#5f5a4e}.acc-set th{color:#6a6458!important;background:#f6f1e7!important}.acc-set td{color:#26231d;border-color:#ece6d9!important;background:transparent!important}.acc-set select{background:#fff!important;color:#26231d!important;border:1px solid #d9d1c1!important}.acc-set .btn{color:#26231d!important;background:#fff!important;border:1px solid #d9d1c1!important}.acc-set .acc-lv div{border-color:#ece6d9}.acc-set .acc-lv small{color:#6a6458}.acc-set .acc-foot{border-color:#ece6d9}.acc-set .muted{color:#7a7468!important}.acc-set .check span{color:#26231d}
 .acc-set .pill.ok{background:#dff3e6!important;color:#1d6b3e!important;border-color:#b7e1c6!important}.acc-set .pill{color:#6a6458!important;background:#f3eee4!important}
+.ir-phone{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent,#4a48c8) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent,#4a48c8) 30%,transparent);margin-bottom:10px;font-size:13px}.ir-phone .sp{flex:1}
+.ir-phs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.ir-phs img{width:96px;height:96px;object-fit:cover;border-radius:8px;cursor:zoom-in;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ir-zoom{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.8);display:grid;place-items:center;cursor:zoom-out}.ir-zoom img{max-width:92vw;max-height:92vh;border-radius:8px}
+.insp-notes{position:fixed;right:18px;top:64px;z-index:2500;display:flex;flex-direction:column;gap:10px;width:330px}
+.insp-note{background:#fffdf9;color:#1d1a16;border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.22);border-left:5px solid #1f9d55;display:flex;flex-direction:column;gap:3px;animation:inN .3s ease}.insp-note.bad{border-left-color:#c4314b}
+.insp-note b{font-size:14px}.insp-note span{font-size:13px}.insp-note small{color:#6a6458;font-size:11.5px}.insp-note>div{display:flex;gap:6px;margin-top:6px}.insp-note.old{opacity:.85}
+@keyframes inN{from{transform:translateX(30px);opacity:0}}
+.insp-note .btn.ghost{color:#1d1a16!important;background:#f3eee4!important;border:0!important}.insp-note .btn.primary{background:#1f9d55!important;color:#fff!important;border:0!important}.insp-note.bad .btn.primary{background:#c4314b!important}
